@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 116" width="92" height="116">
+  <title>5F 기록 보관실 pin</title>
+  <defs><clipPath id="r"><rect x="46" y="0" width="92" height="116.0"/></clipPath></defs>
+  <path d="M14.78,71.00 L46.00,110.00 L77.22,71.00 A40,40 0 1 0 14.78,71.00 Z" fill="#5F6E3B"/>
+  <path d="M14.78,71.00 L46.00,110.00 L77.22,71.00 A40,40 0 1 0 14.78,71.00 Z" fill="#4A552E" clip-path="url(#r)"/>
+  <circle cx="46" cy="46" r="22.40" fill="#C79A5B"/>
+  <circle cx="46" cy="46" r="18.40" fill="#FFFFFF"/>
+</svg>

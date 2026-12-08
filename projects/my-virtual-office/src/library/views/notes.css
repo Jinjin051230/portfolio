@@ -1,0 +1,200 @@
+/* 2F 노트 읽기 (예습 개요 · 수업 중 노트 + 💬 댓글) */
+.nr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.nr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nr-meta small {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: auto;
+}
+.nr-sec {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--g-hl);
+  border-radius: 10px;
+  padding: 10px 12px 10px 8px;
+  background: color-mix(in srgb, var(--g-bg) 70%, transparent);
+}
+.nr-sec.top {
+  border-left-color: var(--line);
+}
+.nr-sec.big {
+  border: 0;
+  background: none;
+  padding: 10px 0 0;
+}
+.nr-sec.big h5 {
+  font-size: 15px;
+  border-bottom: 2px solid var(--g-hl);
+  padding-bottom: 4px;
+}
+.nr-sec h5 {
+  margin: 0 0 6px 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--g-text);
+}
+.nr-line {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--g-text);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+button.nr-line {
+  cursor: pointer;
+}
+button.nr-line:hover {
+  background: color-mix(in srgb, var(--g-hl) 10%, transparent);
+}
+.nr-line.li::before {
+  content: '•';
+  color: var(--g-hl);
+  flex: none;
+}
+.nr-line.star {
+  background: color-mix(in srgb, #f5c542 22%, transparent);
+}
+.nr-line.warn {
+  color: #b4690e;
+  font-weight: 600;
+}
+.nr-n {
+  flex: none;
+  color: var(--g-hl);
+  min-width: 1.6em;
+}
+.nr-line.num {
+  font-weight: 600;
+}
+.nr-line.num.li,
+.nr-sec .nr-line.num + .nr-line.num {
+  font-weight: 600;
+}
+.nr-p {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: 1px;
+  border: 1px solid color-mix(in srgb, var(--g-hl) 60%, transparent);
+  color: var(--g-hl);
+  white-space: nowrap;
+}
+.nr-c {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 6px 0 2px 8px;
+  padding: 6px 28px 6px 8px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--g-hl) 55%, transparent);
+  background: color-mix(in srgb, var(--g-hl) 6%, transparent);
+}
+.nr-c.filled {
+  border-style: solid;
+  background: color-mix(in srgb, var(--g-hl) 12%, transparent);
+}
+.nr-c-ic {
+  flex: none;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.nr .nr-c textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  field-sizing: content;
+  min-height: 1.6em;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--g-text);
+  padding: 0;
+  border-radius: 0;
+}
+.nr-c-x {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+}
+.nr-c:hover .nr-c-x,
+.nr-c:focus-within .nr-c-x {
+  opacity: 1;
+}
+.nr-add {
+  margin: 4px 0 0 8px;
+  border: 1px dashed var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.nr-add:hover {
+  color: var(--g-hl);
+  border-color: var(--g-hl);
+}
+.nr-mode {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+@media (hover: none) {
+  .nr-c-x {
+    opacity: 1;
+  }
+}
+.cn-preview {
+  max-height: 60vh;
+  overflow: auto;
+  margin: 8px 0;
+  padding-right: 4px;
+}
+.cn-raw summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.cn-raw textarea {
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--g-text);
+}

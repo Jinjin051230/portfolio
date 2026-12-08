@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 공유 저장소 (승인 요청 · 공지 등)
+.mvo-data
+
+# 예전 백업 폴더 (이제 git 기록이 대신함) · 로컬 설정
+backup-*/
+.claude/
+.env
+.env.*
+!.env.example
+
+# 내 Gmail 이 들어간 붙여넣기용 SQL
+supabase/schema.ready.sql
+.vercel

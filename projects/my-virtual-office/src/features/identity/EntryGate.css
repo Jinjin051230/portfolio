@@ -1,0 +1,142 @@
+.eg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(70, 58, 52, 0.32);
+  backdrop-filter: blur(8px);
+}
+.eg-card {
+  width: min(560px, 100%);
+  padding: 30px 30px 24px;
+  border-radius: 28px;
+  background: #fffdf9;
+  box-shadow: 0 30px 80px rgba(60, 40, 30, 0.25);
+  text-align: center;
+}
+.eg-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #b197fc;
+}
+.eg-card h2 {
+  margin: 6px 0 6px;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+.eg-sub {
+  margin: 0 0 16px;
+  color: #7a6e74;
+  font-size: 14px;
+}
+.eg-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+.eg-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 14px;
+  border: 2px solid #efe7dc;
+  border-radius: 20px;
+  background: #fbf8f3;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.eg-choice:hover {
+  transform: translateY(-2px);
+  border-color: #c9b7f5;
+}
+.eg-choice small {
+  color: #8c8086;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.eg-emoji {
+  font-size: 40px;
+}
+.eg-emoji.big {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 4px;
+}
+.eg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.eg-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5e5258;
+}
+.eg-form input {
+  padding: 11px 13px;
+  border: 1.5px solid #e9e0d4;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+}
+.eg-err {
+  margin: 0;
+  color: #d9480f;
+  font-size: 12px;
+}
+.eg-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.eg-row.center {
+  justify-content: center;
+}
+.eg-primary {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #b197fc, #f08cae);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.eg-ghost-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #f2ede6;
+  font-weight: 700;
+  cursor: pointer;
+}
+.eg-link {
+  margin-top: 8px;
+  border: none;
+  background: none;
+  color: #9a8f9c;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .eg-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eg-ok {
+  margin: 0;
+  color: #2f9e44;
+  font-size: 12px;
+  font-weight: 600;
+}

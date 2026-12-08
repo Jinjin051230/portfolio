@@ -1,0 +1,402 @@
+[
+  {
+    "id": "1F",
+    "name": "로비 · 사서 데스크",
+    "main": "#1F5E5B",
+    "accent": "#C9A24A",
+    "sections": [
+      {
+        "key": "inbox",
+        "name": "빠른 입력함 (사서)",
+        "x": 1120,
+        "y": 610,
+        "window": "대화",
+        "icon": "inbox"
+      },
+      {
+        "key": "ask",
+        "name": "사서에게 묻기",
+        "x": 1040,
+        "y": 455,
+        "side": "left",
+        "window": "대화",
+        "icon": "librarian"
+      },
+      {
+        "key": "today",
+        "name": "오늘 할 일 · 복습",
+        "x": 1350,
+        "y": 340,
+        "window": "체크리스트",
+        "icon": "check"
+      },
+      {
+        "key": "recent",
+        "name": "최근 항목",
+        "x": 1560,
+        "y": 560,
+        "side": "left",
+        "window": "목록",
+        "icon": "clock"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(28,66,62,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#C9A24A",
+      "myBubble": "#F4ECD8"
+    }
+  },
+  {
+    "id": "2F",
+    "name": "강의실",
+    "main": "#34508C",
+    "accent": "#E8C47A",
+    "sections": [
+      {
+        "key": "courses",
+        "name": "과목 서가",
+        "x": 230,
+        "y": 340,
+        "window": "목록",
+        "icon": "books"
+      },
+      {
+        "key": "before",
+        "name": "수업 전 · 예습",
+        "x": 690,
+        "y": 420,
+        "window": "문서",
+        "icon": "lamp"
+      },
+      {
+        "key": "during",
+        "name": "수업 중 · 노트",
+        "x": 1080,
+        "y": 300,
+        "window": "문서",
+        "icon": "screen"
+      },
+      {
+        "key": "after",
+        "name": "수업 후 · 복습",
+        "x": 900,
+        "y": 610,
+        "window": "문서",
+        "icon": "pen"
+      },
+      {
+        "key": "exam",
+        "name": "시험 준비",
+        "x": 1400,
+        "y": 340,
+        "window": "보드",
+        "icon": "target"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(28,40,72,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#E8C47A"
+    }
+  },
+  {
+    "id": "3F",
+    "name": "어학실",
+    "main": "#3FA07C",
+    "accent": "#F08A6E",
+    "sections": [
+      {
+        "key": "words",
+        "name": "단어장",
+        "x": 240,
+        "y": 640,
+        "window": "카드 덱",
+        "icon": "cards"
+      },
+      {
+        "key": "memorize",
+        "name": "외우기",
+        "x": 731,
+        "y": 315,
+        "window": "카드 덱",
+        "icon": "hourglass"
+      },
+      {
+        "key": "write",
+        "name": "써보기",
+        "x": 1180,
+        "y": 610,
+        "window": "문서",
+        "icon": "pen"
+      },
+      {
+        "key": "patterns",
+        "name": "문장 구성 배우기",
+        "x": 1560,
+        "y": 330,
+        "side": "left",
+        "window": "문장 연습",
+        "icon": "puzzle"
+      },
+      {
+        "key": "pronounce",
+        "name": "발음 부스",
+        "x": 1170,
+        "y": 330,
+        "window": "카드 덱",
+        "icon": "headphones"
+      },
+      {
+        "key": "slang",
+        "name": "슬랭 사전",
+        "x": 905,
+        "y": 468,
+        "window": "슬랭",
+        "icon": "bubble"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(70,122,90,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#F08A6E",
+      "onHighlight": "#FFFFFF"
+    }
+  },
+  {
+    "id": "4F",
+    "name": "생각 서재",
+    "main": "#7A4FA3",
+    "accent": "#D9B8F0",
+    "sections": [
+      {
+        "key": "thoughts",
+        "name": "생각 노트",
+        "x": 1250,
+        "y": 600,
+        "window": "문서",
+        "icon": "feather"
+      },
+      {
+        "key": "map",
+        "name": "생각 지도 (분야 연결)",
+        "x": 930,
+        "y": 330,
+        "window": "벽",
+        "icon": "network"
+      },
+      {
+        "key": "fields",
+        "name": "분야별 서가",
+        "x": 200,
+        "y": 400,
+        "window": "목록",
+        "icon": "books"
+      },
+      {
+        "key": "recap",
+        "name": "주간 리캡",
+        "x": 1370,
+        "y": 450,
+        "window": "달력 · 타임라인",
+        "icon": "calendar"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(52,32,74,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#D9B8F0"
+    }
+  },
+  {
+    "id": "5F",
+    "name": "기록 보관실",
+    "main": "#5F6E3B",
+    "accent": "#C79A5B",
+    "sections": [
+      {
+        "key": "diary",
+        "name": "일기",
+        "x": 330,
+        "y": 700,
+        "window": "문서",
+        "icon": "journal"
+      },
+      {
+        "key": "news",
+        "name": "뉴스 생각",
+        "x": 1470,
+        "y": 560,
+        "window": "문서",
+        "icon": "newspaper"
+      },
+      {
+        "key": "word",
+        "name": "말씀 묵상",
+        "x": 1310,
+        "y": 330,
+        "window": "문서",
+        "icon": "candle"
+      },
+      {
+        "key": "archive",
+        "name": "날짜별 보관함",
+        "x": 880,
+        "y": 330,
+        "window": "달력 · 타임라인",
+        "icon": "calendar"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(40,44,26,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#C79A5B"
+    }
+  },
+  {
+    "id": "6F",
+    "name": "진로 센터",
+    "main": "#1B2547",
+    "accent": "#C9A54C",
+    "sections": [
+      {
+        "key": "jobs",
+        "name": "직무 탐색",
+        "x": 380,
+        "y": 420,
+        "window": "목록",
+        "icon": "signpost"
+      },
+      {
+        "key": "resume",
+        "name": "이력서 작업실",
+        "x": 840,
+        "y": 440,
+        "window": "문서",
+        "icon": "doc"
+      },
+      {
+        "key": "projects",
+        "name": "프로젝트",
+        "x": 990,
+        "y": 700,
+        "window": "프로젝트",
+        "icon": "wrench"
+      },
+      {
+        "key": "interview",
+        "name": "면접 연습실",
+        "x": 1470,
+        "y": 520,
+        "side": "left",
+        "window": "대화",
+        "icon": "mic"
+      },
+      {
+        "key": "applications",
+        "name": "지원 현황",
+        "x": 1140,
+        "y": 350,
+        "window": "보드",
+        "icon": "briefcase"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(18,25,48,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#C9A54C"
+    }
+  },
+  {
+    "id": "7F",
+    "name": "생활 지원실",
+    "main": "#2F6DB5",
+    "accent": "#8DC63F",
+    "sections": [
+      {
+        "key": "trouble",
+        "name": "문제 해결 노트",
+        "x": 1150,
+        "y": 610,
+        "window": "보드",
+        "icon": "wrench"
+      },
+      {
+        "key": "info",
+        "name": "생활 정보 (기기 · 서비스)",
+        "x": 300,
+        "y": 340,
+        "window": "목록",
+        "icon": "devices"
+      },
+      {
+        "key": "solved",
+        "name": "해결 기록철",
+        "x": 1540,
+        "y": 270,
+        "side": "left",
+        "window": "목록",
+        "icon": "binder"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(34,72,122,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#8DC63F"
+    }
+  },
+  {
+    "id": "8F",
+    "name": "창작 스튜디오",
+    "main": "#D2693A",
+    "accent": "#2B3FA3",
+    "sections": [
+      {
+        "key": "ideas",
+        "name": "아이디어 보드",
+        "x": 480,
+        "y": 340,
+        "window": "벽",
+        "icon": "pinboard"
+      },
+      {
+        "key": "workshop",
+        "name": "작업실",
+        "x": 1000,
+        "y": 590,
+        "window": "갤러리",
+        "icon": "palette"
+      },
+      {
+        "key": "gallery",
+        "name": "결과물 갤러리",
+        "x": 1350,
+        "y": 280,
+        "window": "갤러리",
+        "icon": "frame"
+      }
+    ],
+    "glass": {
+      "mode": "dark",
+      "style": "frost",
+      "background": "rgba(52,62,130,0.55)",
+      "text": "#FFF8EE",
+      "highlight": "#D2693A",
+      "onHighlight": "#FFFFFF"
+    }
+  }
+]

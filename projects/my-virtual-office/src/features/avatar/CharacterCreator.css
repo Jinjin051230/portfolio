@@ -1,0 +1,311 @@
+.cc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(60, 48, 70, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.cc-card {
+  width: min(920px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: 26px;
+  background: #fffdf9;
+  box-shadow: 0 30px 80px rgba(60, 40, 80, 0.25);
+}
+
+.cc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 26px 8px;
+}
+
+.cc-head span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #b197fc;
+}
+
+.cc-head h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+
+.cc-close {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f0ea;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.cc-body {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 22px;
+  padding: 10px 26px 26px;
+}
+
+@media (max-width: 760px) {
+  .cc-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cc-stage {
+  position: relative;
+}
+
+.cc-preview,
+.cc-before {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #ffffff, #f6e9f3 60%, #e9e0f7);
+}
+
+.cc-preview {
+  height: 380px;
+}
+
+.cc-before {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 120px;
+  height: 150px;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.cc-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b5b7b;
+}
+
+.cc-before .cc-tag {
+  left: 6px;
+  bottom: 6px;
+}
+
+.cc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cc-quick button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: #f3f0ff;
+  color: #5f3dc4;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cc-options section {
+  margin-bottom: 16px;
+}
+
+.cc-options h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #3e342b;
+}
+
+.cc-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cc-swatches button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px #e6ddd2;
+  cursor: pointer;
+}
+
+.cc-swatches button.on {
+  box-shadow: 0 0 0 3px #7950f2;
+}
+
+.cc-hats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cc-hats button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 58px;
+  border: 2px solid #eee6dc;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a4e44;
+  cursor: pointer;
+}
+
+.cc-hats button span {
+  font-size: 18px;
+}
+
+.cc-hats button.on {
+  border-color: #7950f2;
+  background: #f3f0ff;
+  color: #5f3dc4;
+}
+
+.cc-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.cc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cc-primary,
+.cc-secondary {
+  min-height: 50px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cc-primary {
+  flex: 1;
+  background: linear-gradient(90deg, #b197fc, #f783ac);
+  color: #fff;
+}
+
+.cc-primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cc-secondary {
+  padding: 0 20px;
+  background: #f4f0ea;
+  color: #5a4e44;
+}
+
+.cc-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #a6988a;
+}
+
+/* ---- 탭 · 선택 버튼 ---- */
+.cc-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #f4f0ea;
+}
+.cc-tabs button {
+  flex: 1;
+  padding: 9px 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  color: #6b5b6e;
+}
+.cc-tabs button.on {
+  background: #fff;
+  color: #3a2f3d;
+  box-shadow: 0 2px 8px rgba(60, 40, 80, 0.12);
+}
+.cc-options {
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cc-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+}
+.cc-choices.wide {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+.cc-choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #f7f3ee;
+  cursor: pointer;
+  font-size: 12px;
+  color: #4a3f4d;
+}
+.cc-choices button.on {
+  border-color: #b197fc;
+  background: #f3eeff;
+}
+.cc-ico {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  font-size: 20px;
+}
+.cc-ico img {
+  max-width: 100%;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.cc-lbl {
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* 3D 모델 캐릭터 고르기 */
+.cc-note { margin: 2px 0 10px; color: #7a6e74; font-size: 12px; }
+.cc-inline-btn { border: none; background: #efe7ff; color: #6b4fbf; border-radius: 8px; padding: 3px 8px; font-weight: 700; cursor: pointer; }
+.cc-sprite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto; padding: 2px; }
+.cc-sprite-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 2px solid transparent; border-radius: 12px; background: #f6f1ea; cursor: pointer; }
+.cc-sprite-grid button.on { border-color: #a78bfa; background: #f1ebff; }
+.cc-sprite-grid img { height: 86px; width: auto; object-fit: contain; }
+.cc-sprite-grid span { font-size: 11px; font-weight: 600; color: #5e5258; text-align: center; line-height: 1.2; }
+.cc-model-ico { font-size: 40px !important; line-height: 86px !important; }
+.cc-sprite-3d { margin-top: 10px; width: 100%; padding: 9px; border: 1px dashed #c9bfe6; border-radius: 10px; background: #fff; color: #6b4fbf; font-weight: 700; cursor: pointer; }
+.cc-sprite-3d.on { background: #f1ebff; }

@@ -1,0 +1,459 @@
+/* 3F 문장 구성 배우기 · 6F 프로젝트 · 이력서 Google Docs */
+
+/* ---------- 문장 구성 ---------- */
+.sl-side .lw-seg {
+  flex-wrap: wrap;
+}
+.sl-n {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--g-hl);
+  color: var(--g-on-hl, #fff);
+  vertical-align: 1px;
+}
+.sl-intro {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  opacity: 0.85;
+  padding: 30px;
+}
+.sl-intro p {
+  margin: 0;
+  line-height: 1.7;
+}
+.sl-main {
+  gap: 12px;
+}
+.sl-word {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.sl-word-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sl-word-h h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.sl-pos {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  opacity: 0.85;
+}
+.sl-ko {
+  margin: 0;
+  font-weight: 600;
+}
+.sl-facts {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  opacity: 0.88;
+}
+.sl-facts b {
+  font-weight: 700;
+  margin-right: 6px;
+  color: var(--g-hl);
+}
+.sl-history {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sl-history h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.sl-try {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--s1);
+  overflow: hidden;
+}
+.sl-try-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sl-try-s {
+  flex: 1;
+  min-width: 0;
+}
+.sl-try-h small {
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.sl-score {
+  flex: none;
+  min-width: 34px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+.sl-score.good { background: #2e9b6a; color: #fff; }
+.sl-score.mid { background: #e0a43a; color: #1d1d1d; }
+.sl-score.bad { background: #e0565b; color: #fff; }
+.sl-score.none { background: var(--s2, rgba(255,255,255,.12)); }
+.sl-try .lw-actions,
+.sl-try > .lw-note {
+  padding: 0 12px 10px;
+}
+.sl-fb {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 10px;
+}
+.sl-warn {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(224, 86, 91, 0.22);
+}
+.sl-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sl-row p {
+  margin: 2px 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.sl-mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+.sl-row.ok .sl-mark { background: #2e9b6a; color: #fff; }
+.sl-row.no .sl-mark { background: #e0565b; color: #fff; }
+.sl-fix,
+.sl-better {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+.sl-fix small,
+.sl-better > small {
+  font-weight: 700;
+  color: var(--g-hl);
+}
+.sl-fix p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sl-better p {
+  margin: 4px 0 0;
+}
+.sl-better div small {
+  opacity: 0.75;
+}
+.sl-say {
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  vertical-align: -2px;
+}
+.sl-tip {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ---------- 프로젝트 ---------- */
+.pj {
+  gap: 12px;
+}
+.pj-mini {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.pj-mini i {
+  display: block;
+  height: 100%;
+  background: var(--g-hl);
+}
+.pj-src {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: var(--s1);
+  display: grid;
+  gap: 8px;
+}
+.pj-src summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.pj-src[open] summary {
+  margin-bottom: 8px;
+}
+.pj-head {
+  display: grid;
+  gap: 6px;
+}
+.pj-head p {
+  margin: 0;
+  line-height: 1.6;
+}
+.pj-head b {
+  color: var(--g-hl);
+  margin-right: 6px;
+}
+.pj-tag {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.pj-bar {
+  position: relative;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.pj-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--g-hl);
+  border-radius: 11px;
+  transition: width 0.3s;
+}
+.pj-bar span {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  padding-left: 10px;
+  line-height: 22px;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.pj-phases {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+}
+.pj-phases ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.pj-phases.live ul {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 2px;
+}
+.pj-phases.live > li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: var(--s1);
+}
+.pj-phases.live > li.done {
+  opacity: 0.7;
+}
+.pj-phases.live > li.pj-add-phase {
+  border: 0;
+  background: none;
+  padding: 0;
+  list-style: none;
+}
+.pj-ph-h {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.lib-window .pj-ph-title {
+  width: auto;
+  flex: 0 1 260px;
+  font-weight: 700;
+  background: transparent;
+  border-color: transparent;
+  padding: 2px 6px;
+}
+.lib-window .pj-ph-title:hover,
+.lib-window .pj-ph-title:focus {
+  border-color: var(--line);
+}
+.pj-ph-h small {
+  opacity: 0.75;
+}
+.pj-done {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #2e9b6a;
+  color: #fff;
+}
+.pj-phases.live li > .pj-step,
+.pj-phases.live ul > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.pj-step {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.pj-step input {
+  margin-top: 4px;
+}
+.pj-step input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.pj-x {
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.4;
+  cursor: pointer;
+  font-size: 16px;
+}
+.pj-x:hover {
+  opacity: 1;
+}
+.pj-add {
+  flex: 1;
+}
+.lib-window .pj-add input {
+  padding: 5px 10px;
+  font-size: 13px;
+  background: transparent;
+}
+.pj-risks {
+  font-size: 14px;
+}
+.pj-risks ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.pj-draft-t {
+  font-size: 17px;
+}
+.pj-draft .pj-phases {
+  max-height: 340px;
+  overflow: auto;
+}
+.pj-resume {
+  border: 1px solid var(--g-hl);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.pj-resume-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pj-resume-h b {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.pj-resume .lw-select {
+  width: auto;
+  max-width: 240px;
+}
+
+/* ---------- 이력서 ↔ Google Docs ---------- */
+.rd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  font-size: 14px;
+}
+.rd-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: #4285f4;
+  color: #fff;
+}
+.rd-t {
+  font-weight: 700;
+}
+.rd-s {
+  flex: 1;
+  min-width: 160px;
+  opacity: 0.85;
+}
+.rd-s.error {
+  color: #ff9a9a;
+  opacity: 1;
+}
+.rd-s.saved {
+  color: #8fe0b5;
+  opacity: 1;
+}
+.rd a.lw-btn {
+  text-decoration: none;
+}
+.rd-note {
+  flex-basis: 100%;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+/* 사서에게 확인 (저장 전) */
+.sl-checked { border: 1px solid color-mix(in srgb, var(--g-hl) 55%, transparent); border-radius: 12px; padding: 10px 12px; background: color-mix(in srgb, var(--g-hl) 8%, transparent); }
+.sl-checked-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.sl-checked-h small { margin-left: auto; opacity: 0.7; }

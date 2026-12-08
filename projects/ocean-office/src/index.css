@@ -1,0 +1,24 @@
+:root {
+  /* 게임 창 색: 진한 갈색 테두리 + 크림색 창 */
+  --brown: #5b3a1e;
+  --brown-dark: #3b2410;
+  --cream: #fff4da;
+  --cream-2: #f8e7c2;
+  --cream-3: #efd6a2;
+  --ink: #4a2f17;
+  --ink-soft: #8a6846;
+  --ok: #3f8f4a;
+  --bad: #b8402e;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body { background: #2c5d86; overflow: hidden; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+textarea { font: inherit; }

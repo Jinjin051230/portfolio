@@ -1,0 +1,4736 @@
+{
+ "kind": "study",
+ "course": "CS241",
+ "week": 2,
+ "terms": [
+  {
+   "en": "statement",
+   "ko": "명제",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "T / F",
+   "dk": "참 또는 거짓 중 하나로 정해지는 평서문. False 여도 statement.",
+   "de": "A declarative sentence that is either true or false.",
+   "use": "Argument 의 모든 줄은 statement 여야 validity 를 따질 수 있음.",
+   "ex": "“The sum of the first 100 positive integers is 17.” — a (false) statement [m03-01 p5]",
+   "no": "P, Q, R",
+   "tip": "질문 · 명령 · 명사구 · free variable 이 있는 식은 statement 가 아님."
+  },
+  {
+   "en": "proposition",
+   "ko": "명제",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "synonym",
+   "dk": "statement 와 같은 뜻.",
+   "de": "Another word for statement.",
+   "use": "",
+   "ex": "",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "bivalence",
+   "ko": "이치성",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "T or F",
+   "dk": "모든 statement 는 True 또는 False 중 정확히 하나 — \"half true\" 는 없음.",
+   "de": "Every proposition is strictly True or False.",
+   "use": "\"반쯤 맞다\" 는 답은 항상 오답.",
+   "ex": "“The statement is half true …” — WRONG [m03-02 p5]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "argument",
+   "ko": "논증",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "premises ∴",
+   "dk": "여러 statement 의 나열. 마지막이 conclusion, 나머지가 premises.",
+   "de": "A sequence of statements; the last is the conclusion, the rest are premises.",
+   "use": "Proof 는 argument 의 한 종류.",
+   "ex": "Edith eats vegetables ∴ Edith gets a cookie [m03-a1 p6]",
+   "no": "∴",
+   "tip": ""
+  },
+  {
+   "en": "valid",
+   "ko": "타당한",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "argument",
+   "dk": "premises 가 모두 참이면 conclusion 이 반드시 참이 되는 argument.",
+   "de": "The conclusion must be true whenever all the premises are.",
+   "use": "형식 (구조) 만 봄 — premise 가 실제로 참인지는 안 봄.",
+   "ex": "Edith: valid · Florence: not valid [m03-a1 p6]",
+   "no": "",
+   "tip": "valid ≠ true."
+  },
+  {
+   "en": "sound",
+   "ko": "건전한",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "argument",
+   "dk": "valid 이고 premises 가 실제로 참인 argument.",
+   "de": "Valid, and the premises are actually true.",
+   "use": "Proof = conclusion 이 증명하려는 statement 인 sound argument.",
+   "ex": "",
+   "no": "",
+   "tip": "sound = valid + true premises."
+  },
+  {
+   "en": "atomic statement",
+   "ko": "원자 명제",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "no connective",
+   "dk": "더 작은 statement 로 쪼갤 수 없는 statement.",
+   "de": "A statement that cannot be divided into smaller statements.",
+   "use": "Quantified statement 도 connective 로 쪼개지지 않으면 atomic.",
+   "ex": "“Everybody can be fooled sometimes.” — atomic [m03-09 p7]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "molecular statement",
+   "ko": "분자 명제",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "connectives",
+   "dk": "connective 로 더 작은 statement 를 묶은 statement.",
+   "de": "A statement built from smaller ones with connectives.",
+   "use": "\"not\" 하나만 있어도 molecular.",
+   "ex": "“This shirt is not black.” — molecular (negation) [m03-09 p8]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "connective",
+   "ko": "논리 연결사",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "∧ ∨ → ↔ ¬",
+   "dk": "statement 를 묶거나 바꾸는 기호. 다섯 개.",
+   "de": "An operator that combines or modifies statements.",
+   "use": "전체의 truth value 는 부분의 truth value 만으로 정해짐.",
+   "ex": "",
+   "no": "∧, ∨, →, ↔, ¬",
+   "tip": "¬ 만 unary, 나머지 binary."
+  },
+  {
+   "en": "conjunction",
+   "ko": "논리곱",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "∧",
+   "dk": "P and Q — 둘 다 참일 때만 참.",
+   "de": "P ∧ Q is true when both P and Q are true.",
+   "use": "but · although · even though · yet 도 ∧.",
+   "ex": "“He is smart, but lazy.” → Smart ∧ Lazy [m03-02 p4]",
+   "no": "P ∧ Q",
+   "tip": "Package deal — 하나만 깨면 전체가 False."
+  },
+  {
+   "en": "disjunction",
+   "ko": "논리합",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "∨",
+   "dk": "P or Q — 적어도 하나가 참이면 참 (inclusive).",
+   "de": "P ∨ Q is true when P or Q or both are true.",
+   "use": "",
+   "ex": "17 is prime, or 19 is prime. — True [m03-a2 p8]",
+   "no": "P ∨ Q",
+   "tip": "FF 일 때만 False."
+  },
+  {
+   "en": "negation",
+   "ko": "부정",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "¬",
+   "dk": "not P — P 의 truth value 를 뒤집음.",
+   "de": "¬P is true when P is false.",
+   "use": "",
+   "ex": "¬(P → Q) ≡ P ∧ ¬Q",
+   "no": "¬P",
+   "tip": ""
+  },
+  {
+   "en": "biconditional",
+   "ko": "쌍조건문",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "↔",
+   "dk": "P if and only if Q — 둘의 truth value 가 같으면 참.",
+   "de": "P ↔ Q is true when P and Q have the same truth value.",
+   "use": "(P → Q) ∧ (Q → P).",
+   "ex": "17 is not prime iff 19 is not prime — True (F ↔ F) [m03-a2 p8]",
+   "no": "P ↔ Q",
+   "tip": "F ↔ F 도 True."
+  },
+  {
+   "en": "truth table",
+   "ko": "진리표",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "rows",
+   "dk": "부분의 모든 truth value 조합에 대한 전체의 truth value 표.",
+   "de": "A table listing the truth value of a statement for every combination of its parts.",
+   "use": "두 식이 equivalent 인지 확인할 때 사용.",
+   "ex": "n 개 변수 → 2ⁿ 행",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "tautology",
+   "ko": "항진명제",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "always T",
+   "dk": "모든 경우에 참인 statement.",
+   "de": "A statement that is true in every row of its truth table.",
+   "use": "Troll 3 의 말, P ∨ ¬P.",
+   "ex": "P ∨ ¬P [m03-05 p4]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "law of excluded middle",
+   "ko": "배중률",
+   "sec": "1.1 Connectives & Statements",
+   "tag": "P ∨ ¬P",
+   "dk": "P 또는 ¬P 중 하나는 반드시 참.",
+   "de": "For any proposition P, P ∨ ¬P is true.",
+   "use": "",
+   "ex": "“Either every troll is a knave, or at least one troll is a knight.” — True [m03-05 p8]",
+   "no": "P ∨ ¬P ≡ T",
+   "tip": ""
+  },
+  {
+   "en": "predicate",
+   "ko": "술어",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "P(x)",
+   "dk": "free variable 이 있는 문장. 값을 넣거나 quantifier 를 붙여야 statement.",
+   "de": "A statement-like sentence with a free variable.",
+   "use": "",
+   "ex": "P(x): “x is prime” — P(7) true, P(8) false [m03-a3 p4]",
+   "no": "P(x)",
+   "tip": "predicate 는 False statement 가 아니라 statement 가 아님."
+  },
+  {
+   "en": "open sentence",
+   "ko": "열린 문장",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "free variable",
+   "dk": "free variable 이 남아 있는 식 (= predicate, open formula).",
+   "de": "A sentence containing free variables; it has no truth value yet.",
+   "use": "",
+   "ex": "3 + x = 12 [m03-a2 p3]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "free variable",
+   "ko": "자유변수",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "unbound",
+   "dk": "quantifier 에 묶이지 않은 변수.",
+   "de": "A variable not within the scope of any quantifier.",
+   "use": "하나라도 있으면 statement 가 아님.",
+   "ex": "y in ∃x P(x, y) → ∀x P(x, y) [m03-19 p4]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "bound variable",
+   "ko": "속박변수",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "in scope",
+   "dk": "quantifier 의 scope 안에 있는 변수.",
+   "de": "A variable within the scope of a quantifier.",
+   "use": "",
+   "ex": "x in ∃x P(x, y) [m03-19 p3]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "universal quantifier",
+   "ko": "전칭 기호",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "∀",
+   "dk": "\"모든 x 에 대해\" — 어떤 값을 넣어도 참이어야 참.",
+   "de": "“for all”: ∀x P(x) is true if P(a) is true for every a.",
+   "use": "반례 하나로 깨짐.",
+   "ex": "∀x (O(x) ∨ E(x)) [m03-a3 p6]",
+   "no": "∀x",
+   "tip": ""
+  },
+  {
+   "en": "existential quantifier",
+   "ko": "존재 기호",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "∃",
+   "dk": "\"어떤 x 가 존재\" — 하나라도 참이면 참.",
+   "de": "“there exists”: ∃x P(x) is true if P(a) is true for at least one a.",
+   "use": "witness 하나로 증명.",
+   "ex": "∃x (P(x) ∧ E(x)) — 2 is an even prime [m03-a3 p11]",
+   "no": "∃x",
+   "tip": "\"some\" = 적어도 하나."
+  },
+  {
+   "en": "domain of discourse",
+   "ko": "논의 영역",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "N, Z, …",
+   "dk": "변수가 돌아다니는 값의 범위.",
+   "de": "The set of values a quantified variable ranges over.",
+   "use": "도메인이 바뀌면 truth value 도 바뀜.",
+   "ex": "∀x ∃y (y < x): false over N, true over Z [m03-a3 p9]",
+   "no": "",
+   "tip": "이 과목 기본값: N = {0, 1, 2, …}."
+  },
+  {
+   "en": "universal generalization",
+   "ko": "전칭 일반화",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "∀ in front",
+   "dk": "모든 free variable 앞에 ∀ 를 붙여 statement 로 만드는 것.",
+   "de": "Binding all free variables with ∀ to make a statement.",
+   "use": "",
+   "ex": "∀y (∃x P(x, y) → ∀x P(x, y)) [m03-19 p5]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "witness",
+   "ko": "증거 (예)",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "P(c) true",
+   "dk": "∃x P(x) 를 증명하는 구체적인 값 c.",
+   "de": "A specific element c with P(c) true; it proves ∃x P(x).",
+   "use": "",
+   "ex": "x = 15 for “17x + 1 is even” [m03-17 p7]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "counterexample",
+   "ko": "반례",
+   "sec": "1.1 Predicates & Quantifiers",
+   "tag": "P(c) false",
+   "dk": "∀x P(x) (또는 P → Q) 를 깨는 값 — hypothesis 는 참, conclusion 은 거짓.",
+   "de": "An element where the claim fails; for P → Q, P true and Q false.",
+   "use": "하나면 universal claim 이 False.",
+   "ex": "x = 5 for ∀x (x > 3 → x is even) [m03-07 p4]",
+   "no": "",
+   "tip": "hypothesis 밖의 대상은 반례가 아님."
+  },
+  {
+   "en": "implication",
+   "ko": "함의 (조건문)",
+   "sec": "1.2 Implications",
+   "tag": "→",
+   "dk": "If P, then Q — P 참이고 Q 거짓일 때만 거짓.",
+   "de": "P → Q is true provided P is false or Q is true.",
+   "use": "정리 (theorem) 는 대부분 ∀x (P(x) → Q(x)) 꼴.",
+   "ex": "If 5 < 3, then 5 + 3 = 8. — True [m04-a1 p6]",
+   "no": "P → Q",
+   "tip": "TF 만 False."
+  },
+  {
+   "en": "hypothesis",
+   "ko": "가정",
+   "sec": "1.2 Implications",
+   "tag": "antecedent",
+   "dk": "P → Q 의 P (premise, antecedent).",
+   "de": "P in P → Q.",
+   "use": "",
+   "ex": "",
+   "no": "P",
+   "tip": ""
+  },
+  {
+   "en": "conclusion",
+   "ko": "결론",
+   "sec": "1.2 Implications",
+   "tag": "consequent",
+   "dk": "P → Q 의 Q (consequent).",
+   "de": "Q in P → Q.",
+   "use": "",
+   "ex": "",
+   "no": "Q",
+   "tip": ""
+  },
+  {
+   "en": "vacuous truth",
+   "ko": "공허한 참",
+   "sec": "1.2 Implications",
+   "tag": "F → Q",
+   "dk": "hypothesis 가 거짓이면 implication 은 자동으로 참.",
+   "de": "If P is false, P → Q is true regardless of Q.",
+   "use": "일반 사실이 참일 수 있으려면 이렇게 정의해야 함.",
+   "ex": "If 0 = 1, then 1 = 1. — True [m04-a2 p8]",
+   "no": "F → Q ≡ T",
+   "tip": "Timmy 는 화낼 권리가 없음."
+  },
+  {
+   "en": "converse",
+   "ko": "역",
+   "sec": "1.2 Implications",
+   "tag": "Q → P",
+   "dk": "P → Q 의 화살표를 뒤집은 것.",
+   "de": "The converse of P → Q is Q → P.",
+   "use": "원래 문장과 truth value 가 다를 수 있음.",
+   "ex": "All rectangles are squares — false [m04-a3 p5]",
+   "no": "Q → P",
+   "tip": "converse 를 원문처럼 쓰는 것이 가장 흔한 오류."
+  },
+  {
+   "en": "contrapositive",
+   "ko": "대우",
+   "sec": "1.2 Implications",
+   "tag": "¬Q → ¬P",
+   "dk": "뒤집고 둘 다 부정한 것. 원래 문장과 항상 같은 truth value.",
+   "de": "The contrapositive of P → Q is ¬Q → ¬P; it is equivalent to P → Q.",
+   "use": "Proof by contrapositive 의 기초.",
+   "ex": "If it is not a rectangle, then it is not a square [m04-a3 p5]",
+   "no": "¬Q → ¬P",
+   "tip": "대우 = 원문."
+  },
+  {
+   "en": "inverse",
+   "ko": "이",
+   "sec": "1.2 Implications",
+   "tag": "¬P → ¬Q",
+   "dk": "둘 다 부정한 것 (converse 의 contrapositive).",
+   "de": "The inverse of P → Q is ¬P → ¬Q.",
+   "use": "converse 와 항상 같은 truth value.",
+   "ex": "If you do not clean your room, you cannot go to the party [m04-a3 p3]",
+   "no": "¬P → ¬Q",
+   "tip": ""
+  },
+  {
+   "en": "necessary",
+   "ko": "필요조건",
+   "sec": "1.2 Implications",
+   "tag": "Q → P",
+   "dk": "\"P is necessary for Q\" = Q → P. 없으면 안 되는 것.",
+   "de": "“P is necessary for Q” means Q → P.",
+   "use": "화살표의 도착점.",
+   "ex": "Being black is necessary for a spade [m04-a4 p7]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "sufficient",
+   "ko": "충분조건",
+   "sec": "1.2 Implications",
+   "tag": "P → Q",
+   "dk": "\"P is sufficient for Q\" = P → Q. 있으면 충분히 보장하는 것.",
+   "de": "“P is sufficient for Q” means P → Q.",
+   "use": "화살표의 출발점.",
+   "ex": "Being a spade is sufficient for black [m04-a4 p7]",
+   "no": "",
+   "tip": ""
+  },
+  {
+   "en": "if and only if",
+   "ko": "필요충분조건",
+   "sec": "1.2 Implications",
+   "tag": "iff",
+   "dk": "P ↔ Q — 양방향 implication.",
+   "de": "P iff Q means (P → Q) ∧ (Q → P).",
+   "use": "\"P if Q\" = Q → P, \"P only if Q\" = P → Q.",
+   "ex": "I sing iff I’m in the shower [m04-a4 p3]",
+   "no": "P ↔ Q",
+   "tip": "only if 뒤가 conclusion."
+  },
+  {
+   "en": "unless",
+   "ko": "~하지 않으면",
+   "sec": "1.2 Implications",
+   "tag": "if not",
+   "dk": "\"P unless Q\" = \"if not Q, then P\".",
+   "de": "“P unless Q” means ¬Q → P.",
+   "use": "",
+   "ex": "I am not dreaming unless I am asleep [m04-a4 p4]",
+   "no": "¬Q → P",
+   "tip": ""
+  }
+ ],
+ "formulas": [
+  {
+   "name": "Truth table of the connectives",
+   "ko": "connective 진리표",
+   "cat": "1.1 Connectives & Statements",
+   "f": "∧: TT만 T · ∨: FF만 F · →: TF만 F · ↔: 같으면 T",
+   "parts": [
+    {
+     "sym": "∧",
+     "mean": "and (conjunction)"
+    },
+    {
+     "sym": "∨",
+     "mean": "or (inclusive disjunction)"
+    },
+    {
+     "sym": "→",
+     "mean": "if … then (implication)"
+    },
+    {
+     "sym": "↔",
+     "mean": "iff (biconditional)"
+    },
+    {
+     "sym": "¬",
+     "mean": "not (negation)"
+    }
+   ],
+   "ex": "각 connective 마다 \"예외 행\" 하나만 기억하면 표 전체가 나와요.",
+   "how": [
+    "부분 statement 의 truth value 를 먼저 정함",
+    "안쪽 괄호부터 계산",
+    "각 connective 의 예외 행만 확인"
+   ],
+   "exs": [
+    {
+     "q": "17 is prime, or 18 is prime.",
+     "a": "T ∨ F = T"
+    },
+    {
+     "q": "17 is not prime iff 19 is not prime.",
+     "a": "F ↔ F = T"
+    }
+   ],
+   "pit": "or 는 inclusive — 둘 다 참이어도 참."
+  },
+  {
+   "name": "Law of Excluded Middle",
+   "ko": "배중률",
+   "cat": "1.1 Connectives & Statements",
+   "f": "P ∨ ¬P ≡ T",
+   "parts": [
+    {
+     "sym": "P",
+     "mean": "아무 statement"
+    },
+    {
+     "sym": "≡ T",
+     "mean": "항상 참 (tautology)"
+    }
+   ],
+   "ex": "P 와 그 부정 중 하나는 반드시 참이라, 둘을 or 로 묶으면 항상 참이에요.",
+   "how": [
+    "문장이 \"P 또는 (P 의 부정)\" 꼴인지 확인",
+    "¬∀ = ∃¬ 를 이용해 부정이 맞는지 검사"
+   ],
+   "exs": [
+    {
+     "q": "Either every troll is a knave, or at least one troll is a knight.",
+     "a": "P ∨ ¬P → True"
+    }
+   ],
+   "pit": "말하는 사람이 knave 여도, 확인할 수 없어도 상관없음."
+  },
+  {
+   "name": "Short-circuit rules",
+   "ko": "단락 규칙",
+   "cat": "1.1 Connectives & Statements",
+   "f": "P ∧ F ≡ F · P ∨ T ≡ T · P ∧ T ≡ P · P ∨ F ≡ P",
+   "parts": [
+    {
+     "sym": "P",
+     "mean": "모르는 statement"
+    },
+    {
+     "sym": "T / F",
+     "mean": "알고 있는 부분"
+    }
+   ],
+   "ex": "모르는 부분이 있어도, 아는 부분이 전체를 고정하면 답이 정해져요.",
+   "how": [
+    "아는 부분의 truth value 를 넣음",
+    "∧ 에 F, ∨ 에 T 가 있으면 고정",
+    "아니면 \"impossible to determine\""
+   ],
+   "exs": [
+    {
+     "q": "8 is my favorite number, and 3 is not prime.",
+     "a": "P ∧ F = F"
+    },
+    {
+     "q": "4 is my favorite number, or 4 is prime.",
+     "a": "P ∨ F = P → impossible"
+    }
+   ],
+   "pit": "P ∧ T 는 P 로 남아요 — True 가 아님."
+  },
+  {
+   "name": "Knight / knave consistency",
+   "ko": "기사 · 건달 일관성",
+   "cat": "1.1 Connectives & Statements",
+   "f": "(A ↔ S₁) ∧ (B ↔ S₂) ∧ (C ↔ S₃)",
+   "parts": [
+    {
+     "sym": "A, B, C",
+     "mean": "각 인물이 knight 이면 T"
+    },
+    {
+     "sym": "Sᵢ",
+     "mean": "i 번째 인물의 말"
+    }
+   ],
+   "ex": "Knight 의 말은 참, knave 의 말은 거짓 — 즉 \"정체 = 말의 truth value\".",
+   "how": [
+    "각 말을 A, B, C 로 기호화",
+    "tautology / 모순인 말부터 처리",
+    "2ⁿ 경우 중 세 조건을 모두 만족하는 행 찾기"
+   ],
+   "exs": [
+    {
+     "q": "Troll 2: “Troll 1 is lying.”",
+     "a": "S₂ ≡ ¬A"
+    },
+    {
+     "q": "Three trolls",
+     "a": "A = T, B = F, C = T"
+    }
+   ],
+   "pit": "\"Troll 1 is lying\" 은 Troll 1 의 말이 False ⟺ Troll 1 이 knave."
+  },
+  {
+   "name": "Quantifier negation (De Morgan)",
+   "ko": "quantifier 의 부정",
+   "cat": "1.1 Predicates & Quantifiers",
+   "f": "¬∀x P(x) ≡ ∃x ¬P(x) · ¬∃x P(x) ≡ ∀x ¬P(x)",
+   "parts": [
+    {
+     "sym": "¬∀",
+     "mean": "모두는 아님 = 적어도 하나는 실패"
+    },
+    {
+     "sym": "¬∃",
+     "mean": "하나도 없음 = 모두 실패"
+    }
+   ],
+   "ex": "¬ 를 quantifier 너머로 밀 때마다 ∀ ↔ ∃ 를 뒤집고, 맨 안쪽 predicate 를 부정해요.",
+   "how": [
+    "맨 앞 quantifier 부터 하나씩 뒤집기",
+    "¬ 를 predicate 까지 밀기",
+    "→ 가 있으면 ¬(P → Q) ≡ P ∧ ¬Q"
+   ],
+   "exs": [
+    {
+     "q": "¬∃y ∀x P(x, y)",
+     "a": "∀y ∃x ¬P(x, y)"
+    },
+    {
+     "q": "“Not every troll is a knave.”",
+     "a": "∃x ¬Knave(x): some troll is a knight"
+    }
+   ],
+   "pit": "quantifier 를 안 뒤집거나 (∀x ∀y ¬P) 하나만 뒤집는 실수."
+  },
+  {
+   "name": "Translating every / some",
+   "ko": "every 와 some 번역",
+   "cat": "1.1 Predicates & Quantifiers",
+   "f": "Every P is Q: ∀x (P(x) → Q(x)) · Some P is Q: ∃x (P(x) ∧ Q(x))",
+   "parts": [
+    {
+     "sym": "∀ … →",
+     "mean": "every 는 화살표"
+    },
+    {
+     "sym": "∃ … ∧",
+     "mean": "some 은 and"
+    }
+   ],
+   "ex": "Every 는 \"P 이면 Q\" 라 화살표, some 은 \"P 이면서 Q 인 것이 있다\" 라 ∧ 예요.",
+   "how": [
+    "주어 (P-thing) 와 술어 (Q) 를 나눔",
+    "every → ∀ + →, some → ∃ + ∧"
+   ],
+   "exs": [
+    {
+     "q": "All mammals have hair.",
+     "a": "∀x (M(x) → H(x))"
+    },
+    {
+     "q": "Some cats can swim.",
+     "a": "∃x (C(x) ∧ S(x))"
+    }
+   ],
+   "pit": "∃x (C(x) → S(x)) 는 cat 이 아닌 것 하나로 참이 돼 버림."
+  },
+  {
+   "name": "Order of quantifiers",
+   "ko": "quantifier 순서",
+   "cat": "1.1 Predicates & Quantifiers",
+   "f": "∃x ∀y P(x, y) ⟹ ∀y ∃x P(x, y) (역은 성립 안 함)",
+   "parts": [
+    {
+     "sym": "∃∀",
+     "mean": "하나의 x 가 모든 y 에 통함 (강함)"
+    },
+    {
+     "sym": "∀∃",
+     "mean": "y 마다 x 가 달라도 됨 (약함)"
+    }
+   ],
+   "ex": "∃∀ 가 참이면 그 x 를 모든 y 에 쓰면 되니 ∀∃ 도 참. 반대는 x 가 y 마다 달라 하나로 못 묶을 수 있어요.",
+   "how": [
+    "바깥 quantifier = 먼저 고르는 쪽",
+    "∀∃ 는 안쪽 값을 바깥 값에 맞춰 고름",
+    "표로 보기: ∃x∀y = 전부 T 인 행, ∀y∃x = 모든 열에 T"
+   ],
+   "exs": [
+    {
+     "q": "P(x, y): x < y over N. ∀x ∃y P?",
+     "a": "True (y = x + 1)"
+    },
+    {
+     "q": "∃y ∀x P?",
+     "a": "False (N 에 최댓값 없음)"
+    }
+   ],
+   "pit": "순서를 바꾸면 의미 · truth value 가 바뀜."
+  },
+  {
+   "name": "Existential / universal deduction",
+   "ko": "하나의 예로 알 수 있는 것",
+   "cat": "1.1 Predicates & Quantifiers",
+   "f": "P(c) ⟹ ∃x P(x) · ¬P(c) ⟹ ¬∀x P(x)",
+   "parts": [
+    {
+     "sym": "P(c) 참",
+     "mean": "∃ 는 참, ∀ 는 알 수 없음"
+    },
+    {
+     "sym": "P(c) 거짓",
+     "mean": "∀ 는 거짓, ∃ 는 알 수 없음"
+    }
+   ],
+   "ex": "Witness 하나는 ∃ 를, counterexample 하나는 ∀ 를 결정해요. 나머지 방향은 예시 하나로 결론 못 내요.",
+   "how": [
+    "P(c) 를 계산",
+    "참이면 ∃ 결정, 거짓이면 ∀ 결정",
+    "나머지는 \"nothing\""
+   ],
+   "exs": [
+    {
+     "q": "P(x): 17x + 1 is even. P(15)?",
+     "a": "True → ∃ true, ∀ nothing"
+    },
+    {
+     "q": "P(x): 18x + 1 is even. P(15)?",
+     "a": "False → ∀ false, ∃ nothing"
+    }
+   ],
+   "pit": "예시 하나로 ∀ 를 \"증명\" 하는 실수."
+  },
+  {
+   "name": "Implication truth table",
+   "ko": "함의 진리표",
+   "cat": "1.2 Implications",
+   "f": "P → Q is false only when P = T and Q = F",
+   "parts": [
+    {
+     "sym": "P",
+     "mean": "hypothesis (antecedent)"
+    },
+    {
+     "sym": "Q",
+     "mean": "conclusion (consequent)"
+    }
+   ],
+   "ex": "Implication 은 \"P 이면 Q 를 보장한다\" 는 약속. P 가 일어나지 않으면 약속을 어긴 게 아니에요.",
+   "how": [
+    "P 가 False 인가? → True (vacuous)",
+    "Q 가 True 인가? → True",
+    "둘 다 아니면 (T → F) False"
+   ],
+   "exs": [
+    {
+     "q": "If 0 = 1, then 1 = 1.",
+     "a": "F → T = T"
+    },
+    {
+     "q": "If 8 is prime, then the 7624th digit of π is 8.",
+     "a": "F → ? = T"
+    }
+   ],
+   "pit": "인과관계는 상관없음 — truth value 만 봄."
+  },
+  {
+   "name": "Negation of an implication",
+   "ko": "함의의 부정",
+   "cat": "1.2 Implications",
+   "f": "¬(P → Q) ≡ P ∧ ¬Q",
+   "parts": [
+    {
+     "sym": "P ∧ ¬Q",
+     "mean": "hypothesis 는 참, conclusion 은 거짓"
+    }
+   ],
+   "ex": "P → Q 를 깨는 유일한 방법이 T → F 라서, 부정은 \"P 이면서 not Q\" 예요. 부정은 implication 이 아니라 conjunction.",
+   "how": [
+    "P 는 그대로",
+    "Q 를 부정",
+    "∧ 로 연결"
+   ],
+   "exs": [
+    {
+     "q": "If a movie is MCU, then it is good.",
+     "a": "Negation: some MCU movie is not good"
+    },
+    {
+     "q": "∀x (x > 3 → x is even)",
+     "a": "Negation: ∃x (x > 3 ∧ x is odd)"
+    }
+   ],
+   "pit": "¬P → ¬Q 나 P → ¬Q 로 쓰는 실수."
+  },
+  {
+   "name": "Material implication",
+   "ko": "실질 함의",
+   "cat": "1.2 Implications",
+   "f": "P → Q ≡ ¬P ∨ Q",
+   "parts": [
+    {
+     "sym": "¬P ∨ Q",
+     "mean": "P 가 아니거나 Q"
+    }
+   ],
+   "ex": "네 행 모두에서 두 식의 값이 같아요. implication 을 or 로 바꿔 단순화할 때 써요.",
+   "how": [
+    "P → Q 를 ¬P ∨ Q 로 바꿈",
+    "상수 T/F 가 있으면 identity law 로 정리"
+   ],
+   "exs": [
+    {
+     "q": "M₂ → F",
+     "a": "¬M₂ ∨ F ≡ ¬M₂"
+    },
+    {
+     "q": "P → T",
+     "a": "¬P ∨ T ≡ T"
+    }
+   ],
+   "pit": "P ∨ ¬Q 와 헷갈리지 않기."
+  },
+  {
+   "name": "Implication simplification",
+   "ko": "상수가 있는 함의",
+   "cat": "1.2 Implications",
+   "f": "P → F ≡ ¬P · P → T ≡ T · F → P ≡ T · T → P ≡ P",
+   "parts": [
+    {
+     "sym": "F, T",
+     "mean": "참 · 거짓 상수"
+    }
+   ],
+   "ex": "상수가 어느 쪽에 있느냐에 따라 바로 정리돼요. P → F ≡ ¬P 는 proof by contradiction 의 기호 버전.",
+   "how": [
+    "상수가 hypothesis 쪽인지 conclusion 쪽인지 확인",
+    "표의 규칙 적용"
+   ],
+   "exs": [
+    {
+     "q": "If 3 is prime, then 3 is my favorite number.",
+     "a": "T → Q ≡ Q → impossible to determine"
+    },
+    {
+     "q": "M₂ ≡ T ∧ (M₂ → F)",
+     "a": "≡ ¬M₂ → paradox"
+    }
+   ],
+   "pit": ""
+  },
+  {
+   "name": "Converse · contrapositive · inverse",
+   "ko": "역 · 대우 · 이",
+   "cat": "1.2 Implications",
+   "f": "P → Q ≡ ¬Q → ¬P · Q → P ≡ ¬P → ¬Q",
+   "parts": [
+    {
+     "sym": "Q → P",
+     "mean": "converse (역)"
+    },
+    {
+     "sym": "¬Q → ¬P",
+     "mean": "contrapositive (대우)"
+    },
+    {
+     "sym": "¬P → ¬Q",
+     "mean": "inverse (이)"
+    }
+   ],
+   "ex": "원문과 대우는 항상 같은 truth value, 역과 이도 서로 같아요. 원문과 역은 다를 수 있어요.",
+   "how": [
+    "화살표 뒤집기 → converse",
+    "둘 다 부정 → inverse",
+    "둘 다 → contrapositive",
+    "quantifier 는 그대로"
+   ],
+   "exs": [
+    {
+     "q": "All squares are rectangles.",
+     "a": "contrapositive true, converse false"
+    },
+    {
+     "q": "9 cards → 3 of one suit",
+     "a": "contrapositive: ≤ 2 per suit → ≤ 8 cards, so true"
+    }
+   ],
+   "pit": "converse 나 inverse 를 원문과 같다고 생각하기."
+  },
+  {
+   "name": "Necessary and sufficient",
+   "ko": "필요 · 충분 조건",
+   "cat": "1.2 Implications",
+   "f": "P sufficient for Q: P → Q · P necessary for Q: Q → P · both: P ↔ Q",
+   "parts": [
+    {
+     "sym": "sufficient",
+     "mean": "화살표의 출발점"
+    },
+    {
+     "sym": "necessary",
+     "mean": "화살표의 도착점"
+    },
+    {
+     "sym": "iff",
+     "mean": "양방향"
+    }
+   ],
+   "ex": "Sufficient 는 \"그것만 알아도 결론을 낼 수 있다\", necessary 는 \"그게 없으면 결론이 불가능하다\".",
+   "how": [
+    "문장에서 화살표 방향 결정",
+    "출발점 = sufficient, 도착점 = necessary",
+    "\"P only if Q\" = P → Q, \"P if Q\" = Q → P, \"P unless Q\" = ¬Q → P"
+   ],
+   "exs": [
+    {
+     "q": "If my card is a spade, then it is black.",
+     "a": "spade sufficient for black; black necessary for spade"
+    },
+    {
+     "q": "I dream only if I am asleep.",
+     "a": "dream → asleep"
+    }
+   ],
+   "pit": "\"only if\" 와 \"if\" 의 방향을 거꾸로 쓰는 실수."
+  },
+  {
+   "name": "Biconditional",
+   "ko": "쌍조건",
+   "cat": "1.2 Implications",
+   "f": "P ↔ Q ≡ (P → Q) ∧ (Q → P)",
+   "parts": [
+    {
+     "sym": "→",
+     "mean": "forward (only if)"
+    },
+    {
+     "sym": "←",
+     "mean": "backward (if)"
+    }
+   ],
+   "ex": "Iff 는 두 방향 implication 이에요. 증명할 때도 두 방향을 따로 보여야 해요.",
+   "how": [
+    "forward P → Q 확인",
+    "backward Q → P 확인",
+    "둘 다 참이면 P ↔ Q"
+   ],
+   "exs": [
+    {
+     "q": "I sing iff I’m in the shower.",
+     "a": "(sing → shower) ∧ (shower → sing)"
+    }
+   ],
+   "pit": "F ↔ F 도 True."
+  }
+ ],
+ "book": {
+  "title": "CS241 2주차 · 복습 · Mathematical Statements & Implications",
+  "summary": "Statement = True 또는 False 인 평서문 (False 여도 statement). 질문 · 명령 · 명사구 · free variable 이 있는 식은 아님.\n다섯 connective: ∧ (TT 만 T), ∨ (FF 만 F, inclusive), → (TF 만 F), ↔ (같으면 T), ¬ (뒤집기). 전체의 참거짓은 부분의 truth value 만으로 정해짐.\nPredicate P(x) 에 값을 넣거나 ∀ · ∃ 로 bind 하면 statement. every → ∀ + →, some → ∃ + ∧. ¬∀ = ∃¬, ¬∃ = ∀¬. quantifier 순서와 domain 이 truth value 를 바꿈.\nP → Q 는 P 참 · Q 거짓일 때만 거짓 — hypothesis 가 거짓이면 vacuously true. ¬(P → Q) ≡ P ∧ ¬Q, P → Q ≡ ¬P ∨ Q.\nContrapositive ¬Q → ¬P 는 원문과 동치, converse Q → P 는 아닐 수 있음. P sufficient for Q = P → Q, P necessary for Q = Q → P, 둘 다 = P ↔ Q.",
+  "sections": [
+   {
+    "heading": "Three trolls",
+    "ko": "세 트롤 퍼즐",
+    "pages": "m03-a1-three-trolls · p1",
+    "points": [
+     "NJIT – CS 241 – Meeting 3, Act 1",
+     "DMOI § 1.1"
+    ],
+    "explain": "Meeting 3 은 DMOI 1.1 \"Mathematical Statements\" 예요. 퍼즐 하나로 시작해서 \"logic 이란 무엇을 다루는가\" 를 먼저 느끼게 하는 구성이에요.",
+    "fig": 0
+   },
+   {
+    "heading": "A bridge, three trolls",
+    "ko": "다리를 지키는 세 트롤",
+    "pages": "m03-a1-three-trolls · p2",
+    "points": [
+     "Each troll is either a knight (always tells the truth) or a knave (always lies).",
+     "Troll 1: If I am a knave, then there are exactly two knights here.",
+     "Troll 2: Troll 1 is lying.",
+     "Troll 3: Either we are all knaves, or at least one of us is a knight.",
+     "Which troll is which?"
+    ],
+    "explain": "Knight 는 항상 참말, knave 는 항상 거짓말을 해요. 그래서 \"knight 가 한 말은 True, knave 가 한 말은 False\" 라는 규칙 하나로 모든 경우를 따질 수 있어요. 답은 Troll 1 = knight, Troll 2 = knave, Troll 3 = knight (풀이는 Act 11 슬라이드).",
+    "fig": 1
+   },
+   {
+    "heading": "Which troll is which?",
+    "ko": "누가 knight 인가?",
+    "pages": "m03-a1-three-trolls · p3",
+    "points": [
+     "Decide. Then write down how you know.",
+     "Start with Troll 1: what would follow if Troll 1 were a knave — so that its statement is false?"
+    ],
+    "explain": "힌트: Troll 1 이 knave 라고 가정하면 \"If I am a knave, then …\" 의 hypothesis 가 True 가 돼요. 그런데 knave 의 말은 False 여야 하므로 conclusion \"exactly two knights\" 가 False 여야 해요. 이렇게 \"가정 → 결과 따라가기 → 모순이면 버리기\" 가 이번 주의 기본 기술이에요.",
+    "fig": 2
+   },
+   {
+    "heading": "What did we just do?",
+    "ko": "방금 한 것은 무엇인가",
+    "pages": "m03-a1-three-trolls · p4",
+    "points": [
+     "every troll’s sentence was true or false — nothing in between",
+     "we supposed one value, followed the consequences, and ruled cases out",
+     "that is logic: the study of consequence",
+     "Given some statements, what must follow?"
+    ],
+    "explain": "Logic 은 \"주어진 statement 들로부터 무엇이 반드시 따라 나오는가 (consequence)\" 를 다루는 학문이에요. 핵심 전제는 모든 문장이 True 아니면 False — 중간이 없다는 것 (bivalence).",
+    "fig": 3
+   },
+   {
+    "heading": "Arguments",
+    "ko": "논증",
+    "pages": "m03-a1-three-trolls · p5",
+    "points": [
+     "An argument is a sequence of statements; the last is the conclusion, the rest are premises.",
+     "valid: the conclusion must be true whenever all the premises are",
+     "sound: valid, and the premises are actually true",
+     "a proof of a statement is a sound argument whose conclusion is that statement",
+     "Definition 1.1.2."
+    ],
+    "explain": "Valid 는 \"형식\" 의 문제예요 — premises 가 전부 True 라면 conclusion 도 반드시 True 가 되는 구조. Sound 는 거기에 \"premises 가 실제로 True\" 까지 더한 것. Proof = conclusion 이 증명하려는 statement 인 sound argument. 시험에서 valid 와 sound 를 구분하라는 문제가 자주 나와요.",
+    "fig": 4
+   },
+   {
+    "heading": "Edith and Florence",
+    "ko": "에디스와 플로렌스",
+    "pages": "m03-a1-three-trolls · p6",
+    "points": [
+     "If Edith eats her vegetables, then she can have a cookie. Edith eats her vegetables. ∴ Edith gets a cookie.",
+     "Florence must eat her vegetables to get a cookie. Florence eats her vegetables. ∴ Florence gets a cookie.",
+     "Which argument is valid? What is the difference?"
+    ],
+    "explain": "Edith 의 argument 는 valid (vegetables → cookie, vegetables 이므로 cookie). Florence 는 invalid — \"must eat vegetables to get a cookie\" 는 cookie → vegetables 라는 뜻이라, vegetables 를 먹었다고 cookie 가 보장되지 않아요.",
+    "fig": 5
+   },
+   {
+    "heading": "The difference is one word",
+    "ko": "차이는 단어 하나",
+    "pages": "m03-a1-three-trolls · p7",
+    "points": [
+     "Edith: if vegetables, then cookie — vegetables are enough",
+     "Florence: must eat vegetables — vegetables are required, maybe not enough (she may also have to clean her room)",
+     "everyday language lets the “other direction” slide. Mathematics never does.",
+     "Example 1.1.3. “Enough” and “required” get precise names in meeting 4."
+    ],
+    "explain": "\"Enough\" = sufficient (P → Q 에서 P), \"required\" = necessary (P → Q 에서 Q). 일상 언어는 방향을 대충 넘기지만 수학은 절대 넘기지 않아요. Meeting 4 의 necessary / sufficient 로 이어져요.",
+    "fig": 6
+   },
+   {
+    "heading": "So: what counts as a statement?",
+    "ko": "그럼 statement 란?",
+    "pages": "m03-a1-three-trolls · p8",
+    "points": [
+     "A statement is a declarative sentence that is either true or false.",
+     "Definition 1.1.5. Validity is a relationship between truth values, so every line of an argument has to have one."
+    ],
+    "explain": "Statement = True 또는 False 인 평서문. Argument 의 모든 줄은 truth value 를 가져야 validity 를 따질 수 있으니, statement 가 아닌 문장(질문, 명령, free variable 이 있는 식)은 argument 에 쓸 수 없어요.",
+    "fig": 7
+   },
+   {
+    "heading": "What is a statement?",
+    "ko": "statement 란 무엇인가",
+    "pages": "m03-a2-what-is-a-statement · p1",
+    "points": [
+     "NJIT – CS 241 – Meeting 3, Act 2",
+     "DMOI § 1.1"
+    ],
+    "explain": "이번 Act 는 statement 판별 → atomic / molecular → 다섯 connective → truth table 순서로 가요.",
+    "fig": 8
+   },
+   {
+    "heading": "Statement, or not?",
+    "ko": "statement 인가 아닌가",
+    "pages": "m03-a2-what-is-a-statement · p2",
+    "points": [
+     "1. Telephone numbers in the USA have 10 digits.  2. Would you like some cake?",
+     "3. The moon is made of cheese.  4. The sum of two squares.  5. 42 is a perfect square.",
+     "6. 1 + 3 + 5 + 7 + · · · + (2n + 1)",
+     "7. Every even number greater than 2 can be expressed as the sum of two primes.",
+     "8. Go to your room!  9. 3 + 7 = 12  10. 3 + x = 12"
+    ],
+    "explain": "Statement: 1, 3, 5, 7, 9. (3 · 5 · 9 는 False 지만 statement 예요 — False 여도 statement. 7 은 Goldbach 추측으로 아직 아무도 모르지만, True 아니면 False 이므로 statement.) Not: 2 (질문), 4 · 6 (명사구 / 식 — 주장이 없음), 8 (명령), 10 (free variable x).",
+    "fig": 9
+   },
+   {
+    "heading": "Two ways to fail",
+    "ko": "statement 가 못 되는 두 가지",
+    "pages": "m03-a2-what-is-a-statement · p3",
+    "points": [
+     "questions, commands, fragments: “Would you like some cake?” “The sum of two squares.”",
+     "a free variable: 3 + x = 12 is true for some x and false for others — so right now it is neither",
+     "Two repairs for the second kind:",
+     "  substitute: “3 + x = 12 where x = 9” (true)",
+     "  quantify: “for all x, 3 + x = 12” (false)"
+    ],
+    "explain": "Free variable 이 있는 문장은 고칠 방법이 두 가지예요: 값을 substitute 하거나, quantifier (∀, ∃) 로 bind 하기. 둘 다 하면 statement 가 돼요. \"free variable 이 있으니 false statement\" 라고 답하면 틀려요 — 아예 statement 가 아니에요.",
+    "fig": 10
+   },
+   {
+    "heading": "Atomic and molecular",
+    "ko": "원자 · 분자 statement",
+    "pages": "m03-a2-what-is-a-statement · p4",
+    "points": [
+     "atomic: cannot be divided into smaller statements",
+     "molecular: built from smaller ones with connectives",
+     "Telephone numbers in the USA have 10 digits, and 42 is a perfect square. Two statements, one connective."
+    ],
+    "explain": "Atomic = 더 쪼갤 수 없는 statement, molecular = connective (and, or, if…then, iff, not) 로 묶인 statement. \"not\" 하나만 붙어도 molecular 예요 (This shirt is not black).",
+    "fig": 11
+   },
+   {
+    "heading": "The five connectives",
+    "ko": "다섯 가지 connective",
+    "pages": "m03-a2-what-is-a-statement · p5",
+    "points": [
+     "P ∧ Q — P and Q — conjunction",
+     "P ∨ Q — P or Q — disjunction",
+     "P → Q — if P, then Q — implication",
+     "P ↔ Q — P if and only if Q — biconditional",
+     "¬P — not P — negation",
+     "P, Q, R, . . . stand for statements, and each is just true or false — a Boolean variable. Four connectives are binary; “not” is unary."
+    ],
+    "explain": "기호와 이름을 짝으로 외우세요: ∧ conjunction, ∨ disjunction, → implication, ↔ biconditional, ¬ negation. ¬ 만 statement 하나에 붙는 unary, 나머지 넷은 두 개를 잇는 binary.",
+    "fig": 12
+   },
+   {
+    "heading": "The truth of the whole comes from the parts",
+    "ko": "전체의 참거짓은 부분에서",
+    "pages": "m03-a2-what-is-a-statement · p6",
+    "points": [
+     "P ∧ Q is true when both are true",
+     "P ∨ Q is true when P or Q or both are true",
+     "P → Q is true when P is false or Q is true",
+     "P ↔ Q is true when P and Q have the same truth value",
+     "¬P is true when P is false",
+     "Definition 1.1.8. Nothing about what the parts say — only whether they are true."
+    ],
+    "explain": "Molecular statement 의 truth value 는 부분의 \"내용\" 이 아니라 부분의 \"truth value\" 만으로 정해져요 (truth-functional). 그래서 \"If 1 < 2, then Euclid studied geometry\" 처럼 인과관계가 없어도 True 일 수 있어요.",
+    "fig": 13
+   },
+   {
+    "heading": "Truth tables",
+    "ko": "진리표",
+    "pages": "m03-a2-what-is-a-statement · p7",
+    "points": [
+     "P ∧ Q: T only in row TT",
+     "P ∨ Q: F only in row FF",
+     "P → Q: F only in row TF",
+     "P ↔ Q: T in rows TT and FF",
+     "¬P: flips T and F",
+     "or is inclusive: both parts may be true",
+     "the odd one: “If 5 is even, then 6 is even” is true (row 3). Hold that thought — meeting 4."
+    ],
+    "explain": "외우는 법: ∧ 는 \"TT 만 T\", ∨ 는 \"FF 만 F\", → 는 \"TF 만 F\", ↔ 는 \"같으면 T\". 수학의 or 는 inclusive (둘 다 True 여도 True) 예요.",
+    "fig": 14
+   },
+   {
+    "heading": "True or false?",
+    "ko": "참인가 거짓인가",
+    "pages": "m03-a2-what-is-a-statement · p8",
+    "points": [
+     "Facts: 17 is prime and odd, 18 is neither, 19 is prime.",
+     "1. 17 is prime, and 17 is odd.  2. 17 is prime, and 18 is prime.",
+     "3. 17 is prime, or 18 is prime.  4. 17 is prime, or 19 is prime.",
+     "5. If 17 is prime, then 19 is prime.  6. If 18 is prime, then my favorite number is 17.",
+     "7. 17 is prime if and only if 19 is prime.  8. 17 is not prime if and only if 19 is not prime."
+    ],
+    "explain": "답: 1 T, 2 F, 3 T, 4 T (inclusive or), 5 T (T → T), 6 T (hypothesis 가 False 라 vacuously true — favorite number 를 몰라도 결정됨), 7 T (T ↔ T), 8 T (F ↔ F 도 같은 값이라 True).",
+    "fig": 15
+   },
+   {
+    "heading": "Precise connectives, imprecise language",
+    "ko": "정확한 connective, 부정확한 언어",
+    "pages": "m03-a2-what-is-a-statement · p9",
+    "points": [
+     "the connectives are defined exactly; ordinary language is not",
+     "part of learning mathematics is learning to translate one into the other",
+     "Next: sentences that need more than P, Q, R."
+    ],
+    "explain": "English → 기호 번역이 이 단원의 절반이에요. \"but, although, even though\" 도 전부 ∧ 로 번역돼요 (Act 2 연습 덱 참고).",
+    "fig": 16
+   },
+   {
+    "heading": "Quantifiers and predicates",
+    "ko": "quantifier 와 predicate",
+    "pages": "m03-a3-quantifiers · p1",
+    "points": [
+     "NJIT – CS 241 – Meeting 3, Act 3",
+     "DMOI § 1.1"
+    ],
+    "explain": "P, Q, R 만으로는 \"Every number is even or odd\" 의 구조를 표현할 수 없어요. 그래서 predicate 와 quantifier 가 필요해요.",
+    "fig": 17
+   },
+   {
+    "heading": "What is the logical structure?",
+    "ko": "논리 구조 쓰기",
+    "pages": "m03-a3-quantifiers · p2",
+    "points": [
+     "1. 4 and 5 are both prime.  2. Only one of 4 or 5 is prime.",
+     "3. You must attend every day and do the homework to pass this class.",
+     "4. Every number is even or odd."
+    ],
+    "explain": "P = \"4 is prime\", Q = \"5 is prime\" 이면: 1 = P ∧ Q, 2 = (P ∨ Q) ∧ ¬(P ∧ Q). 3 = pass → (attend ∧ homework) — \"must … to\" 는 necessary 라 방향 주의. 4 는 P, Q, R 만으로는 구조를 보여 줄 수 없어요 (다음 슬라이드).",
+    "fig": 18
+   },
+   {
+    "heading": "The one we could not do",
+    "ko": "못 쓴 문장",
+    "pages": "m03-a3-quantifiers · p3",
+    "points": [
+     "“Every number is even or odd.”",
+     "it is not “every number is even, or every number is odd”",
+     "yet “3 is even or odd” is “3 is even, or 3 is odd”",
+     "with only P, Q, R this is a single atomic P — the structure is invisible"
+    ],
+    "explain": "\"모든 수가 짝수이거나 홀수\" 는 \"모든 수가 짝수 or 모든 수가 홀수\" 와 달라요. 이 차이를 쓰려면 x 를 변수로 둔 predicate 와 ∀ 가 필요해요.",
+    "fig": 19
+   },
+   {
+    "heading": "Predicates",
+    "ko": "술어",
+    "pages": "m03-a3-quantifiers · p4",
+    "points": [
+     "A predicate is like a statement, but with a free variable: P(x): “x is prime”",
+     "plug in a constant and it becomes a statement: P(7) is true, P(8) is false",
+     "or claim something about all or some of the values — with a quantifier"
+    ],
+    "explain": "Predicate P(x) 는 그 자체로는 statement 가 아니에요. x 에 값을 넣거나 (P(7)) quantifier 를 붙이면 (∀x P(x)) statement 가 돼요.",
+    "fig": 20
+   },
+   {
+    "heading": "Two quantifiers",
+    "ko": "두 quantifier",
+    "pages": "m03-a3-quantifiers · p5",
+    "points": [
+     "∀ — “for all” — universal quantifier",
+     "∃ — “there exists”, “for some” — existential quantifier",
+     "∀x P(x): all numbers are prime (false)",
+     "∃x P(x): there is at least one prime (true)"
+    ],
+    "explain": "∀ 는 \"모든\", ∃ 는 \"적어도 하나 존재\". ∃ 는 \"some\" 이라고 읽지만 \"정확히 하나\" 가 아니라 \"하나 이상\" 이에요.",
+    "fig": 21
+   },
+   {
+    "heading": "Every number is even or odd",
+    "ko": "모든 수는 짝수 또는 홀수",
+    "pages": "m03-a3-quantifiers · p6",
+    "points": [
+     "Let E(x) say “x is even” and O(x) say “x is odd.”",
+     "E(x) ∨ O(x): x is even or x is odd — true for which x? all of them",
+     "∀x (O(x) ∨ E(x))",
+     "the parentheses matter: the quantifier’s scope covers both predicates",
+     "∀x O(x) ∨ ∀x E(x) is a different claim — and a false one."
+    ],
+    "explain": "괄호 = quantifier 의 scope. ∀x (O(x) ∨ E(x)) 는 True, ∀x O(x) ∨ ∀x E(x) 는 False. ∀ 는 ∨ 위로 분배되지 않아요 (∀ 는 ∧ 위로만 분배됨).",
+    "fig": 22
+   },
+   {
+    "heading": "When is a quantified statement true?",
+    "ko": "quantified statement 가 참일 때",
+    "pages": "m03-a3-quantifiers · p7",
+    "points": [
+     "∀x P(x) is true if P(a) is true no matter what constant a we substitute",
+     "∃x P(x) is true if there is at least one a with P(a) true",
+     "“No matter what” and “at least one” — out of which values? That is the domain of discourse."
+    ],
+    "explain": "∀ 를 깨려면 counterexample 하나, ∃ 를 증명하려면 witness 하나면 충분해요. 반대로 ∀ 를 증명하거나 ∃ 를 부정하려면 모든 값을 다뤄야 해요.",
+    "fig": 23
+   },
+   {
+    "heading": "True or false? It depends",
+    "ko": "도메인에 따라 다름",
+    "pages": "m03-a3-quantifiers · p8",
+    "points": [
+     "1. ∀x ∃y (y < x), when x and y range over N = {0, 1, 2, . . .}",
+     "2. the same sentence, when they range over Z",
+     "3. ∃x ∀y (y ≥ x), over N — and what does it say?"
+    ],
+    "explain": "1. N 에서는 False (x = 0 아래에 아무것도 없음). 2. Z 에서는 True (y = x − 1). 3. N 에서 True — \"가장 작은 수가 존재한다\" (x = 0). 같은 문장도 domain 이 바뀌면 truth value 가 바뀌어요.",
+    "fig": 24
+   },
+   {
+    "heading": "The domain of discourse",
+    "ko": "논의 영역",
+    "pages": "m03-a3-quantifiers · p9",
+    "points": [
+     "“for all x” — all natural numbers? all reals? all elephants?",
+     "usually the context says; in discrete mathematics, almost always N = {0, 1, 2, . . .}",
+     "∀x ∃y (y < x) fails over N at x = 0: nothing is below it. In symbols, ∃x ∀y (y ≥ x).",
+     "Same sentence, different domain, different truth value."
+    ],
+    "explain": "Domain of discourse = 변수가 돌아다니는 범위. 이 과목에서는 따로 말이 없으면 N = {0, 1, 2, …} (0 포함). 0 같은 경계값이 counterexample 이 되는 경우가 많아요.",
+    "fig": 25
+   },
+   {
+    "heading": "Two rules of thumb",
+    "ko": "두 가지 번역 규칙",
+    "pages": "m03-a3-quantifiers · p10",
+    "points": [
+     "Every P-thing is a Q-thing: ∀x (P(x) → Q(x))",
+     "all mammals have hair: ∀x (M(x) → H(x)). In sets: mammals ⊆ hairy things.",
+     "Some P-things are Q-things: ∃x (P(x) ∧ Q(x))",
+     "some cats can swim: ∃x (C(x) ∧ S(x)). In sets: cats ∩ swimmers ≠ ∅.",
+     "Note the pairing: every goes with →, some goes with ∧."
+    ],
+    "explain": "시험 단골! \"every → 화살표, some → ∧\". ∃x (C(x) → S(x)) 라고 쓰면 cat 이 아닌 x 하나만 있어도 True 가 되어 버려서 틀려요. ∀x (M(x) ∧ H(x)) 는 \"모든 것이 포유류이면서 털이 있다\" 라는 엉뚱한 뜻.",
+    "fig": 26
+   },
+   {
+    "heading": "Say it in symbols",
+    "ko": "기호로 쓰기",
+    "pages": "m03-a3-quantifiers · p11",
+    "points": [
+     "E(x): x is even. O(x): x is odd. P(x): x is prime. Domain N.",
+     "1. No number is both even and odd.  2. One more than any even number is an odd number.",
+     "3. There is a prime number that is even.  4. Between any two numbers there is a third number.",
+     "5. There is no number between a number and one more than that number."
+    ],
+    "explain": "1. ¬∃x (E(x) ∧ O(x)) (= ∀x ¬(E(x) ∧ O(x))). 2. ∀x (E(x) → O(x + 1)). 3. ∃x (P(x) ∧ E(x)). 4. ∀x ∀y (x < y → ∃z (x < z ∧ z < y)) — N 에서는 False. 5. ∀x ¬∃y (x < y ∧ y < x + 1).",
+    "fig": 27
+   },
+   {
+    "heading": "Logic Fundamentals: What is a Statement?",
+    "ko": "statement 의 조건",
+    "pages": "m03-01-statement · p2",
+    "points": [
+     "A statement (or proposition) is a declarative sentence that is either True or False, but not both.",
+     "1. Declarative Structure: It must make a complete assertion (subject + predicate).",
+     "2. Definite Truth Value: It must evaluate to either True (T) or False (F).",
+     "NOT statements: noun phrases, questions, commands."
+    ],
+    "explain": "두 조건: 완전한 평서문 + truth value 가 정해짐. 명사구 (\"The speed of light\"), 질문, 명령은 statement 가 아니에요.",
+    "fig": 28
+   },
+   {
+    "heading": "Summary: Identifying Logical Statements",
+    "ko": "정리: statement 고르기",
+    "pages": "m03-01-statement · p6",
+    "points": [
+     "A. The sum of the first 100 positive integers. — Noun phrase, No",
+     "B. What is the sum …? — Interrogative, No",
+     "C. The sum of the first 100 positive integers is 5050. — YES, True",
+     "D. Is the sum … 5050? — Interrogative, No",
+     "E. The sum of the first 100 positive integers is 17. — YES, False",
+     "Correct choices: C and E"
+    ],
+    "explain": "핵심: E 처럼 False 인 문장도 statement 예요. \"statement = 참인 문장\" 이 아니라 \"참/거짓이 정해진 문장\".",
+    "fig": 29
+   },
+   {
+    "heading": "Conjunctions and Bivalence",
+    "ko": "conjunction 과 이치성",
+    "pages": "m03-02-conjuction · p2",
+    "points": [
+     "A conjunction connects two statements with AND (P ∧ Q).",
+     "P ∧ Q is True if and only if both P and Q are True.",
+     "If at least one component is False, P ∧ Q is False.",
+     "Principle of Bivalence: no “half true”."
+    ],
+    "explain": "Conjunction 은 \"package deal\" — 하나만 깨져도 전체가 False. \"Half true\" 같은 답은 bivalence 위반이라 항상 오답이에요.",
+    "fig": 30
+   },
+   {
+    "heading": "Translating Natural Language: “Hidden ANDs”",
+    "ko": "숨은 AND",
+    "pages": "m03-02-conjuction · p4",
+    "points": [
+     "“Even though”: “It is cold, even though it is sunny.” → Cold ∧ Sunny",
+     "“But”: “He is smart, but lazy.” → Smart ∧ Lazy",
+     "“Although”: “She ran, although she was tired.” → Ran ∧ Tired",
+     "“However” / “Yet”: all assert that both conditions hold."
+    ],
+    "explain": "But · although · even though · however · yet 은 감정(대조)을 담지만 logic 에서는 전부 ∧ 예요.",
+    "fig": 31
+   },
+   {
+    "heading": "How to Refute a Conjunction",
+    "ko": "conjunction 반박하기",
+    "pages": "m03-02-conjuction · p7",
+    "points": [
+     "A conjunction (P ∧ Q) acts as a package deal requiring both parts to hold true.",
+     "To break a package deal, you only need to show that one component fails.",
+     "Claim: P ∧ Q vs. Refutation: Q ∧ ¬P — setting P = F forces P ∧ Q to be False.",
+     "Answer to the pineapple question: A"
+    ],
+    "explain": "\"Pineapple is good on pizza and in smoothies\" 를 깨려면 한쪽 (pizza) 이 False 임만 보이면 돼요. 개인 취향이 아니라 구조로 판단.",
+    "fig": 32
+   },
+   {
+    "heading": "Anatomy of a Conditional Statement",
+    "ko": "조건문의 구성",
+    "pages": "m03-03-conditional-statement · p2",
+    "points": [
+     "Standard form: P → Q",
+     "Premise (P): Antecedent / Hypothesis — left side",
+     "Conclusion (Q): Consequent — right side"
+    ],
+    "explain": "P = hypothesis = antecedent = premise, Q = conclusion = consequent. 이름이 여러 개라 시험에서 헷갈리기 쉬워요.",
+    "fig": 33
+   },
+   {
+    "heading": "“Implying False Negates the Premise”",
+    "ko": "False 를 함의하면 전제의 부정",
+    "pages": "m03-03-conditional-statement · p3",
+    "points": [
+     "The Rule: P → F ≡ ¬P",
+     "Any statement asserting that P leads to False simply asserts that P cannot be true.",
+     "Example: (M2 → F) ≡ ¬M2"
+    ],
+    "explain": "P → F 는 P = T 면 F, P = F 면 T — 즉 ¬P 와 같아요. Proof by contradiction 의 기호 버전이에요 (\"P 를 가정했더니 모순 → P 는 거짓\").",
+    "fig": 34
+   },
+   {
+    "heading": "Refuting Implication (P → Q)",
+    "ko": "함의 반박하기",
+    "pages": "m03-04-refuting-implication · p3",
+    "points": [
+     "1. Single Falsity Condition: P → Q is False in exactly one scenario (P = T, Q = F).",
+     "2. Formal Negation Rule: ¬(P → Q) ≡ P ∧ ¬Q.",
+     "3. Counterexample: an instance where P = T and Q = F.",
+     "4. Vacuous Truth: If P = F, P → Q is automatically True."
+    ],
+    "explain": "가장 중요한 슬라이드 중 하나. Implication 의 부정은 implication 이 아니라 conjunction P ∧ ¬Q 예요. Counterexample 은 \"hypothesis 는 만족하는데 conclusion 은 실패\" 하는 대상.",
+    "fig": 35
+   },
+   {
+    "heading": "Formal Negation Rule: ¬(P → Q) ≡ P ∧ ¬Q",
+    "ko": "함의의 부정",
+    "pages": "m03-04-refuting-implication · p5",
+    "points": [
+     "The logical negation of an implication is NOT another implication — it is a conjunction.",
+     "Columns ¬(P → Q) and P ∧ ¬Q are identical in all rows → logically equivalent."
+    ],
+    "explain": "진리표 네 줄에서 두 열이 같으면 logically equivalent. \"If MCU then good\" 의 부정 = \"MCU 이면서 not good 인 영화가 있다\".",
+    "fig": 36
+   },
+   {
+    "heading": "Summary: MCU counterexample",
+    "ko": "정리: MCU 반례",
+    "pages": "m03-04-refuting-implication · p11",
+    "points": [
+     "A — ¬P ∧ Q (F → T ≡ T): non-Marvel movies do not invalidate the claim.",
+     "B — P ∧ ¬Q (T → F ≡ F): valid counterexample. Correct.",
+     "C — ¬P ∧ ¬Q (F → F ≡ T): vacuously true.",
+     "D — statistical majority: one counterexample breaks a universal claim."
+    ],
+    "explain": "DC 영화 (P = F) 는 반례가 될 수 없어요 — hypothesis 밖의 대상. \"대부분 맞다\" 도 universal claim 을 증명하지 못해요.",
+    "fig": 37
+   },
+   {
+    "heading": "Disjunctions and Excluded Middle",
+    "ko": "disjunction 과 배중률",
+    "pages": "m03-05-disjunction-exclude-middle · p3",
+    "points": [
+     "P ∨ Q is True if at least one is True; False only when both are False.",
+     "Law of Excluded Middle: P ∨ ¬P ≡ True (a tautology).",
+     "Negating universal: ¬(∀x K(x)) ≡ ∃x ¬K(x).",
+     "Truth values depend only on structure — not on who says it or whether we can verify it."
+    ],
+    "explain": "\"Every troll is a knave, or at least one troll is a knight\" 는 P ∨ ¬P 꼴이라 항상 True (tautology). 말하는 사람이 knave 인지, 확인 가능한지는 상관없어요.",
+    "fig": 38
+   },
+   {
+    "heading": "Master Classification Table: Connectives",
+    "ko": "정리: connective 표",
+    "pages": "m03-06-propositional-connectives · p9",
+    "points": [
+     "P ∧ Q — Conjunction — True only when both P and Q are true.",
+     "P ∨ Q — Disjunction — True when P is true, Q is true, or both.",
+     "P → Q — Implication — True in all cases except P true and Q false.",
+     "¬P — Negation — True when P is false."
+    ],
+    "explain": "네 connective 의 \"유일한 예외 행\" 을 기억하세요: ∧ 는 TT 만 T, ∨ 는 FF 만 F, → 는 TF 만 F, ¬ 는 뒤집기.",
+    "fig": 39
+   },
+   {
+    "heading": "Open Sentences vs. Propositional Statements",
+    "ko": "열린 문장 vs statement",
+    "pages": "m03-07-open-sentence-valirable · p3",
+    "points": [
+     "x > 3 → x is even — free variable — not a statement (predicate)",
+     "10 > 3 → 10 is even — statement — True (T → T)",
+     "∀x (x > 3 → x is even) — bound — statement — False (fails for x = 5)",
+     "An open sentence is not a “false statement” — it is not a statement at all."
+    ],
+    "explain": "Free variable 이 있으면 statement 가 아니에요. ∀x 로 bind 하면 statement (x = 5 반례로 False), 10 을 넣으면 True statement.",
+    "fig": 40
+   },
+   {
+    "heading": "Summary: Open Sentences with Variables",
+    "ko": "정리: 열린 문장",
+    "pages": "m03-07-open-sentence-valirable · p9",
+    "points": [
+     "A — “false statement since it has a free variable” — Incorrect (category error)",
+     "B — universal generalization is a statement — Correct",
+     "C — substitute 10 → true — Correct",
+     "D — true for every natural number — Incorrect (x = 5)",
+     "Correct choices: B and C"
+    ],
+    "explain": "Universal generalization = 모든 free variable 앞에 ∀ 를 붙이는 것. 그러면 항상 statement 가 돼요 (True 든 False 든).",
+    "fig": 41
+   },
+   {
+    "heading": "Statement Types",
+    "ko": "statement 분류",
+    "pages": "m03-08-statement-classification · p2",
+    "points": [
+     "Atomic: no logical connectives; cannot be divided.",
+     "Molecular: two or more sub-statements joined by connectives (and, or, if…then, not).",
+     "Non-statements: commands, questions, exclamations, open sentences."
+    ],
+    "explain": "분류 순서: ① 평서문이고 truth value 가 있나? (없으면 non-statement) ② connective 로 쪼개지나? (쪼개지면 molecular, 아니면 atomic)",
+    "fig": 42
+   },
+   {
+    "heading": "Summary: Basic Statement Classification",
+    "ko": "정리: 기본 분류",
+    "pages": "m03-08-statement-classification · p9",
+    "points": [
+     "(a) Some say the end is near, and some say we’ll see Armageddon soon. — Molecular (and)",
+     "(b) Mom’s coming ’round to put it back the way it ought to be. — Atomic",
+     "(c) Learn to swim. — Not a statement (imperative)"
+    ],
+    "explain": "노래 가사 같은 문장도 구조만 봐요. \"and\" 로 두 주장이 이어지면 molecular.",
+    "fig": 43
+   },
+   {
+    "heading": "Quantified Statements as Atomic Clauses",
+    "ko": "quantified statement 는 atomic",
+    "pages": "m03-09-advanced-statement-classification · p3",
+    "points": [
+     "Everybody can be fooled sometimes. — ∀x ∃t P(x, t) — Atomic",
+     "Every natural number > 1 is prime or composite. — Atomic (single domain property)",
+     "Quantified clauses evaluate as single unified statements."
+    ],
+    "explain": "주의: \"prime or composite\" 처럼 or 가 들어 있어도, 그 or 가 quantifier 안쪽 (각 x 에 대한 성질) 에 있으면 문장 전체는 두 statement 로 쪼개지지 않아 atomic 으로 분류해요.",
+    "fig": 44
+   },
+   {
+    "heading": "Summary: Detailed Molecular Classification",
+    "ko": "정리: 상세 분류",
+    "pages": "m03-09-advanced-statement-classification · p9",
+    "points": [
+     "(a) Everybody can be fooled sometimes. — Atomic",
+     "(b) Every natural number > 1 is prime or composite. — Atomic",
+     "(c) Go to your room! — Not a statement",
+     "(d) The Broncos will win the Super Bowl, or I’ll eat my hat. — Molecular (disjunction)",
+     "(e) This shirt is not black. — Molecular (negation)"
+    ],
+    "explain": "(e) 처럼 \"not\" 하나만 있어도 molecular 예요. (d) 는 독립된 두 statement 를 or 로 연결.",
+    "fig": 45
+   },
+   {
+    "heading": "Short-Circuiting vs. Dependent Connectives",
+    "ko": "단락 vs 의존",
+    "pages": "m03-10-truth-value · p3",
+    "points": [
+     "P ∧ False ≡ False — fixed",
+     "P ∨ False ≡ P — depends on P (unknown)",
+     "P ∧ True ≡ P — depends on P (unknown)",
+     "False → Q ≡ True (vacuous); True → Q ≡ Q"
+    ],
+    "explain": "\"내 favorite number\" 처럼 모르는 P 가 있어도, 다른 부분이 전체를 고정 (short-circuit) 하면 답이 나와요. P ∨ True ≡ True, P ∧ False ≡ False, F → Q ≡ T, Q → T ≡ T.",
+    "fig": 46
+   },
+   {
+    "heading": "Summary: Truth Values with Unknowns",
+    "ko": "정리: 모르는 값이 있을 때",
+    "pages": "m03-10-truth-value · p9",
+    "points": [
+     "(a) If 4 is fav, then 5 is fav. — Impossible to determine",
+     "(b) 8 is fav AND 3 is not prime. — False (P ∧ F)",
+     "(c) 4 is fav OR 4 is prime. — Impossible (P ∨ F ≡ P)",
+     "(d) If 4 is prime, then 2 · 4 is prime. — True (vacuous)",
+     "(e) If 3 is prime, then 3 is fav. — Impossible (T → Q ≡ Q)",
+     "(f) 8 is fav AND 4 is not prime. — Impossible (P ∧ T ≡ P)"
+    ],
+    "explain": "답이 정해지는 것은 short-circuit (P ∧ F) 과 vacuous truth (F → Q) 두 경우뿐이에요.",
+    "fig": 47
+   },
+   {
+    "heading": "Knights and Knaves: Setting Up",
+    "ko": "기사와 건달: 변수 세우기",
+    "pages": "m03-11-trolls · p3",
+    "points": [
+     "Let A, B, C ∈ {T, F}: Troll 1, 2, 3 is a Knight (T) or Knave (F).",
+     "A statement spoken by a Knight must be True; by a Knave must be False.",
+     "Valid scenario ⇔ (A ↔ S1) ∧ (B ↔ S2) ∧ (C ↔ S3)"
+    ],
+    "explain": "Knight/knave 퍼즐의 공식: \"트롤의 정체 = 그 트롤 말의 truth value\" (A ↔ S1). 이 조건을 셋 다 만족하는 행을 찾으면 돼요.",
+    "fig": 48
+   },
+   {
+    "heading": "Key Observation for Troll 3",
+    "ko": "Troll 3 의 핵심",
+    "pages": "m03-11-trolls · p6",
+    "points": [
+     "S3 ≡ (¬A ∧ ¬B ∧ ¬C) ∨ (A ∨ B ∨ C)",
+     "De Morgan: ¬A ∧ ¬B ∧ ¬C ≡ ¬(A ∨ B ∨ C)",
+     "S3 ≡ ¬P ∨ P — a tautology",
+     "Since C ↔ S3, Troll 3 must be a Knight (C = T)!"
+    ],
+    "explain": "Troll 3 의 말은 배중률 꼴이라 항상 True → Troll 3 은 knight. 이렇게 tautology 를 먼저 찾으면 경우의 수가 줄어요.",
+    "fig": 49
+   },
+   {
+    "heading": "Final Verdict: Three Trolls",
+    "ko": "결론: 세 트롤",
+    "pages": "m03-11-trolls · p13",
+    "points": [
+     "S1 ≡ ¬A → (exactly 2 knights), S2 ≡ ¬A",
+     "Only consistent row: A = T, B = F, C = T",
+     "Troll 1: Knight · Troll 2: Knave · Troll 3: Knight"
+    ],
+    "explain": "A = T 이면 S1 은 hypothesis ¬A 가 False 라 vacuously true → knight 와 일치. Troll 2 는 \"Troll 1 is lying\" (False) → knave. 실제 knight 2명이라 S1 의 conclusion 도 맞아요.",
+    "fig": 50
+   },
+   {
+    "heading": "Material Implication: P → Q ≡ ¬P ∨ Q",
+    "ko": "실질 함의",
+    "pages": "m03-13-chests-prep · p1",
+    "points": [
+     "P → Q ≡ ¬P ∨ Q",
+     "Verified on all four rows of the truth table.",
+     "P → Q is False if and only if P is True and Q is False."
+    ],
+    "explain": "Implication 을 or 로 바꾸는 공식. 증명 · 단순화에서 계속 써요. \"P 가 아니거나 Q 다\" — P 가 참이면 Q 도 참이어야 한다는 뜻.",
+    "fig": 51
+   },
+   {
+    "heading": "Implication Simplification Rules",
+    "ko": "함의 단순화 규칙",
+    "pages": "m03-13-chests-prep · p6",
+    "points": [
+     "P → F ≡ ¬P — Implying False negates the premise.",
+     "P → T ≡ T — Implying True is always a tautology.",
+     "F → P ≡ T — False premise is always vacuously true.",
+     "T → P ≡ P — True premise simplifies to the conclusion."
+    ],
+    "explain": "네 줄을 외워 두면 chest · troll 퍼즐에서 계산이 빨라져요. 상수 T/F 가 어느 쪽에 있는지 보세요.",
+    "fig": 52
+   },
+   {
+    "heading": "Logic Puzzle: The Two Chests",
+    "ko": "두 상자 퍼즐",
+    "pages": "m03-13-chests · p2",
+    "points": [
+     "Chest 1 (M1): “Exactly one of these chests contains a treasure, while the other is filled with deadly immortal scorpions.”",
+     "Chest 2 (M2): “For either chest, if the chest’s message is true, then the chest contains treasure.”",
+     "Goal: determine which chest contains the treasure."
+    ],
+    "explain": "Knight/knave 와 달리 상자 메시지는 그냥 statement 예요 — 세상 상태 (A, B) 에 따라 True/False 가 정해져요.",
+    "fig": 53
+   },
+   {
+    "heading": "Formalizing Chest 2’s Message",
+    "ko": "두 번째 메시지 기호화",
+    "pages": "m03-13-chests · p5",
+    "points": [
+     "M1 ≡ A ⊕ B (exactly one)",
+     "M2 ≡ (M1 → A) ∧ (M2 → B)",
+     "If M2 = T, then (M2 → B) ≡ B, so B must be T."
+    ],
+    "explain": "M2 는 자기 자신을 언급하는 (self-referential) 문장이에요. M2 = T 라면 Chest 2 에 treasure 가 있어야 해요.",
+    "fig": 54
+   },
+   {
+    "heading": "Final Verdict: The Two Chests",
+    "ko": "결론: 두 상자",
+    "pages": "m03-13-chests · p13",
+    "points": [
+     "Worlds (A, B) = (F, F) and (T, F) give the paradox M2 ≡ ¬M2 — impossible.",
+     "In every consistent world, B = T.",
+     "Unique solution: A = F, B = T, M1 = T, M2 = F.",
+     "Chest 1: scorpions · Chest 2: TREASURE"
+    ],
+    "explain": "모순 (M2 ≡ ¬M2) 이 나오는 세계를 지우면 Chest 2 에 항상 treasure 가 있어요. Chest 2 를 여세요!",
+    "fig": 55
+   },
+   {
+    "heading": "Order of Quantifiers",
+    "ko": "quantifier 의 순서",
+    "pages": "m03-14-order-of-quantifier · p2",
+    "points": [
+     "Switching ∀ and ∃ changes variable dependencies.",
+     "∀ … ∃: the existential choice depends on the universal variable.",
+     "∃ … ∀: a single fixed entity works for all instances."
+    ],
+    "explain": "∀x ∃y — y 가 x 마다 달라도 됨. ∃y ∀x — y 하나가 모든 x 에 통해야 함. 순서를 바꾸면 의미가 바뀌어요.",
+    "fig": 56
+   },
+   {
+    "heading": "Quantifier Matching: Fooling people",
+    "ko": "정리: 속이기 문장",
+    "pages": "m03-14-order-of-quantifier · p9",
+    "points": [
+     "It is always true that some people can be fooled. — ∀y ∃x P(x, y)",
+     "Sometimes everyone can be fooled. — ∃y ∀x P(x, y)",
+     "Everyone can be fooled sometimes. — ∀x ∃y P(x, y)",
+     "Some people can be fooled all of the time. — ∃x ∀y P(x, y)"
+    ],
+    "explain": "P(x, y) = \"person x can be fooled at time y\". 영어 문장의 앞부분 (always / sometimes / everyone / some people) 이 바깥 quantifier 가 돼요.",
+    "fig": 57
+   },
+   {
+    "heading": "De Morgan’s Laws for Quantifiers",
+    "ko": "quantifier 의 드모르간",
+    "pages": "m03-15-negating-quantified-statement · p3",
+    "points": [
+     "¬∀x P(x) ≡ ∃x ¬P(x) — not all satisfy P ⇔ at least one fails",
+     "¬∃x P(x) ≡ ∀x ¬P(x) — none satisfy P ⇔ every one fails",
+     "Nested: ¬∃y ∀x P(x, y) ≡ ∀y ∃x ¬P(x, y)"
+    ],
+    "explain": "¬ 를 quantifier 너머로 밀면 ∀ ↔ ∃ 가 뒤집히고, 맨 안쪽 predicate 까지 ¬ 가 들어가요. 하나씩 차례로 뒤집기.",
+    "fig": 58
+   },
+   {
+    "heading": "Summary: “You cannot fool everyone at the same time”",
+    "ko": "정리: 동시에 모두를 속일 수는 없다",
+    "pages": "m03-15-negating-quantified-statement · p9",
+    "points": [
+     "A — ∃x ∀y ¬P(x, y) — one person escapes forever — WRONG",
+     "B — ∀x ∀y ¬P(x, y) — nobody is ever fooled — WRONG",
+     "C — ∃x ∃y ¬P(x, y) — one non-fooled instance — WRONG",
+     "D — ∀y ∃x ¬P(x, y) — RIGHT: negates ∃y ∀x P(x, y)"
+    ],
+    "explain": "\"동시에 모두를 속일 수 있는 때가 있다\" (∃y ∀x P) 를 부정하면 \"언제든 속지 않는 사람이 적어도 한 명 있다\" (∀y ∃x ¬P).",
+    "fig": 59
+   },
+   {
+    "heading": "Summary: P(x, y) = x < y over N",
+    "ko": "정리: N 위의 x < y",
+    "pages": "m03-16-predicate · p9",
+    "points": [
+     "A — ∀x ∃y (x < y) — RIGHT (y = x + 1)",
+     "B — ∃x ∀y (x < y) — WRONG (fails at y = x)",
+     "C — ∀y ∃x (x < y) — WRONG (fails at y = 0)",
+     "D — ∃y ∀x (x < y) — WRONG (no maximum in N)",
+     "E — A and D are not logically equivalent — RIGHT"
+    ],
+    "explain": "N 은 위로는 끝이 없고 (항상 x + 1 이 있음) 아래로는 0 에서 막혀요. 경계값 0 과 \"자기 자신 (y = x)\" 을 항상 확인하세요.",
+    "fig": 60
+   },
+   {
+    "heading": "Quantifier Deduction Rules",
+    "ko": "quantifier 추론 규칙",
+    "pages": "m03-17-universal-deduction · p2",
+    "points": [
+     "Existential Generalization: P(c) ⟹ ∃x P(x) — one witness is enough.",
+     "P(c) does not imply ∀x P(x) — one example proves nothing universal.",
+     "Parity: Odd · Odd + 1 = Even."
+    ],
+    "explain": "Witness 하나 → ∃ 증명 끝. 하지만 예시 하나로 ∀ 는 절대 증명 못 해요.",
+    "fig": 61
+   },
+   {
+    "heading": "Summary: 17x + 1 is even",
+    "ko": "정리: 17x + 1 은 짝수",
+    "pages": "m03-17-universal-deduction · p9",
+    "points": [
+     "(a) P(15): 17(15) + 1 = 256 — True",
+     "(b) ∃x P(x) — True (witness x = 15)",
+     "(c) ∀x P(x) — Nothing can be concluded from P(15) (in fact P(2) = 35 is odd)"
+    ],
+    "explain": "P(15) 가 True 이면 ∃ 는 True, ∀ 에 대해서는 \"알 수 없음\". 실제로는 x 가 짝수일 때 실패해요.",
+    "fig": 62
+   },
+   {
+    "heading": "Summary: 18x + 1 is even",
+    "ko": "정리: 18x + 1 은 짝수",
+    "pages": "m03-18-counterexample-disproof · p9",
+    "points": [
+     "(a) P(15): 18(15) + 1 = 271 — False",
+     "(b) ∃x P(x) — Nothing (a single false example does not prove no solution exists)",
+     "(c) ∀x P(x) — False (x = 15 is a counterexample)"
+    ],
+    "explain": "Act 17 과 거울 관계: 거짓 예시 하나 → ∀ 는 False, ∃ 는 알 수 없음. (실제로 18x + 1 = 2(9x) + 1 은 항상 홀수라 ∃ 도 False 지만, P(15) 만으로는 결론 못 냄.)",
+    "fig": 63
+   },
+   {
+    "heading": "Free vs. Bound Variables",
+    "ko": "자유변수와 속박변수",
+    "pages": "m03-19-free-bound-variable · p2",
+    "points": [
+     "A variable is bound if it is within the scope of a quantifier (∀ or ∃); free if not.",
+     "An expression is a statement iff all variables are bound.",
+     "In ∃x P(x, y) → ∀x P(x, y), x is bound in both clauses; y is free.",
+     "Universal generalization ∀y (…) binds y and makes it a statement."
+    ],
+    "explain": "Quantifier 가 있다고 statement 인 게 아니에요 — 모든 변수가 bound 여야 해요.",
+    "fig": 64
+   },
+   {
+    "heading": "Summary: ∃x P(x, y) → ∀x P(x, y)",
+    "ko": "정리: 자유변수 판별",
+    "pages": "m03-19-free-bound-variable · p9",
+    "points": [
+     "A — statement because it contains quantifiers — WRONG",
+     "B — x and z are free — WRONG (x is bound; z does not appear)",
+     "C — not a statement because y is free — RIGHT",
+     "D — its universal generalization is a statement — RIGHT"
+    ],
+    "explain": "답 C, D. 변수마다 \"어느 quantifier 가 잡고 있나\" 를 확인하세요.",
+    "fig": 65
+   },
+   {
+    "heading": "Quantifiers as Matrix Operations",
+    "ko": "quantifier 를 표로 읽기",
+    "pages": "m03-20-quantifers-on-finite-domain · p3",
+    "points": [
+     "∀y ∃x P(x, y): every column has at least one T.",
+     "∃x ∀y P(x, y): at least one entire row is all T.",
+     "∀x ∃y P(x, y): every row has at least one T.",
+     "∃y ∀x P(x, y): at least one entire column is all T."
+    ],
+    "explain": "x = 행, y = 열. 바깥 quantifier 가 \"무엇을 하나씩 검사하나\", 안쪽이 \"그 안에서 무엇을 요구하나\".",
+    "fig": 66
+   },
+   {
+    "heading": "Summary: 4 × 4 truth matrix",
+    "ko": "정리: 4 × 4 표",
+    "pages": "m03-20-quantifers-on-finite-domain · p9",
+    "points": [
+     "Rows: R1 T F F F · R2 F T T F · R3 T T T T · R4 F F F F",
+     "(a) ∀y ∃x — True (every column has a T)",
+     "(b) ∃x ∀y — True (Row 3 is all T)",
+     "(c) ∀x ∃y — False (Row 4 is all F)",
+     "(d) ∃y ∀x — False (no column is all T)"
+    ],
+    "explain": "∃x ∀y 가 True 이면 ∀y ∃x 도 반드시 True (∃∀ ⟹ ∀∃). 반대 방향은 성립하지 않아요.",
+    "fig": 67
+   },
+   {
+    "heading": "Timmy’s broccoli",
+    "ko": "티미의 브로콜리",
+    "pages": "m04-a1-timmys-broccoli · p1",
+    "points": [
+     "NJIT – CS 241 – Meeting 4, Act 1",
+     "DMOI § 1.2"
+    ],
+    "explain": "Meeting 4 는 DMOI 1.2 \"Implications\" — implication 의 truth table 이 왜 그런 모양인지, converse / contrapositive / inverse, necessary / sufficient 를 다뤄요.",
+    "fig": 68
+   },
+   {
+    "heading": "Dinner at Timmy’s",
+    "ko": "티미네 저녁",
+    "pages": "m04-a1-timmys-broccoli · p2",
+    "points": [
+     "Mom: “If you don’t eat all your broccoli, then you will not get any ice cream.”",
+     "Timmy eats all his broccoli. After dinner, he is told no ice cream!",
+     "Does Timmy have a right to be upset? Why or why not?"
+    ],
+    "explain": "Mom 의 말: ¬B → ¬I. Timmy 는 B (브로콜리를 먹음) 라서 hypothesis 가 False — Mom 은 아무것도 약속하지 않았어요. Logic 으로는 거짓말이 아니에요 (vacuously true). \"먹으면 준다\" 는 inverse B → I 인데, 그건 말한 적이 없어요.",
+    "fig": 69
+   },
+   {
+    "heading": "Does Timmy have a right to be upset?",
+    "ko": "티미가 화낼 권리가 있나",
+    "pages": "m04-a1-timmys-broccoli · p3",
+    "points": [
+     "Decide — and say exactly what Mom promised."
+    ],
+    "explain": "정확히 약속한 것: \"안 먹으면 안 준다\" 뿐. 먹었을 때의 결과는 열려 있어요. 일상에서는 inverse 까지 약속한 것처럼 들리지만 수학은 그렇게 읽지 않아요.",
+    "fig": 70
+   },
+   {
+    "heading": "The most important kind of statement",
+    "ko": "가장 중요한 statement",
+    "pages": "m04-a1-timmys-broccoli · p4",
+    "points": [
+     "The Pythagorean Theorem is not a² + b² = c².",
+     "read as ∀a, b, c ∈ R (a² + b² = c²) it is simply false: 1² + 5² = 2²?",
+     "the theorem: if a and b are the legs of a right triangle with hypotenuse c, then a² + b² = c²",
+     "mathematics makes general claims and restricts them with implications"
+    ],
+    "explain": "정리 (theorem) 는 대부분 \"∀x (조건(x) → 결론(x))\" 꼴이에요. Implication 이 \"어떤 대상에 대해 말하는지\" 를 제한해 줘요.",
+    "fig": 71
+   },
+   {
+    "heading": "Implication",
+    "ko": "함의",
+    "pages": "m04-a1-timmys-broccoli · p5",
+    "points": [
+     "P → Q: P is the hypothesis (antecedent); Q is the conclusion (consequent)",
+     "true provided P is false or Q is true (or both)",
+     "the only way to be false: P true and Q false",
+     "P Q P → Q: TT T · TF F · FT T · FF T"
+    ],
+    "explain": "P → Q 가 False 인 경우는 단 하나, T → F. 나머지 세 행은 모두 True.",
+    "fig": 72
+   },
+   {
+    "heading": "Does the table make sense?",
+    "ko": "진리표가 말이 되나",
+    "pages": "m04-a1-timmys-broccoli · p6",
+    "points": [
+     "“If 5 < 3, then 5 + 3 = 8.”",
+     "hypothesis false, conclusion true: row 3 — the table says true",
+     "does it feel true?"
+    ],
+    "explain": "어색하게 느껴지지만 True 예요. 다음 Act 에서 \"이렇게 정의할 수밖에 없는 이유\" 를 보여 줘요.",
+    "fig": 73
+   },
+   {
+    "heading": "When did I lie?",
+    "ko": "언제 거짓말을 했나",
+    "pages": "m04-a2-the-truth-table · p2",
+    "points": [
+     "I tell Bob: “If you get a 90 on the final, then you will pass the class.”",
+     "Bob gets a 90 / Bob passes / did I lie? — yes yes · yes no · no yes · no no"
+    ],
+    "explain": "거짓말은 \"90 을 받았는데 통과 못 한\" 경우 하나뿐이에요. 90 을 못 받았다면 약속이 적용되지 않으니 통과하든 말든 거짓말이 아니에요.",
+    "fig": 74
+   },
+   {
+    "heading": "One way to be false",
+    "ko": "거짓이 되는 유일한 방법",
+    "pages": "m04-a2-the-truth-table · p3",
+    "points": [
+     "I lied only if Bob got the 90 and did not pass",
+     "if Bob never got the 90, I promised nothing — pass or fail, no lie",
+     "so P → Q is true when P is false or Q is true",
+     "Example 1.2.3. “P implies Q” claims no cause: “if 1 < 2, then Euclid studied geometry” is a true implication."
+    ],
+    "explain": "Implication 은 인과관계를 주장하지 않아요. truth value 만 봐요 (T → T 이므로 True).",
+    "fig": 75
+   },
+   {
+    "heading": "Four strange implications",
+    "ko": "이상한 함의 네 개",
+    "pages": "m04-a2-the-truth-table · p4",
+    "points": [
+     "1. If 1 = 1, then most horses have 4 legs.",
+     "2. If 0 = 1, then 1 = 1.",
+     "3. If 8 is a prime number, then the 7624th digit of π is an 8.",
+     "4. If the 7624th digit of π is an 8, then 2 + 2 = 4."
+    ],
+    "explain": "전부 True! 1. T → T. 2. F → T. 3. hypothesis 가 False 라 π 의 자릿수를 몰라도 True. 4. conclusion 이 True 라 hypothesis 를 몰라도 True.",
+    "fig": 76
+   },
+   {
+    "heading": "Why the table is what it is",
+    "ko": "진리표가 이런 이유",
+    "pages": "m04-a2-the-truth-table · p5",
+    "points": [
+     "1. A general fact has the shape “for every object x: if P(x), then Q(x).”",
+     "2. Such a fact is true only if “if P(x), then Q(x)” is true for every single object — including those for which P(x) is false.",
+     "3. So the table must make “if P, then Q” true whenever P is false. Otherwise no general fact could ever be true."
+    ],
+    "explain": "핵심 논리: P = F 인 행을 False 로 정의하면, \"모든 정사각형은 직사각형\" 같은 참인 일반 사실도 삼각형 하나 때문에 False 가 돼 버려요. 그래서 F → ? 는 True 일 수밖에 없어요.",
+    "fig": 77
+   },
+   {
+    "heading": "Example: a true general fact",
+    "ko": "예: 참인 일반 사실",
+    "pages": "m04-a2-the-truth-table · p6",
+    "points": [
+     "“All squares are rectangles.” For every shape x: if x is a square, then x is a rectangle.",
+     "a square: T, T → T (row 1)",
+     "a 2 × 5 rectangle: F, T → T (row 3)",
+     "a triangle: F, F → T (row 4)"
+    ],
+    "explain": "삼각형 행이 False 였다면 \"모든 정사각형은 직사각형이다\" 가 거짓이 되어 버려요. 그래서 row 4 는 True.",
+    "fig": 78
+   },
+   {
+    "heading": "Example: a false general fact",
+    "ko": "예: 거짓인 일반 사실",
+    "pages": "m04-a2-the-truth-table · p7",
+    "points": [
+     "“All squares are triangles.”",
+     "a square: T, F → F (row 2) — the counterexample",
+     "a triangle: F, T → T · a circle: F, F → T"
+    ],
+    "explain": "일반 사실을 깨는 대상은 오직 \"P 는 참, Q 는 거짓\" 인 것 — 이게 counterexample 의 정의예요.",
+    "fig": 79
+   },
+   {
+    "heading": "The argument, again",
+    "ko": "다시 정리",
+    "pages": "m04-a2-the-truth-table · p8",
+    "points": [
+     "A general fact is judged on every object, one at a time, with the same table.",
+     "Row 2 is false: P true and Q false is exactly what a counterexample looks like.",
+     "Rows 3 and 4 are true: objects the hypothesis does not fit cannot count against the fact.",
+     "Example 1.2.5. “If 0 = 1, then 1 = 1” is true for the same reason a triangle does not disprove “all squares are rectangles.”"
+    ],
+    "explain": "Vacuous truth 를 받아들이는 이유를 한 문장으로: \"hypothesis 에 해당하지 않는 대상은 일반 사실의 반례가 될 수 없다\".",
+    "fig": 80
+   },
+   {
+    "heading": "Three relatives of P → Q",
+    "ko": "P → Q 의 친척 셋",
+    "pages": "m04-a3-converse-contrapositive · p2",
+    "points": [
+     "converse: Q → P",
+     "contrapositive: ¬Q → ¬P",
+     "inverse: ¬P → ¬Q",
+     "Definition 1.2.6. With a quantifier in front, leave it alone: the converse of ∀x (P(x) → Q(x)) is ∀x (Q(x) → P(x))."
+    ],
+    "explain": "Converse = 화살표 뒤집기, inverse = 둘 다 부정, contrapositive = 뒤집고 둘 다 부정. Quantifier 는 그대로 두고 안쪽만 바꿔요.",
+    "fig": 81
+   },
+   {
+    "heading": "Clean your room",
+    "ko": "방 청소",
+    "pages": "m04-a3-converse-contrapositive · p3",
+    "points": [
+     "“If you clean your room, then you can go to the party.”",
+     "Write the converse, the contrapositive, and the inverse."
+    ],
+    "explain": "Converse: If you can go to the party, then you cleaned your room. Contrapositive: If you cannot go to the party, then you did not clean your room. Inverse: If you do not clean your room, then you cannot go to the party.",
+    "fig": 82
+   },
+   {
+    "heading": "How they are made",
+    "ko": "만드는 법",
+    "pages": "m04-a3-converse-contrapositive · p4",
+    "points": [
+     "converse and contrapositive turn the arrow around",
+     "contrapositive and inverse negate both parts",
+     "the inverse is the contrapositive of the converse"
+    ],
+    "explain": "Inverse 와 converse 는 서로의 contrapositive 라서, 둘은 항상 같은 truth value 예요.",
+    "fig": 83
+   },
+   {
+    "heading": "Which ones agree with the original?",
+    "ko": "원래 문장과 같은 것은",
+    "pages": "m04-a3-converse-contrapositive · p5",
+    "points": [
+     "“All squares are rectangles” — true.",
+     "converse: all rectangles are squares — false",
+     "contrapositive: if it is not a rectangle, then it is not a square — true",
+     "An implication and its contrapositive always have the same truth value. An implication and its converse need not."
+    ],
+    "explain": "P → Q ≡ ¬Q → ¬P (항상). P → Q 와 Q → P 는 다를 수 있어요 — converse 를 원래 문장처럼 쓰는 것이 가장 흔한 논리 오류.",
+    "fig": 84
+   },
+   {
+    "heading": "Nine cards",
+    "ko": "카드 아홉 장",
+    "pages": "m04-a3-converse-contrapositive · p6",
+    "points": [
+     "True or false: if you draw any nine playing cards from a regular deck, then you will have at least three cards all of the same suit.",
+     "First write its contrapositive — is that easier to judge?",
+     "Then: is the converse true?"
+    ],
+    "explain": "Contrapositive: \"같은 무늬가 3장 이상 없다면 (각 무늬 최대 2장), 9장보다 적게 뽑았다\" — 4 무늬 × 2 = 8장이 최대라 True. 그래서 원래 문장도 True. Converse \"같은 무늬 3장이 있으면 9장을 뽑았다\" 는 False (3장만 뽑아도 가능).",
+    "fig": 85
+   },
+   {
+    "heading": "Using the contrapositive",
+    "ko": "contrapositive 활용",
+    "pages": "m04-a3-converse-contrapositive · p7",
+    "points": [
+     "an implication that is hard to check directly may have an easy contrapositive",
+     "to show an implication is false, exhibit one case with a true hypothesis and a false conclusion — row 2 of the table",
+     "Example 1.2.9."
+    ],
+    "explain": "Proof by contrapositive (Meeting 6) 의 출발점이에요. 직접 증명이 어려우면 ¬Q 를 가정하고 ¬P 를 보이면 돼요.",
+    "fig": 86
+   },
+   {
+    "heading": "Sue’s grade",
+    "ko": "수의 성적",
+    "pages": "m04-a3-converse-contrapositive · p8",
+    "points": [
+     "I tell Sue: “If you get a 93% on the final, then you will get an A in the class.” Assume that is true.",
+     "1. Sue gets a 93% on her final.  2. Sue gets an A in the class.",
+     "3. Sue does not get a 93% on her final.  4. Sue does not get an A in the class."
+    ],
+    "explain": "1. A 를 받음 (modus ponens). 2. 결론 없음 (converse 오류 주의). 3. 결론 없음 (inverse 오류 주의). 4. 93% 를 못 받았음 (contrapositive).",
+    "fig": 87
+   },
+   {
+    "heading": "Both directions",
+    "ko": "양방향",
+    "pages": "m04-a4-necessary-sufficient · p2",
+    "points": [
+     "when P → Q and Q → P are both true, P and Q are equivalent: P ↔ Q",
+     "“if and only if” has two parts: the if part and the only if part",
+     "two directions: forward P → Q, backward Q → P"
+    ],
+    "explain": "Biconditional P ↔ Q = (P → Q) ∧ (Q → P). Iff 를 증명하려면 두 방향을 각각 증명해야 해요.",
+    "fig": 88
+   },
+   {
+    "heading": "Which part is which?",
+    "ko": "어느 쪽이 어느 방향",
+    "pages": "m04-a4-necessary-sufficient · p3",
+    "points": [
+     "“I sing if and only if I’m in the shower.” P: I sing. Q: I’m in the shower.",
+     "“I sing if I’m in the shower” — Q → P",
+     "“I sing only if I’m in the shower” — P → Q",
+     "Example 1.2.11."
+    ],
+    "explain": "\"P if Q\" = Q → P, \"P only if Q\" = P → Q. \"only if\" 뒤에 오는 것이 conclusion 이에요.",
+    "fig": 89
+   },
+   {
+    "heading": "Six ways to say “if I dream, then I am asleep”",
+    "ko": "같은 함의를 말하는 여섯 가지",
+    "pages": "m04-a4-necessary-sufficient · p4",
+    "points": [
+     "1. I am asleep if I dream.  2. I dream only if I am asleep.",
+     "3. In order to dream, I must be asleep.  4. To dream, it is necessary that I am asleep.",
+     "5. To be asleep, it is sufficient to dream.  6. I am not dreaming unless I am asleep.",
+     "Example 1.2.12."
+    ],
+    "explain": "전부 dream → asleep. 특히 \"unless\" 는 \"if not\" 으로 읽어요: \"not dreaming unless asleep\" = \"if not asleep, then not dreaming\" (contrapositive).",
+    "fig": 90
+   },
+   {
+    "heading": "Say it six ways",
+    "ko": "여섯 가지로 말하기",
+    "pages": "m04-a4-necessary-sufficient · p5",
+    "points": [
+     "“If you clean your room, then you can watch TV.”",
+     "Rephrase it — if, only if, must, necessary, sufficient, unless. Then do the same for its converse."
+    ],
+    "explain": "예: You can watch TV if you clean your room. / You clean your room only if you can watch TV. / Cleaning your room is sufficient to watch TV. / Being able to watch TV is necessary for cleaning your room.",
+    "fig": 91
+   },
+   {
+    "heading": "Necessary and sufficient",
+    "ko": "필요조건과 충분조건",
+    "pages": "m04-a4-necessary-sufficient · p6",
+    "points": [
+     "“P is necessary for Q” means Q → P",
+     "“P is sufficient for Q” means P → Q",
+     "necessary and sufficient: P ↔ Q",
+     "Definition 1.2.13. Think evidence: is knowing P enough to conclude Q? Then P is sufficient."
+    ],
+    "explain": "Sufficient = 화살표의 출발점 (충분히 보장), necessary = 화살표의 도착점 (없으면 안 됨). \"Spade 이면 black\" → spade 는 black 의 sufficient, black 은 spade 의 necessary.",
+    "fig": 92
+   },
+   {
+    "heading": "Spades are black",
+    "ko": "스페이드는 검은색",
+    "pages": "m04-a4-necessary-sufficient · p7",
+    "points": [
+     "If my card is a spade, then my card is black.",
+     "Restate this fact twice, once with necessary and once with sufficient."
+    ],
+    "explain": "Necessary: Being black is necessary for my card to be a spade. Sufficient: Being a spade is sufficient for my card to be black.",
+    "fig": 93
+   },
+   {
+    "heading": "Meeting 4, in one slide",
+    "ko": "Meeting 4 한 장 정리",
+    "pages": "m04-a4-necessary-sufficient · p8",
+    "points": [
+     "P → Q is false in exactly one case: P true, Q false",
+     "a false hypothesis makes the implication true — and it has to",
+     "converse Q → P, contrapositive ¬Q → ¬P, inverse ¬P → ¬Q",
+     "the contrapositive always agrees with the original; the converse need not",
+     "necessary: Q → P; sufficient: P → Q; both: P ↔ Q"
+    ],
+    "explain": "시험 직전에 이 한 장만 봐도 Meeting 4 의 핵심이 다 들어 있어요.",
+    "fig": 94
+   },
+   {
+    "heading": "Homework",
+    "ko": "과제",
+    "pages": "m04-a4-necessary-sufficient · p9",
+    "points": [
+     "Today’s review quizzes: on Canvas (the reading questions for § 1.1, 1.2)",
+     "Self-check: the book’s Practice Problems for § 1.1, 1.2",
+     "Before next week: the preview questions for the next two meetings on Canvas"
+    ],
+    "explain": "다음 주는 Meeting 5 Rules of Logic (DMOI 1.3) — logical equivalence, De Morgan, deductions.",
+    "fig": 95
+   }
+  ],
+  "terms": [
+   {
+    "en": "statement",
+    "ko": "명제",
+    "tag": "T / F",
+    "def": "참 또는 거짓 중 하나로 정해지는 평서문. False 여도 statement.",
+    "meaning": "Argument 의 모든 줄은 statement 여야 validity 를 따질 수 있음.",
+    "example": "“The sum of the first 100 positive integers is 17.” — a (false) statement [m03-01 p5]",
+    "tip": "질문 · 명령 · 명사구 · free variable 이 있는 식은 statement 가 아님."
+   },
+   {
+    "en": "proposition",
+    "ko": "명제",
+    "tag": "synonym",
+    "def": "statement 와 같은 뜻.",
+    "meaning": "",
+    "example": "",
+    "tip": ""
+   },
+   {
+    "en": "bivalence",
+    "ko": "이치성",
+    "tag": "T or F",
+    "def": "모든 statement 는 True 또는 False 중 정확히 하나 — \"half true\" 는 없음.",
+    "meaning": "\"반쯤 맞다\" 는 답은 항상 오답.",
+    "example": "“The statement is half true …” — WRONG [m03-02 p5]",
+    "tip": ""
+   },
+   {
+    "en": "argument",
+    "ko": "논증",
+    "tag": "premises ∴",
+    "def": "여러 statement 의 나열. 마지막이 conclusion, 나머지가 premises.",
+    "meaning": "Proof 는 argument 의 한 종류.",
+    "example": "Edith eats vegetables ∴ Edith gets a cookie [m03-a1 p6]",
+    "tip": ""
+   },
+   {
+    "en": "valid",
+    "ko": "타당한",
+    "tag": "argument",
+    "def": "premises 가 모두 참이면 conclusion 이 반드시 참이 되는 argument.",
+    "meaning": "형식 (구조) 만 봄 — premise 가 실제로 참인지는 안 봄.",
+    "example": "Edith: valid · Florence: not valid [m03-a1 p6]",
+    "tip": "valid ≠ true."
+   },
+   {
+    "en": "sound",
+    "ko": "건전한",
+    "tag": "argument",
+    "def": "valid 이고 premises 가 실제로 참인 argument.",
+    "meaning": "Proof = conclusion 이 증명하려는 statement 인 sound argument.",
+    "example": "",
+    "tip": "sound = valid + true premises."
+   },
+   {
+    "en": "atomic statement",
+    "ko": "원자 명제",
+    "tag": "no connective",
+    "def": "더 작은 statement 로 쪼갤 수 없는 statement.",
+    "meaning": "Quantified statement 도 connective 로 쪼개지지 않으면 atomic.",
+    "example": "“Everybody can be fooled sometimes.” — atomic [m03-09 p7]",
+    "tip": ""
+   },
+   {
+    "en": "molecular statement",
+    "ko": "분자 명제",
+    "tag": "connectives",
+    "def": "connective 로 더 작은 statement 를 묶은 statement.",
+    "meaning": "\"not\" 하나만 있어도 molecular.",
+    "example": "“This shirt is not black.” — molecular (negation) [m03-09 p8]",
+    "tip": ""
+   },
+   {
+    "en": "connective",
+    "ko": "논리 연결사",
+    "tag": "∧ ∨ → ↔ ¬",
+    "def": "statement 를 묶거나 바꾸는 기호. 다섯 개.",
+    "meaning": "전체의 truth value 는 부분의 truth value 만으로 정해짐.",
+    "example": "",
+    "tip": "¬ 만 unary, 나머지 binary."
+   },
+   {
+    "en": "conjunction",
+    "ko": "논리곱",
+    "tag": "∧",
+    "def": "P and Q — 둘 다 참일 때만 참.",
+    "meaning": "but · although · even though · yet 도 ∧.",
+    "example": "“He is smart, but lazy.” → Smart ∧ Lazy [m03-02 p4]",
+    "tip": "Package deal — 하나만 깨면 전체가 False."
+   },
+   {
+    "en": "disjunction",
+    "ko": "논리합",
+    "tag": "∨",
+    "def": "P or Q — 적어도 하나가 참이면 참 (inclusive).",
+    "meaning": "",
+    "example": "17 is prime, or 19 is prime. — True [m03-a2 p8]",
+    "tip": "FF 일 때만 False."
+   },
+   {
+    "en": "negation",
+    "ko": "부정",
+    "tag": "¬",
+    "def": "not P — P 의 truth value 를 뒤집음.",
+    "meaning": "",
+    "example": "¬(P → Q) ≡ P ∧ ¬Q",
+    "tip": ""
+   },
+   {
+    "en": "biconditional",
+    "ko": "쌍조건문",
+    "tag": "↔",
+    "def": "P if and only if Q — 둘의 truth value 가 같으면 참.",
+    "meaning": "(P → Q) ∧ (Q → P).",
+    "example": "17 is not prime iff 19 is not prime — True (F ↔ F) [m03-a2 p8]",
+    "tip": "F ↔ F 도 True."
+   },
+   {
+    "en": "truth table",
+    "ko": "진리표",
+    "tag": "rows",
+    "def": "부분의 모든 truth value 조합에 대한 전체의 truth value 표.",
+    "meaning": "두 식이 equivalent 인지 확인할 때 사용.",
+    "example": "n 개 변수 → 2ⁿ 행",
+    "tip": ""
+   },
+   {
+    "en": "tautology",
+    "ko": "항진명제",
+    "tag": "always T",
+    "def": "모든 경우에 참인 statement.",
+    "meaning": "Troll 3 의 말, P ∨ ¬P.",
+    "example": "P ∨ ¬P [m03-05 p4]",
+    "tip": ""
+   },
+   {
+    "en": "law of excluded middle",
+    "ko": "배중률",
+    "tag": "P ∨ ¬P",
+    "def": "P 또는 ¬P 중 하나는 반드시 참.",
+    "meaning": "",
+    "example": "“Either every troll is a knave, or at least one troll is a knight.” — True [m03-05 p8]",
+    "tip": ""
+   },
+   {
+    "en": "predicate",
+    "ko": "술어",
+    "tag": "P(x)",
+    "def": "free variable 이 있는 문장. 값을 넣거나 quantifier 를 붙여야 statement.",
+    "meaning": "",
+    "example": "P(x): “x is prime” — P(7) true, P(8) false [m03-a3 p4]",
+    "tip": "predicate 는 False statement 가 아니라 statement 가 아님."
+   },
+   {
+    "en": "open sentence",
+    "ko": "열린 문장",
+    "tag": "free variable",
+    "def": "free variable 이 남아 있는 식 (= predicate, open formula).",
+    "meaning": "",
+    "example": "3 + x = 12 [m03-a2 p3]",
+    "tip": ""
+   },
+   {
+    "en": "free variable",
+    "ko": "자유변수",
+    "tag": "unbound",
+    "def": "quantifier 에 묶이지 않은 변수.",
+    "meaning": "하나라도 있으면 statement 가 아님.",
+    "example": "y in ∃x P(x, y) → ∀x P(x, y) [m03-19 p4]",
+    "tip": ""
+   },
+   {
+    "en": "bound variable",
+    "ko": "속박변수",
+    "tag": "in scope",
+    "def": "quantifier 의 scope 안에 있는 변수.",
+    "meaning": "",
+    "example": "x in ∃x P(x, y) [m03-19 p3]",
+    "tip": ""
+   },
+   {
+    "en": "universal quantifier",
+    "ko": "전칭 기호",
+    "tag": "∀",
+    "def": "\"모든 x 에 대해\" — 어떤 값을 넣어도 참이어야 참.",
+    "meaning": "반례 하나로 깨짐.",
+    "example": "∀x (O(x) ∨ E(x)) [m03-a3 p6]",
+    "tip": ""
+   },
+   {
+    "en": "existential quantifier",
+    "ko": "존재 기호",
+    "tag": "∃",
+    "def": "\"어떤 x 가 존재\" — 하나라도 참이면 참.",
+    "meaning": "witness 하나로 증명.",
+    "example": "∃x (P(x) ∧ E(x)) — 2 is an even prime [m03-a3 p11]",
+    "tip": "\"some\" = 적어도 하나."
+   },
+   {
+    "en": "domain of discourse",
+    "ko": "논의 영역",
+    "tag": "N, Z, …",
+    "def": "변수가 돌아다니는 값의 범위.",
+    "meaning": "도메인이 바뀌면 truth value 도 바뀜.",
+    "example": "∀x ∃y (y < x): false over N, true over Z [m03-a3 p9]",
+    "tip": "이 과목 기본값: N = {0, 1, 2, …}."
+   },
+   {
+    "en": "universal generalization",
+    "ko": "전칭 일반화",
+    "tag": "∀ in front",
+    "def": "모든 free variable 앞에 ∀ 를 붙여 statement 로 만드는 것.",
+    "meaning": "",
+    "example": "∀y (∃x P(x, y) → ∀x P(x, y)) [m03-19 p5]",
+    "tip": ""
+   },
+   {
+    "en": "witness",
+    "ko": "증거 (예)",
+    "tag": "P(c) true",
+    "def": "∃x P(x) 를 증명하는 구체적인 값 c.",
+    "meaning": "",
+    "example": "x = 15 for “17x + 1 is even” [m03-17 p7]",
+    "tip": ""
+   },
+   {
+    "en": "counterexample",
+    "ko": "반례",
+    "tag": "P(c) false",
+    "def": "∀x P(x) (또는 P → Q) 를 깨는 값 — hypothesis 는 참, conclusion 은 거짓.",
+    "meaning": "하나면 universal claim 이 False.",
+    "example": "x = 5 for ∀x (x > 3 → x is even) [m03-07 p4]",
+    "tip": "hypothesis 밖의 대상은 반례가 아님."
+   },
+   {
+    "en": "implication",
+    "ko": "함의 (조건문)",
+    "tag": "→",
+    "def": "If P, then Q — P 참이고 Q 거짓일 때만 거짓.",
+    "meaning": "정리 (theorem) 는 대부분 ∀x (P(x) → Q(x)) 꼴.",
+    "example": "If 5 < 3, then 5 + 3 = 8. — True [m04-a1 p6]",
+    "tip": "TF 만 False."
+   },
+   {
+    "en": "hypothesis",
+    "ko": "가정",
+    "tag": "antecedent",
+    "def": "P → Q 의 P (premise, antecedent).",
+    "meaning": "",
+    "example": "",
+    "tip": ""
+   },
+   {
+    "en": "conclusion",
+    "ko": "결론",
+    "tag": "consequent",
+    "def": "P → Q 의 Q (consequent).",
+    "meaning": "",
+    "example": "",
+    "tip": ""
+   },
+   {
+    "en": "vacuous truth",
+    "ko": "공허한 참",
+    "tag": "F → Q",
+    "def": "hypothesis 가 거짓이면 implication 은 자동으로 참.",
+    "meaning": "일반 사실이 참일 수 있으려면 이렇게 정의해야 함.",
+    "example": "If 0 = 1, then 1 = 1. — True [m04-a2 p8]",
+    "tip": "Timmy 는 화낼 권리가 없음."
+   },
+   {
+    "en": "converse",
+    "ko": "역",
+    "tag": "Q → P",
+    "def": "P → Q 의 화살표를 뒤집은 것.",
+    "meaning": "원래 문장과 truth value 가 다를 수 있음.",
+    "example": "All rectangles are squares — false [m04-a3 p5]",
+    "tip": "converse 를 원문처럼 쓰는 것이 가장 흔한 오류."
+   },
+   {
+    "en": "contrapositive",
+    "ko": "대우",
+    "tag": "¬Q → ¬P",
+    "def": "뒤집고 둘 다 부정한 것. 원래 문장과 항상 같은 truth value.",
+    "meaning": "Proof by contrapositive 의 기초.",
+    "example": "If it is not a rectangle, then it is not a square [m04-a3 p5]",
+    "tip": "대우 = 원문."
+   },
+   {
+    "en": "inverse",
+    "ko": "이",
+    "tag": "¬P → ¬Q",
+    "def": "둘 다 부정한 것 (converse 의 contrapositive).",
+    "meaning": "converse 와 항상 같은 truth value.",
+    "example": "If you do not clean your room, you cannot go to the party [m04-a3 p3]",
+    "tip": ""
+   },
+   {
+    "en": "necessary",
+    "ko": "필요조건",
+    "tag": "Q → P",
+    "def": "\"P is necessary for Q\" = Q → P. 없으면 안 되는 것.",
+    "meaning": "화살표의 도착점.",
+    "example": "Being black is necessary for a spade [m04-a4 p7]",
+    "tip": ""
+   },
+   {
+    "en": "sufficient",
+    "ko": "충분조건",
+    "tag": "P → Q",
+    "def": "\"P is sufficient for Q\" = P → Q. 있으면 충분히 보장하는 것.",
+    "meaning": "화살표의 출발점.",
+    "example": "Being a spade is sufficient for black [m04-a4 p7]",
+    "tip": ""
+   },
+   {
+    "en": "if and only if",
+    "ko": "필요충분조건",
+    "tag": "iff",
+    "def": "P ↔ Q — 양방향 implication.",
+    "meaning": "\"P if Q\" = Q → P, \"P only if Q\" = P → Q.",
+    "example": "I sing iff I’m in the shower [m04-a4 p3]",
+    "tip": "only if 뒤가 conclusion."
+   },
+   {
+    "en": "unless",
+    "ko": "~하지 않으면",
+    "tag": "if not",
+    "def": "\"P unless Q\" = \"if not Q, then P\".",
+    "meaning": "",
+    "example": "I am not dreaming unless I am asleep [m04-a4 p4]",
+    "tip": ""
+   }
+  ],
+  "quiz": [
+   {
+    "q": "\"The sum of the first 100 positive integers is 17.\" 은 statement 인가?",
+    "a": "예 — False statement"
+   },
+   {
+    "q": "3 + x = 12 를 statement 로 만드는 두 방법은?",
+    "a": "x 에 값을 substitute 하거나 quantifier (∀x, ∃x) 로 bind"
+   },
+   {
+    "q": "P → Q 가 False 인 유일한 경우는?",
+    "a": "P = T, Q = F"
+   },
+   {
+    "q": "¬(P → Q) 와 같은 식은?",
+    "a": "P ∧ ¬Q"
+   },
+   {
+    "q": "\"Every P is Q\" 와 \"Some P is Q\" 의 기호 형태는?",
+    "a": "∀x (P(x) → Q(x)), ∃x (P(x) ∧ Q(x))"
+   },
+   {
+    "q": "¬∃y ∀x P(x, y) 를 ¬ 가 안쪽에 오도록 쓰면?",
+    "a": "∀y ∃x ¬P(x, y)"
+   },
+   {
+    "q": "∀x ∃y (y < x) 는 N 에서 참인가? Z 에서는?",
+    "a": "N: False (x = 0), Z: True"
+   },
+   {
+    "q": "P → Q 의 contrapositive 와 converse 는? 원문과 항상 같은 것은?",
+    "a": "contrapositive ¬Q → ¬P (항상 같음), converse Q → P"
+   },
+   {
+    "q": "\"P is necessary for Q\" 를 화살표로?",
+    "a": "Q → P"
+   },
+   {
+    "q": "\"I dream only if I am asleep\" 을 화살표로?",
+    "a": "dream → asleep"
+   },
+   {
+    "q": "세 트롤 퍼즐의 답은?",
+    "a": "Troll 1 knight, Troll 2 knave, Troll 3 knight"
+   },
+   {
+    "q": "두 상자 퍼즐에서 treasure 가 있는 상자는?",
+    "a": "Chest 2"
+   }
+  ],
+  "figures": [
+   {
+    "title": "Three trolls",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 1,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "A bridge, three trolls",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Which troll is which?",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "What did we just do?",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Arguments",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Edith and Florence",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The difference is one word",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "So: what counts as a statement?",
+    "source": "pdf",
+    "file": "m03-a1-three-trolls.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "What is a statement?",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 1,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Statement, or not?",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Two ways to fail",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Atomic and molecular",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The five connectives",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The truth of the whole comes from the parts",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Truth tables",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "True or false?",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Precise connectives, imprecise language",
+    "source": "pdf",
+    "file": "m03-a2-what-is-a-statement.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Quantifiers and predicates",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 1,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "What is the logical structure?",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The one we could not do",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Predicates",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Two quantifiers",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Every number is even or odd",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "When is a quantified statement true?",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "True or false? It depends",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The domain of discourse",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Two rules of thumb",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 10,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Say it in symbols",
+    "source": "pdf",
+    "file": "m03-a3-quantifiers.pdf",
+    "page": 11,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Logic Fundamentals: What is a Statement?",
+    "source": "pdf",
+    "file": "m03-01-statement.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: Identifying Logical Statements",
+    "source": "pdf",
+    "file": "m03-01-statement.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Conjunctions and Bivalence",
+    "source": "pdf",
+    "file": "m03-02-conjuction.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Translating Natural Language: “Hidden ANDs”",
+    "source": "pdf",
+    "file": "m03-02-conjuction.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "How to Refute a Conjunction",
+    "source": "pdf",
+    "file": "m03-02-conjuction.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Anatomy of a Conditional Statement",
+    "source": "pdf",
+    "file": "m03-03-conditional-statement.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "“Implying False Negates the Premise”",
+    "source": "pdf",
+    "file": "m03-03-conditional-statement.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Refuting Implication (P → Q)",
+    "source": "pdf",
+    "file": "m03-04-refuting-implication.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Formal Negation Rule: ¬(P → Q) ≡ P ∧ ¬Q",
+    "source": "pdf",
+    "file": "m03-04-refuting-implication.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: MCU counterexample",
+    "source": "pdf",
+    "file": "m03-04-refuting-implication.pdf",
+    "page": 11,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Disjunctions and Excluded Middle",
+    "source": "pdf",
+    "file": "m03-05-disjunction-exclude-middle.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Master Classification Table: Connectives",
+    "source": "pdf",
+    "file": "m03-06-propositional-connectives.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Open Sentences vs. Propositional Statements",
+    "source": "pdf",
+    "file": "m03-07-open-sentence-valirable.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: Open Sentences with Variables",
+    "source": "pdf",
+    "file": "m03-07-open-sentence-valirable.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Statement Types",
+    "source": "pdf",
+    "file": "m03-08-statement-classification.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: Basic Statement Classification",
+    "source": "pdf",
+    "file": "m03-08-statement-classification.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Quantified Statements as Atomic Clauses",
+    "source": "pdf",
+    "file": "m03-09-advanced-statement-classification.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: Detailed Molecular Classification",
+    "source": "pdf",
+    "file": "m03-09-advanced-statement-classification.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Short-Circuiting vs. Dependent Connectives",
+    "source": "pdf",
+    "file": "m03-10-truth-value.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: Truth Values with Unknowns",
+    "source": "pdf",
+    "file": "m03-10-truth-value.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Knights and Knaves: Setting Up",
+    "source": "pdf",
+    "file": "m03-11-trolls.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Key Observation for Troll 3",
+    "source": "pdf",
+    "file": "m03-11-trolls.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Final Verdict: Three Trolls",
+    "source": "pdf",
+    "file": "m03-11-trolls.pdf",
+    "page": 13,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Material Implication: P → Q ≡ ¬P ∨ Q",
+    "source": "pdf",
+    "file": "m03-13-chests-prep.pdf",
+    "page": 1,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Implication Simplification Rules",
+    "source": "pdf",
+    "file": "m03-13-chests-prep.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Logic Puzzle: The Two Chests",
+    "source": "pdf",
+    "file": "m03-13-chests.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Formalizing Chest 2’s Message",
+    "source": "pdf",
+    "file": "m03-13-chests.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Final Verdict: The Two Chests",
+    "source": "pdf",
+    "file": "m03-13-chests.pdf",
+    "page": 13,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Order of Quantifiers",
+    "source": "pdf",
+    "file": "m03-14-order-of-quantifier.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Quantifier Matching: Fooling people",
+    "source": "pdf",
+    "file": "m03-14-order-of-quantifier.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "De Morgan’s Laws for Quantifiers",
+    "source": "pdf",
+    "file": "m03-15-negating-quantified-statement.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: “You cannot fool everyone at the same time”",
+    "source": "pdf",
+    "file": "m03-15-negating-quantified-statement.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: P(x, y) = x < y over N",
+    "source": "pdf",
+    "file": "m03-16-predicate.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Quantifier Deduction Rules",
+    "source": "pdf",
+    "file": "m03-17-universal-deduction.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: 17x + 1 is even",
+    "source": "pdf",
+    "file": "m03-17-universal-deduction.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: 18x + 1 is even",
+    "source": "pdf",
+    "file": "m03-18-counterexample-disproof.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Free vs. Bound Variables",
+    "source": "pdf",
+    "file": "m03-19-free-bound-variable.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: ∃x P(x, y) → ∀x P(x, y)",
+    "source": "pdf",
+    "file": "m03-19-free-bound-variable.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Quantifiers as Matrix Operations",
+    "source": "pdf",
+    "file": "m03-20-quantifers-on-finite-domain.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Summary: 4 × 4 truth matrix",
+    "source": "pdf",
+    "file": "m03-20-quantifers-on-finite-domain.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Timmy’s broccoli",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 1,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Dinner at Timmy’s",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Does Timmy have a right to be upset?",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The most important kind of statement",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Implication",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Does the table make sense?",
+    "source": "pdf",
+    "file": "m04-a1-timmys-broccoli.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "When did I lie?",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "One way to be false",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Four strange implications",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Why the table is what it is",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Example: a true general fact",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Example: a false general fact",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "The argument, again",
+    "source": "pdf",
+    "file": "m04-a2-the-truth-table.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Three relatives of P → Q",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Clean your room",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "How they are made",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Which ones agree with the original?",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Nine cards",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Using the contrapositive",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Sue’s grade",
+    "source": "pdf",
+    "file": "m04-a3-converse-contrapositive.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Both directions",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 2,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Which part is which?",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 3,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Six ways to say “if I dream, then I am asleep”",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 4,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Say it six ways",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 5,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Necessary and sufficient",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 6,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Spades are black",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 7,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Meeting 4, in one slide",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 8,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   },
+   {
+    "title": "Homework",
+    "source": "pdf",
+    "file": "m04-a4-necessary-sufficient.pdf",
+    "page": 9,
+    "box": [],
+    "svg": "",
+    "explain": "",
+    "caption": "",
+    "terms": []
+   }
+  ],
+  "atlas": {
+   "name": "Logic Atlas",
+   "lede": "Meeting 3 은 statement 와 다섯 connective, predicate 와 quantifier 를 — 무엇이 True/False 가 될 수 있는지부터 — 정확히 정의해요. Meeting 4 는 그중 가장 중요한 implication P → Q 의 진리표가 왜 그런 모양인지, 그리고 converse · contrapositive · inverse · necessary · sufficient 를 다뤄요.",
+   "subjects": [
+    {
+     "title": "Statements and arguments",
+     "ko": "statement 와 argument",
+     "pages": "m03-a1 · m03-a2 · m03-01 · m03-08 · m03-09",
+     "lede": "Statement = True 또는 False 인 평서문 (False 여도 statement). Atomic 은 쪼갤 수 없고, molecular 는 connective 로 묶임. Argument 는 valid (구조) 와 sound (구조 + 참인 premises) 로 판단.",
+     "keyTerms": [
+      {
+       "en": "statement",
+       "ko": "명제",
+       "short": "T 또는 F 인 평서문",
+       "notation": "P, Q",
+       "tip": "False 여도 statement"
+      },
+      {
+       "en": "valid",
+       "ko": "타당",
+       "short": "premises 참 ⟹ conclusion 참",
+       "notation": "",
+       "tip": "sound = valid + true premises"
+      },
+      {
+       "en": "molecular statement",
+       "ko": "분자 명제",
+       "short": "connective 로 묶임",
+       "notation": "",
+       "tip": "not 하나도 molecular"
+      }
+     ],
+     "traps": [
+      {
+       "label": "거짓 문장",
+       "text": "False 인 평서문도 statement"
+      },
+      {
+       "label": "free variable",
+       "text": "3 + x = 12 는 false statement 가 아니라 statement 가 아님"
+      },
+      {
+       "label": "quantified",
+       "text": "\"Every n > 1 is prime or composite\" 는 atomic"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "valid",
+       "b": "sound",
+       "diff": "구조만 vs 구조 + 실제로 참인 premises"
+      },
+      {
+       "a": "atomic",
+       "b": "molecular",
+       "diff": "쪼갤 수 없음 vs connective 로 묶임"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "\"Learn to swim.\" 은?",
+       "a": "not a statement (imperative)"
+      }
+     ]
+    },
+    {
+     "title": "Connectives and truth tables",
+     "ko": "connective 와 진리표",
+     "pages": "m03-a2 · m03-02 · m03-05 · m03-06 · m03-10",
+     "lede": "∧ 는 TT 만 T, ∨ 는 FF 만 F, → 는 TF 만 F, ↔ 는 같으면 T. 모르는 값이 있어도 short-circuit 이나 vacuous truth 로 답이 정해질 수 있어요.",
+     "keyTerms": [
+      {
+       "en": "conjunction",
+       "ko": "논리곱",
+       "short": "and",
+       "notation": "P ∧ Q",
+       "tip": "but · although 도 ∧"
+      },
+      {
+       "en": "disjunction",
+       "ko": "논리합",
+       "short": "inclusive or",
+       "notation": "P ∨ Q",
+       "tip": ""
+      },
+      {
+       "en": "tautology",
+       "ko": "항진명제",
+       "short": "항상 참",
+       "notation": "P ∨ ¬P",
+       "tip": "배중률"
+      }
+     ],
+     "traps": [
+      {
+       "label": "half true",
+       "text": "bivalence — 반만 참은 없음"
+      },
+      {
+       "label": "inclusive or",
+       "text": "T ∨ T = T"
+      },
+      {
+       "label": "모르는 값",
+       "text": "P ∧ T 는 P 로 남음 (impossible to determine)"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "P ∧ F",
+       "b": "P ∨ F",
+       "diff": "항상 F vs P 에 따라"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "17 is not prime iff 19 is not prime 은?",
+       "a": "True (F ↔ F)"
+      }
+     ]
+    },
+    {
+     "title": "Predicates and quantifiers",
+     "ko": "predicate 와 quantifier",
+     "pages": "m03-a3 · m03-07 · m03-14 – m03-20",
+     "lede": "Predicate 는 free variable 이 있는 문장. ∀ 는 반례 하나로, ∃ 는 witness 하나로 결정돼요. ¬ 를 넘기면 ∀ ↔ ∃, quantifier 순서를 바꾸면 의미가 바뀌고, domain 이 바뀌면 truth value 가 바뀌어요.",
+     "keyTerms": [
+      {
+       "en": "predicate",
+       "ko": "술어",
+       "short": "free variable 이 있는 문장",
+       "notation": "P(x)",
+       "tip": "값 넣기 / quantifier"
+      },
+      {
+       "en": "universal quantifier",
+       "ko": "전칭",
+       "short": "for all",
+       "notation": "∀",
+       "tip": "반례 하나로 깨짐"
+      },
+      {
+       "en": "existential quantifier",
+       "ko": "존재",
+       "short": "there exists",
+       "notation": "∃",
+       "tip": "witness 하나로 증명"
+      },
+      {
+       "en": "domain of discourse",
+       "ko": "논의 영역",
+       "short": "변수의 범위",
+       "notation": "N",
+       "tip": "0 확인"
+      }
+     ],
+     "traps": [
+      {
+       "label": "every / some",
+       "text": "every 는 →, some 은 ∧"
+      },
+      {
+       "label": "순서",
+       "text": "∀x∃y ≠ ∃y∀x"
+      },
+      {
+       "label": "부정",
+       "text": "¬∃y∀x P ≡ ∀y∃x ¬P — 모든 quantifier 를 뒤집기"
+      },
+      {
+       "label": "예 하나",
+       "text": "P(c) 참 → ∃ 만, P(c) 거짓 → ∀ 만 결정"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "free variable",
+       "b": "bound variable",
+       "diff": "quantifier 밖 vs 안"
+      },
+      {
+       "a": "witness",
+       "b": "counterexample",
+       "diff": "∃ 를 증명 vs ∀ 를 반박"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "∃x ∀y P 가 참이면 ∀y ∃x P 는?",
+       "a": "항상 참"
+      }
+     ]
+    },
+    {
+     "title": "Puzzles: trolls and chests",
+     "ko": "퍼즐: 트롤과 상자",
+     "pages": "m03-11 · m03-13",
+     "lede": "각 인물 · 상자의 상태를 Boolean 변수로 두고, 말을 기호화해서 모든 경우 중 일관된 행을 찾아요. Tautology 와 P → F ≡ ¬P 같은 규칙이 경우를 줄여 줘요.",
+     "keyTerms": [
+      {
+       "en": "knight / knave",
+       "ko": "기사 · 건달",
+       "short": "항상 참 / 항상 거짓",
+       "notation": "A ↔ S₁",
+       "tip": ""
+      },
+      {
+       "en": "material implication",
+       "ko": "실질 함의",
+       "short": "P → Q ≡ ¬P ∨ Q",
+       "notation": "",
+       "tip": ""
+      }
+     ],
+     "traps": [
+      {
+       "label": "자기 언급",
+       "text": "M₂ ≡ ¬M₂ 가 되는 세계는 불가능"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "knight 의 말",
+       "b": "상자의 메시지",
+       "diff": "정체와 같아야 함 vs 세상 상태로 정해질 뿐"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "Troll 3 은 왜 knight 인가?",
+       "a": "말이 P ∨ ¬P 꼴의 tautology 라서"
+      }
+     ]
+    },
+    {
+     "title": "Implications",
+     "ko": "함의",
+     "pages": "m04-a1 · m04-a2 · m03-03 · m03-04",
+     "lede": "P → Q 는 P 참, Q 거짓일 때만 거짓. Hypothesis 가 거짓이면 vacuously true — 그래야 \"모든 정사각형은 직사각형\" 같은 일반 사실이 참일 수 있어요. 부정은 P ∧ ¬Q.",
+     "keyTerms": [
+      {
+       "en": "implication",
+       "ko": "함의",
+       "short": "if P then Q",
+       "notation": "P → Q",
+       "tip": "TF 만 F"
+      },
+      {
+       "en": "vacuous truth",
+       "ko": "공허한 참",
+       "short": "F → Q ≡ T",
+       "notation": "",
+       "tip": "Timmy"
+      },
+      {
+       "en": "counterexample",
+       "ko": "반례",
+       "short": "P 참, Q 거짓",
+       "notation": "",
+       "tip": "hypothesis 밖은 반례 아님"
+      }
+     ],
+     "traps": [
+      {
+       "label": "인과",
+       "text": "implication 은 인과관계를 주장하지 않음"
+      },
+      {
+       "label": "부정",
+       "text": "¬(P → Q) 는 P ∧ ¬Q (implication 아님)"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "P → Q",
+       "b": "¬P ∨ Q",
+       "diff": "같은 것 (material implication)"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "If 0 = 1, then 1 = 1 은?",
+       "a": "True"
+      }
+     ]
+    },
+    {
+     "title": "Converse, contrapositive, necessary, sufficient",
+     "ko": "역 · 대우 · 필요 · 충분",
+     "pages": "m04-a3 · m04-a4",
+     "lede": "Contrapositive ¬Q → ¬P 는 항상 원문과 같고, converse Q → P 는 다를 수 있어요. Sufficient 는 화살표의 출발점, necessary 는 도착점, 둘 다면 iff.",
+     "keyTerms": [
+      {
+       "en": "contrapositive",
+       "ko": "대우",
+       "short": "뒤집고 부정",
+       "notation": "¬Q → ¬P",
+       "tip": "원문과 동치"
+      },
+      {
+       "en": "converse",
+       "ko": "역",
+       "short": "뒤집기",
+       "notation": "Q → P",
+       "tip": "다를 수 있음"
+      },
+      {
+       "en": "necessary",
+       "ko": "필요",
+       "short": "도착점",
+       "notation": "Q → P",
+       "tip": ""
+      },
+      {
+       "en": "sufficient",
+       "ko": "충분",
+       "short": "출발점",
+       "notation": "P → Q",
+       "tip": ""
+      }
+     ],
+     "traps": [
+      {
+       "label": "only if",
+       "text": "P only if Q = P → Q"
+      },
+      {
+       "label": "unless",
+       "text": "P unless Q = ¬Q → P"
+      },
+      {
+       "label": "Sue",
+       "text": "A 를 받았다고 93% 를 받은 건 아님"
+      }
+     ],
+     "pairs": [
+      {
+       "a": "converse",
+       "b": "contrapositive",
+       "diff": "뒤집기만 vs 뒤집고 둘 다 부정"
+      },
+      {
+       "a": "necessary",
+       "b": "sufficient",
+       "diff": "Q → P vs P → Q"
+      }
+     ],
+     "figures": [],
+     "quiz": [
+      {
+       "q": "\"Being black is necessary for a spade\" 의 화살표는?",
+       "a": "spade → black"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Truth table of the connectives",
+    "ko": "connective 진리표",
+    "cat": "1.1 Connectives & Statements",
+    "f": "∧: TT만 T · ∨: FF만 F · →: TF만 F · ↔: 같으면 T",
+    "parts": [
+     {
+      "sym": "∧",
+      "mean": "and (conjunction)"
+     },
+     {
+      "sym": "∨",
+      "mean": "or (inclusive disjunction)"
+     },
+     {
+      "sym": "→",
+      "mean": "if … then (implication)"
+     },
+     {
+      "sym": "↔",
+      "mean": "iff (biconditional)"
+     },
+     {
+      "sym": "¬",
+      "mean": "not (negation)"
+     }
+    ],
+    "ex": "각 connective 마다 \"예외 행\" 하나만 기억하면 표 전체가 나와요.",
+    "how": [
+     "부분 statement 의 truth value 를 먼저 정함",
+     "안쪽 괄호부터 계산",
+     "각 connective 의 예외 행만 확인"
+    ],
+    "exs": [
+     {
+      "q": "17 is prime, or 18 is prime.",
+      "a": "T ∨ F = T"
+     },
+     {
+      "q": "17 is not prime iff 19 is not prime.",
+      "a": "F ↔ F = T"
+     }
+    ],
+    "pit": "or 는 inclusive — 둘 다 참이어도 참."
+   },
+   {
+    "name": "Law of Excluded Middle",
+    "ko": "배중률",
+    "cat": "1.1 Connectives & Statements",
+    "f": "P ∨ ¬P ≡ T",
+    "parts": [
+     {
+      "sym": "P",
+      "mean": "아무 statement"
+     },
+     {
+      "sym": "≡ T",
+      "mean": "항상 참 (tautology)"
+     }
+    ],
+    "ex": "P 와 그 부정 중 하나는 반드시 참이라, 둘을 or 로 묶으면 항상 참이에요.",
+    "how": [
+     "문장이 \"P 또는 (P 의 부정)\" 꼴인지 확인",
+     "¬∀ = ∃¬ 를 이용해 부정이 맞는지 검사"
+    ],
+    "exs": [
+     {
+      "q": "Either every troll is a knave, or at least one troll is a knight.",
+      "a": "P ∨ ¬P → True"
+     }
+    ],
+    "pit": "말하는 사람이 knave 여도, 확인할 수 없어도 상관없음."
+   },
+   {
+    "name": "Short-circuit rules",
+    "ko": "단락 규칙",
+    "cat": "1.1 Connectives & Statements",
+    "f": "P ∧ F ≡ F · P ∨ T ≡ T · P ∧ T ≡ P · P ∨ F ≡ P",
+    "parts": [
+     {
+      "sym": "P",
+      "mean": "모르는 statement"
+     },
+     {
+      "sym": "T / F",
+      "mean": "알고 있는 부분"
+     }
+    ],
+    "ex": "모르는 부분이 있어도, 아는 부분이 전체를 고정하면 답이 정해져요.",
+    "how": [
+     "아는 부분의 truth value 를 넣음",
+     "∧ 에 F, ∨ 에 T 가 있으면 고정",
+     "아니면 \"impossible to determine\""
+    ],
+    "exs": [
+     {
+      "q": "8 is my favorite number, and 3 is not prime.",
+      "a": "P ∧ F = F"
+     },
+     {
+      "q": "4 is my favorite number, or 4 is prime.",
+      "a": "P ∨ F = P → impossible"
+     }
+    ],
+    "pit": "P ∧ T 는 P 로 남아요 — True 가 아님."
+   },
+   {
+    "name": "Knight / knave consistency",
+    "ko": "기사 · 건달 일관성",
+    "cat": "1.1 Connectives & Statements",
+    "f": "(A ↔ S₁) ∧ (B ↔ S₂) ∧ (C ↔ S₃)",
+    "parts": [
+     {
+      "sym": "A, B, C",
+      "mean": "각 인물이 knight 이면 T"
+     },
+     {
+      "sym": "Sᵢ",
+      "mean": "i 번째 인물의 말"
+     }
+    ],
+    "ex": "Knight 의 말은 참, knave 의 말은 거짓 — 즉 \"정체 = 말의 truth value\".",
+    "how": [
+     "각 말을 A, B, C 로 기호화",
+     "tautology / 모순인 말부터 처리",
+     "2ⁿ 경우 중 세 조건을 모두 만족하는 행 찾기"
+    ],
+    "exs": [
+     {
+      "q": "Troll 2: “Troll 1 is lying.”",
+      "a": "S₂ ≡ ¬A"
+     },
+     {
+      "q": "Three trolls",
+      "a": "A = T, B = F, C = T"
+     }
+    ],
+    "pit": "\"Troll 1 is lying\" 은 Troll 1 의 말이 False ⟺ Troll 1 이 knave."
+   },
+   {
+    "name": "Quantifier negation (De Morgan)",
+    "ko": "quantifier 의 부정",
+    "cat": "1.1 Predicates & Quantifiers",
+    "f": "¬∀x P(x) ≡ ∃x ¬P(x) · ¬∃x P(x) ≡ ∀x ¬P(x)",
+    "parts": [
+     {
+      "sym": "¬∀",
+      "mean": "모두는 아님 = 적어도 하나는 실패"
+     },
+     {
+      "sym": "¬∃",
+      "mean": "하나도 없음 = 모두 실패"
+     }
+    ],
+    "ex": "¬ 를 quantifier 너머로 밀 때마다 ∀ ↔ ∃ 를 뒤집고, 맨 안쪽 predicate 를 부정해요.",
+    "how": [
+     "맨 앞 quantifier 부터 하나씩 뒤집기",
+     "¬ 를 predicate 까지 밀기",
+     "→ 가 있으면 ¬(P → Q) ≡ P ∧ ¬Q"
+    ],
+    "exs": [
+     {
+      "q": "¬∃y ∀x P(x, y)",
+      "a": "∀y ∃x ¬P(x, y)"
+     },
+     {
+      "q": "“Not every troll is a knave.”",
+      "a": "∃x ¬Knave(x): some troll is a knight"
+     }
+    ],
+    "pit": "quantifier 를 안 뒤집거나 (∀x ∀y ¬P) 하나만 뒤집는 실수."
+   },
+   {
+    "name": "Translating every / some",
+    "ko": "every 와 some 번역",
+    "cat": "1.1 Predicates & Quantifiers",
+    "f": "Every P is Q: ∀x (P(x) → Q(x)) · Some P is Q: ∃x (P(x) ∧ Q(x))",
+    "parts": [
+     {
+      "sym": "∀ … →",
+      "mean": "every 는 화살표"
+     },
+     {
+      "sym": "∃ … ∧",
+      "mean": "some 은 and"
+     }
+    ],
+    "ex": "Every 는 \"P 이면 Q\" 라 화살표, some 은 \"P 이면서 Q 인 것이 있다\" 라 ∧ 예요.",
+    "how": [
+     "주어 (P-thing) 와 술어 (Q) 를 나눔",
+     "every → ∀ + →, some → ∃ + ∧"
+    ],
+    "exs": [
+     {
+      "q": "All mammals have hair.",
+      "a": "∀x (M(x) → H(x))"
+     },
+     {
+      "q": "Some cats can swim.",
+      "a": "∃x (C(x) ∧ S(x))"
+     }
+    ],
+    "pit": "∃x (C(x) → S(x)) 는 cat 이 아닌 것 하나로 참이 돼 버림."
+   },
+   {
+    "name": "Order of quantifiers",
+    "ko": "quantifier 순서",
+    "cat": "1.1 Predicates & Quantifiers",
+    "f": "∃x ∀y P(x, y) ⟹ ∀y ∃x P(x, y) (역은 성립 안 함)",
+    "parts": [
+     {
+      "sym": "∃∀",
+      "mean": "하나의 x 가 모든 y 에 통함 (강함)"
+     },
+     {
+      "sym": "∀∃",
+      "mean": "y 마다 x 가 달라도 됨 (약함)"
+     }
+    ],
+    "ex": "∃∀ 가 참이면 그 x 를 모든 y 에 쓰면 되니 ∀∃ 도 참. 반대는 x 가 y 마다 달라 하나로 못 묶을 수 있어요.",
+    "how": [
+     "바깥 quantifier = 먼저 고르는 쪽",
+     "∀∃ 는 안쪽 값을 바깥 값에 맞춰 고름",
+     "표로 보기: ∃x∀y = 전부 T 인 행, ∀y∃x = 모든 열에 T"
+    ],
+    "exs": [
+     {
+      "q": "P(x, y): x < y over N. ∀x ∃y P?",
+      "a": "True (y = x + 1)"
+     },
+     {
+      "q": "∃y ∀x P?",
+      "a": "False (N 에 최댓값 없음)"
+     }
+    ],
+    "pit": "순서를 바꾸면 의미 · truth value 가 바뀜."
+   },
+   {
+    "name": "Existential / universal deduction",
+    "ko": "하나의 예로 알 수 있는 것",
+    "cat": "1.1 Predicates & Quantifiers",
+    "f": "P(c) ⟹ ∃x P(x) · ¬P(c) ⟹ ¬∀x P(x)",
+    "parts": [
+     {
+      "sym": "P(c) 참",
+      "mean": "∃ 는 참, ∀ 는 알 수 없음"
+     },
+     {
+      "sym": "P(c) 거짓",
+      "mean": "∀ 는 거짓, ∃ 는 알 수 없음"
+     }
+    ],
+    "ex": "Witness 하나는 ∃ 를, counterexample 하나는 ∀ 를 결정해요. 나머지 방향은 예시 하나로 결론 못 내요.",
+    "how": [
+     "P(c) 를 계산",
+     "참이면 ∃ 결정, 거짓이면 ∀ 결정",
+     "나머지는 \"nothing\""
+    ],
+    "exs": [
+     {
+      "q": "P(x): 17x + 1 is even. P(15)?",
+      "a": "True → ∃ true, ∀ nothing"
+     },
+     {
+      "q": "P(x): 18x + 1 is even. P(15)?",
+      "a": "False → ∀ false, ∃ nothing"
+     }
+    ],
+    "pit": "예시 하나로 ∀ 를 \"증명\" 하는 실수."
+   },
+   {
+    "name": "Implication truth table",
+    "ko": "함의 진리표",
+    "cat": "1.2 Implications",
+    "f": "P → Q is false only when P = T and Q = F",
+    "parts": [
+     {
+      "sym": "P",
+      "mean": "hypothesis (antecedent)"
+     },
+     {
+      "sym": "Q",
+      "mean": "conclusion (consequent)"
+     }
+    ],
+    "ex": "Implication 은 \"P 이면 Q 를 보장한다\" 는 약속. P 가 일어나지 않으면 약속을 어긴 게 아니에요.",
+    "how": [
+     "P 가 False 인가? → True (vacuous)",
+     "Q 가 True 인가? → True",
+     "둘 다 아니면 (T → F) False"
+    ],
+    "exs": [
+     {
+      "q": "If 0 = 1, then 1 = 1.",
+      "a": "F → T = T"
+     },
+     {
+      "q": "If 8 is prime, then the 7624th digit of π is 8.",
+      "a": "F → ? = T"
+     }
+    ],
+    "pit": "인과관계는 상관없음 — truth value 만 봄."
+   },
+   {
+    "name": "Negation of an implication",
+    "ko": "함의의 부정",
+    "cat": "1.2 Implications",
+    "f": "¬(P → Q) ≡ P ∧ ¬Q",
+    "parts": [
+     {
+      "sym": "P ∧ ¬Q",
+      "mean": "hypothesis 는 참, conclusion 은 거짓"
+     }
+    ],
+    "ex": "P → Q 를 깨는 유일한 방법이 T → F 라서, 부정은 \"P 이면서 not Q\" 예요. 부정은 implication 이 아니라 conjunction.",
+    "how": [
+     "P 는 그대로",
+     "Q 를 부정",
+     "∧ 로 연결"
+    ],
+    "exs": [
+     {
+      "q": "If a movie is MCU, then it is good.",
+      "a": "Negation: some MCU movie is not good"
+     },
+     {
+      "q": "∀x (x > 3 → x is even)",
+      "a": "Negation: ∃x (x > 3 ∧ x is odd)"
+     }
+    ],
+    "pit": "¬P → ¬Q 나 P → ¬Q 로 쓰는 실수."
+   },
+   {
+    "name": "Material implication",
+    "ko": "실질 함의",
+    "cat": "1.2 Implications",
+    "f": "P → Q ≡ ¬P ∨ Q",
+    "parts": [
+     {
+      "sym": "¬P ∨ Q",
+      "mean": "P 가 아니거나 Q"
+     }
+    ],
+    "ex": "네 행 모두에서 두 식의 값이 같아요. implication 을 or 로 바꿔 단순화할 때 써요.",
+    "how": [
+     "P → Q 를 ¬P ∨ Q 로 바꿈",
+     "상수 T/F 가 있으면 identity law 로 정리"
+    ],
+    "exs": [
+     {
+      "q": "M₂ → F",
+      "a": "¬M₂ ∨ F ≡ ¬M₂"
+     },
+     {
+      "q": "P → T",
+      "a": "¬P ∨ T ≡ T"
+     }
+    ],
+    "pit": "P ∨ ¬Q 와 헷갈리지 않기."
+   },
+   {
+    "name": "Implication simplification",
+    "ko": "상수가 있는 함의",
+    "cat": "1.2 Implications",
+    "f": "P → F ≡ ¬P · P → T ≡ T · F → P ≡ T · T → P ≡ P",
+    "parts": [
+     {
+      "sym": "F, T",
+      "mean": "참 · 거짓 상수"
+     }
+    ],
+    "ex": "상수가 어느 쪽에 있느냐에 따라 바로 정리돼요. P → F ≡ ¬P 는 proof by contradiction 의 기호 버전.",
+    "how": [
+     "상수가 hypothesis 쪽인지 conclusion 쪽인지 확인",
+     "표의 규칙 적용"
+    ],
+    "exs": [
+     {
+      "q": "If 3 is prime, then 3 is my favorite number.",
+      "a": "T → Q ≡ Q → impossible to determine"
+     },
+     {
+      "q": "M₂ ≡ T ∧ (M₂ → F)",
+      "a": "≡ ¬M₂ → paradox"
+     }
+    ],
+    "pit": ""
+   },
+   {
+    "name": "Converse · contrapositive · inverse",
+    "ko": "역 · 대우 · 이",
+    "cat": "1.2 Implications",
+    "f": "P → Q ≡ ¬Q → ¬P · Q → P ≡ ¬P → ¬Q",
+    "parts": [
+     {
+      "sym": "Q → P",
+      "mean": "converse (역)"
+     },
+     {
+      "sym": "¬Q → ¬P",
+      "mean": "contrapositive (대우)"
+     },
+     {
+      "sym": "¬P → ¬Q",
+      "mean": "inverse (이)"
+     }
+    ],
+    "ex": "원문과 대우는 항상 같은 truth value, 역과 이도 서로 같아요. 원문과 역은 다를 수 있어요.",
+    "how": [
+     "화살표 뒤집기 → converse",
+     "둘 다 부정 → inverse",
+     "둘 다 → contrapositive",
+     "quantifier 는 그대로"
+    ],
+    "exs": [
+     {
+      "q": "All squares are rectangles.",
+      "a": "contrapositive true, converse false"
+     },
+     {
+      "q": "9 cards → 3 of one suit",
+      "a": "contrapositive: ≤ 2 per suit → ≤ 8 cards, so true"
+     }
+    ],
+    "pit": "converse 나 inverse 를 원문과 같다고 생각하기."
+   },
+   {
+    "name": "Necessary and sufficient",
+    "ko": "필요 · 충분 조건",
+    "cat": "1.2 Implications",
+    "f": "P sufficient for Q: P → Q · P necessary for Q: Q → P · both: P ↔ Q",
+    "parts": [
+     {
+      "sym": "sufficient",
+      "mean": "화살표의 출발점"
+     },
+     {
+      "sym": "necessary",
+      "mean": "화살표의 도착점"
+     },
+     {
+      "sym": "iff",
+      "mean": "양방향"
+     }
+    ],
+    "ex": "Sufficient 는 \"그것만 알아도 결론을 낼 수 있다\", necessary 는 \"그게 없으면 결론이 불가능하다\".",
+    "how": [
+     "문장에서 화살표 방향 결정",
+     "출발점 = sufficient, 도착점 = necessary",
+     "\"P only if Q\" = P → Q, \"P if Q\" = Q → P, \"P unless Q\" = ¬Q → P"
+    ],
+    "exs": [
+     {
+      "q": "If my card is a spade, then it is black.",
+      "a": "spade sufficient for black; black necessary for spade"
+     },
+     {
+      "q": "I dream only if I am asleep.",
+      "a": "dream → asleep"
+     }
+    ],
+    "pit": "\"only if\" 와 \"if\" 의 방향을 거꾸로 쓰는 실수."
+   },
+   {
+    "name": "Biconditional",
+    "ko": "쌍조건",
+    "cat": "1.2 Implications",
+    "f": "P ↔ Q ≡ (P → Q) ∧ (Q → P)",
+    "parts": [
+     {
+      "sym": "→",
+      "mean": "forward (only if)"
+     },
+     {
+      "sym": "←",
+      "mean": "backward (if)"
+     }
+    ],
+    "ex": "Iff 는 두 방향 implication 이에요. 증명할 때도 두 방향을 따로 보여야 해요.",
+    "how": [
+     "forward P → Q 확인",
+     "backward Q → P 확인",
+     "둘 다 참이면 P ↔ Q"
+    ],
+    "exs": [
+     {
+      "q": "I sing iff I’m in the shower.",
+      "a": "(sing → shower) ∧ (shower → sing)"
+     }
+    ],
+    "pit": "F ↔ F 도 True."
+   }
+  ],
+  "problems": [
+   {
+    "id": "1",
+    "ch": "1.1 Connectives & Statements",
+    "t": "statement 고르기",
+    "q": "Which of the following are statements? (A) The sum of the first 100 positive integers. (B) What is the sum of the first 100 positive integers? (C) The sum of the first 100 positive integers is 5050. (D) Is the sum 5050? (E) The sum of the first 100 positive integers is 17.",
+    "k": "평서문이고 truth value 가 정해지면 statement — False 여도 됨.",
+    "s": "A 명사구 → no\nB, D 질문 → no\nC 평서문, 100 · 101 / 2 = 5050 → True statement\nE 평서문, 5050 ≠ 17 → False statement",
+    "a": "C and E"
+   },
+   {
+    "id": "2",
+    "ch": "1.1 Connectives & Statements",
+    "t": "statement 판별 10개",
+    "q": "Which are statements? 1. Telephone numbers in the USA have 10 digits. 2. Would you like some cake? 3. The moon is made of cheese. 4. The sum of two squares. 5. 42 is a perfect square. 6. 1 + 3 + 5 + ⋯ + (2n + 1) 7. Every even number greater than 2 is the sum of two primes. 8. Go to your room! 9. 3 + 7 = 12 10. 3 + x = 12",
+    "k": "질문 · 명령 · 명사구 · 식 · free variable 은 statement 가 아님.",
+    "s": "1, 3, 5, 9 → 평서문 (3, 5, 9 는 False)\n7 → 아직 미해결이지만 T/F 중 하나 → statement\n2 질문, 8 명령, 4 · 6 명사구/식, 10 free variable x",
+    "a": "1, 3, 5, 7, 9"
+   },
+   {
+    "id": "3",
+    "ch": "1.1 Connectives & Statements",
+    "t": "분류하기 I",
+    "q": "Classify as atomic, molecular, or not a statement: (a) Some say the end is near, and some say we’ll see Armageddon soon. (b) Mom’s coming ’round to put it back the way it ought to be. (c) Learn to swim.",
+    "k": "① truth value 가 있나 ② connective 로 쪼개지나.",
+    "s": "(a) \"and\" 로 두 statement 연결 → molecular\n(b) 하나의 주장 → atomic\n(c) 명령 → not a statement",
+    "a": "molecular, atomic, not a statement"
+   },
+   {
+    "id": "4",
+    "ch": "1.1 Connectives & Statements",
+    "t": "분류하기 II",
+    "q": "Classify: (a) Everybody can be fooled sometimes. (b) Every natural number greater than 1 is either prime or composite. (c) Go to your room! (d) The Broncos will win the Super Bowl, or I’ll eat my hat. (e) This shirt is not black.",
+    "k": "quantifier 안쪽의 or 는 문장을 쪼개지 않음. not 하나도 molecular.",
+    "s": "(a) ∀x ∃t P(x, t) 하나 → atomic\n(b) 각 x 에 대한 성질 하나 → atomic\n(c) 명령 → not a statement\n(d) 두 statement 를 or 로 → molecular (disjunction)\n(e) not 적용 → molecular (negation)",
+    "a": "atomic, atomic, not, molecular (∨), molecular (¬)"
+   },
+   {
+    "id": "5",
+    "ch": "1.1 Connectives & Statements",
+    "t": "파인애플",
+    "q": "Your roommate claims: “Pineapple is good both on pizza and in smoothies.” Which response is logically sound? (A) False — even though pineapple is good in smoothies, it is NOT good on pizza. (B) False — a pizza smoothie is never good. (C) Half true. (D) False — everyone who likes it on pizza dislikes it in smoothies.",
+    "k": "P ∧ Q 는 한쪽만 깨도 False. half true 는 없음.",
+    "s": "Claim: P ∧ Q (P = pizza, Q = smoothie)\nA: Q ∧ ¬P → P = F 이므로 P ∧ Q = F ✓\nB 엉뚱한 대상, C bivalence 위반, D 다른 주장",
+    "a": "A"
+   },
+   {
+    "id": "6",
+    "ch": "1.1 Connectives & Statements",
+    "t": "참 · 거짓 8개",
+    "q": "Facts: 17 is prime and odd, 18 is neither, 19 is prime. True or false? 1. 17 is prime and 17 is odd. 2. 17 is prime and 18 is prime. 3. 17 is prime or 18 is prime. 4. 17 is prime or 19 is prime. 5. If 17 is prime, then 19 is prime. 6. If 18 is prime, then my favorite number is 17. 7. 17 is prime iff 19 is prime. 8. 17 is not prime iff 19 is not prime.",
+    "k": "각 부분의 truth value 를 먼저 정하고 connective 규칙 적용.",
+    "s": "1 T ∧ T = T\n2 T ∧ F = F\n3 T ∨ F = T\n4 T ∨ T = T (inclusive)\n5 T → T = T\n6 F → ? = T (vacuous)\n7 T ↔ T = T\n8 F ↔ F = T",
+    "a": "T, F, T, T, T, T, T, T"
+   },
+   {
+    "id": "7",
+    "ch": "1.1 Connectives & Statements",
+    "t": "모르는 값",
+    "q": "You do not know my favorite number. True, false, or impossible to determine? (a) If 4 is my favorite number, then 5 is my favorite number. (b) 8 is my favorite number, and 3 is not prime. (c) 4 is my favorite number, or 4 is prime. (d) If 4 is prime, then 2 · 4 is prime. (e) If 3 is prime, then 3 is my favorite number. (f) 8 is my favorite number, and 4 is not prime.",
+    "k": "P ∧ F ≡ F, F → Q ≡ T 만 고정. 나머지는 P 로 남음.",
+    "s": "(a) P(4) → P(5): 둘 다 모름 → impossible\n(b) P ∧ F = F\n(c) P ∨ F = P → impossible\n(d) F → Q = T\n(e) T → Q = Q → impossible\n(f) P ∧ T = P → impossible",
+    "a": "impossible, F, impossible, T, impossible, impossible"
+   },
+   {
+    "id": "8",
+    "ch": "1.1 Connectives & Statements",
+    "t": "배중률",
+    "q": "Your roommate claims: “Either every troll is a knave, or there is at least one troll that is a knight.” What is its status?",
+    "k": "¬(모두 knave) = 적어도 하나는 knight. 형태가 P ∨ ¬P.",
+    "s": "P = ∀x Knave(x)\n¬P = ∃x ¬Knave(x) = 적어도 하나 knight\n문장 = P ∨ ¬P → tautology",
+    "a": "Always true (Law of Excluded Middle)"
+   },
+   {
+    "id": "9",
+    "ch": "1.1 Connectives & Statements",
+    "t": "세 트롤",
+    "q": "Troll 1: “If I am a knave, then there are exactly two knights here.” Troll 2: “Troll 1 is lying.” Troll 3: “Either we are all knaves, or at least one of us is a knight.” Which troll is a knight?",
+    "k": "Troll 3 의 말은 tautology. 정체 = 말의 truth value.",
+    "s": "S₃ = ¬P ∨ P → 항상 T → Troll 3 knight\nS₂ = ¬A → B = ¬A\nA = F 라면 S₁ = T → (k = 2) 이고 A = S₁ = F 이므로 k ≠ 2, 그런데 B = T, C = T 로 k = 2 → 모순\nA = T → S₁ 은 vacuously T ✓, B = ¬A = F",
+    "a": "Troll 1 knight, Troll 2 knave, Troll 3 knight"
+   },
+   {
+    "id": "10",
+    "ch": "1.1 Connectives & Statements",
+    "t": "두 상자",
+    "q": "Chest 1: “Exactly one of these chests contains a treasure, while the other is filled with scorpions.” Chest 2: “For either chest, if the chest’s message is true, then the chest contains treasure.” Which chest has the treasure?",
+    "k": "M₁ = A ⊕ B, M₂ = (M₁ → A) ∧ (M₂ → B). M₂ ≡ ¬M₂ 이 되는 세계는 불가능.",
+    "s": "(F, F): M₂ ≡ T ∧ ¬M₂ → paradox\n(F, T): M₁ = T, M₁ → A = F → M₂ = F ✓\n(T, F): paradox\n(T, T): M₁ = F, M₂ = T ✓\n가능한 세계 모두 B = T",
+    "a": "Chest 2"
+   },
+   {
+    "id": "11",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "열린 문장",
+    "q": "Consider “If x > 3, then x is even.” Which are true? (A) It is a false statement since it has a free variable. (B) Its universal generalization is a statement. (C) Substituting 10 for x gives a true statement. (D) It becomes true for every natural number substituted.",
+    "k": "free variable → statement 가 아님. ∀ 로 묶거나 값을 넣으면 statement.",
+    "s": "A: statement 가 아님 (false 도 아님) ✗\nB: ∀x (…) 는 statement (False) ✓\nC: 10 > 3 → 10 even = T → T ✓\nD: x = 5 → T → F ✗",
+    "a": "B and C"
+   },
+   {
+    "id": "12",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "자유변수",
+    "q": "Consider ∃x P(x, y) → ∀x P(x, y). Select all that apply: (A) It is a statement because it contains quantifiers. (B) Not a statement because x and z are free. (C) Not a statement because y is free. (D) Its universal generalization is a statement.",
+    "k": "변수마다 묶는 quantifier 가 있는지 확인.",
+    "s": "x: ∃x, ∀x 에 각각 bound\ny: quantifier 없음 → free\nz: 등장하지 않음\n∀y (…) 를 붙이면 statement",
+    "a": "C and D"
+   },
+   {
+    "id": "13",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "구조 쓰기",
+    "q": "Write with E(x): x is even, O(x): x is odd, P(x): x is prime, domain N. (1) No number is both even and odd. (2) One more than any even number is odd. (3) There is a prime number that is even.",
+    "k": "every → ∀ + →, some → ∃ + ∧, no → ¬∃.",
+    "s": "(1) ¬∃x (E(x) ∧ O(x))\n(2) ∀x (E(x) → O(x + 1))\n(3) ∃x (P(x) ∧ E(x)) — witness 2",
+    "a": "¬∃x (E(x) ∧ O(x)); ∀x (E(x) → O(x + 1)); ∃x (P(x) ∧ E(x))"
+   },
+   {
+    "id": "14",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "괄호와 scope",
+    "q": "Is ∀x (O(x) ∨ E(x)) the same as ∀x O(x) ∨ ∀x E(x)? Which is true over N?",
+    "k": "∀ 는 ∨ 위로 분배되지 않음.",
+    "s": "∀x (O(x) ∨ E(x)): 모든 수는 짝수이거나 홀수 → True\n∀x O(x): False, ∀x E(x): False → F ∨ F = False",
+    "a": "Different; only the first is true"
+   },
+   {
+    "id": "15",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "도메인",
+    "q": "Decide: (1) ∀x ∃y (y < x) over N. (2) The same over Z. (3) ∃x ∀y (y ≥ x) over N.",
+    "k": "경계값 0 을 확인.",
+    "s": "(1) x = 0 아래에 y 없음 → False\n(2) y = x − 1 → True\n(3) x = 0 이면 모든 y ≥ 0 → True (최솟값 존재)",
+    "a": "False, True, True"
+   },
+   {
+    "id": "16",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "속이기 짝짓기",
+    "q": "P(x, y): person x can be fooled at time y. Match: (1) It is always true that some people can be fooled. (2) Sometimes everyone can be fooled. (3) Everyone can be fooled sometimes. (4) Some people can be fooled all of the time.",
+    "k": "영어 문장의 앞부분이 바깥 quantifier.",
+    "s": "(1) always → ∀y, some people → ∃x\n(2) sometimes → ∃y, everyone → ∀x\n(3) everyone → ∀x, sometimes → ∃y\n(4) some people → ∃x, all the time → ∀y",
+    "a": "∀y∃x, ∃y∀x, ∀x∃y, ∃x∀y"
+   },
+   {
+    "id": "17",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "동시에 모두를",
+    "q": "“You cannot fool everyone at the same time.” Which is it? (A) ∃x ∀y ¬P(x, y) (B) ∀x ∀y ¬P(x, y) (C) ∃x ∃y ¬P(x, y) (D) ∀y ∃x ¬P(x, y)",
+    "k": "먼저 긍정형 \"어떤 때에 모두를 속인다\" 를 쓰고 부정.",
+    "s": "긍정형: ∃y ∀x P(x, y)\n¬∃y ∀x P ≡ ∀y ¬∀x P ≡ ∀y ∃x ¬P",
+    "a": "D"
+   },
+   {
+    "id": "18",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "N 위의 x < y",
+    "q": "P(x, y): x < y over N. Select all true: (A) ∀x ∃y P (B) ∃x ∀y P (C) ∀y ∃x P (D) ∃y ∀x P (E) ∀x ∃y P and ∃y ∀x P are not equivalent.",
+    "k": "위로는 끝이 없고, 아래로는 0 에서 멈춤.",
+    "s": "A: y = x + 1 ✓\nB: y = x 이면 x < x 실패 ✗\nC: y = 0 이면 실패 ✗\nD: 최댓값 없음 ✗\nE: True vs False → 동치 아님 ✓",
+    "a": "A and E"
+   },
+   {
+    "id": "19",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "17x + 1",
+    "q": "P(x): “17x + 1 is even” over N. (a) Is P(15) true? (b) What can you conclude about ∃x P(x)? (c) About ∀x P(x)?",
+    "k": "참인 예 하나 → ∃ 결정, ∀ 는 결론 없음.",
+    "s": "17 · 15 + 1 = 256 → even → True\nwitness x = 15 → ∃ True\n∀: 예 하나로는 알 수 없음 (실제로 P(2) = 35 odd)",
+    "a": "True; ∃ is true; nothing about ∀"
+   },
+   {
+    "id": "20",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "18x + 1",
+    "q": "P(x): “18x + 1 is even” over N. (a) Is P(15) true? (b) ∃x P(x)? (c) ∀x P(x)?",
+    "k": "거짓인 예 하나 → ∀ 결정, ∃ 는 결론 없음.",
+    "s": "18 · 15 + 1 = 271 → odd → False\n∃: 예 하나로는 알 수 없음\n∀: x = 15 가 counterexample → False",
+    "a": "False; nothing about ∃; ∀ is false"
+   },
+   {
+    "id": "21",
+    "ch": "1.1 Predicates & Quantifiers",
+    "t": "4 × 4 표",
+    "q": "P(x, y) on {1, 2, 3, 4} (x = rows): R1 T F F F, R2 F T T F, R3 T T T T, R4 F F F F. Evaluate (a) ∀y ∃x P (b) ∃x ∀y P (c) ∀x ∃y P (d) ∃y ∀x P.",
+    "k": "∀y∃x = 모든 열에 T, ∃x∀y = 전부 T 인 행, ∀x∃y = 모든 행에 T, ∃y∀x = 전부 T 인 열.",
+    "s": "(a) 열마다 R3 에 T → True\n(b) R3 전부 T → True\n(c) R4 전부 F → False\n(d) R4 때문에 전부 T 인 열 없음 → False",
+    "a": "T, T, F, F"
+   },
+   {
+    "id": "22",
+    "ch": "1.2 Implications",
+    "t": "MCU 반례",
+    "q": "“If a superhero movie is part of the MCU, then it is good.” Which is a sound counterexample? (A) Wonder Woman is DC, not Marvel, and is good. (B) At least one MCU movie is not good. (C) Green Lantern is neither Marvel nor good. (D) More than half of Marvel movies are good.",
+    "k": "반례 = hypothesis 참, conclusion 거짓 (row 2).",
+    "s": "A: F → T = T, 반례 아님\nB: T → F = F ✓\nC: F → F = T (vacuous)\nD: 다수결은 ∀ 를 증명 못 함",
+    "a": "B"
+   },
+   {
+    "id": "23",
+    "ch": "1.2 Implications",
+    "t": "티미",
+    "q": "Mom: “If you don’t eat all your broccoli, then you will not get any ice cream.” Timmy eats all his broccoli but gets no ice cream. Did Mom lie?",
+    "k": "Mom 의 말 = ¬B → ¬I. Timmy 는 B.",
+    "s": "hypothesis ¬B 가 False\nF → ? = True (vacuous)\n\"먹으면 준다\" (B → I) 는 inverse — 약속한 적 없음",
+    "a": "No — the promise was vacuously kept"
+   },
+   {
+    "id": "24",
+    "ch": "1.2 Implications",
+    "t": "이상한 함의",
+    "q": "True or false? (1) If 1 = 1, then most horses have 4 legs. (2) If 0 = 1, then 1 = 1. (3) If 8 is prime, then the 7624th digit of π is 8. (4) If the 7624th digit of π is 8, then 2 + 2 = 4.",
+    "k": "hypothesis 가 거짓이거나 conclusion 이 참이면 True.",
+    "s": "(1) T → T = T\n(2) F → T = T\n(3) F → ? = T\n(4) ? → T = T",
+    "a": "All true"
+   },
+   {
+    "id": "25",
+    "ch": "1.2 Implications",
+    "t": "역 · 대우 · 이",
+    "q": "“If you clean your room, then you can go to the party.” Write the converse, contrapositive and inverse. Which one always has the same truth value as the original?",
+    "k": "converse 뒤집기, inverse 부정, contrapositive 둘 다.",
+    "s": "Converse: If you can go to the party, then you cleaned your room.\nContrapositive: If you cannot go to the party, then you did not clean your room.\nInverse: If you do not clean your room, then you cannot go to the party.",
+    "a": "The contrapositive"
+   },
+   {
+    "id": "26",
+    "ch": "1.2 Implications",
+    "t": "카드 아홉 장",
+    "q": "True or false: if you draw any nine cards from a regular deck, you will have at least three cards of the same suit. Use the contrapositive. Is the converse true?",
+    "k": "각 무늬 최대 2장이면 몇 장까지?",
+    "s": "Contrapositive: 같은 무늬 3장 이상이 없으면 (≤ 2장씩) 9장 미만\n4 무늬 × 2 = 8 ≤ 8 → True → 원문 True\nConverse: 같은 무늬 3장 → 9장 뽑음? 3장만 뽑아도 가능 → False",
+    "a": "True; converse false"
+   },
+   {
+    "id": "27",
+    "ch": "1.2 Implications",
+    "t": "수의 성적",
+    "q": "“If you get a 93% on the final, then you will get an A.” Assume it is true. What can you conclude if: (1) Sue gets 93%. (2) Sue gets an A. (3) Sue does not get 93%. (4) Sue does not get an A.",
+    "k": "hypothesis 참 → conclusion. conclusion 부정 → hypothesis 부정 (대우). 나머지는 결론 없음.",
+    "s": "(1) P 참 → Q: A 를 받음\n(2) Q 참 → 아무것도 (converse 오류)\n(3) ¬P → 아무것도 (inverse 오류)\n(4) ¬Q → ¬P: 93% 못 받음",
+    "a": "A; nothing; nothing; she did not get 93%"
+   },
+   {
+    "id": "28",
+    "ch": "1.2 Implications",
+    "t": "필요 · 충분",
+    "q": "“If my card is a spade, then my card is black.” Restate with “necessary” and with “sufficient”.",
+    "k": "sufficient = 출발점, necessary = 도착점.",
+    "s": "spade → black\nspade 는 black 의 sufficient\nblack 은 spade 의 necessary",
+    "a": "Being a spade is sufficient for being black; being black is necessary for being a spade"
+   },
+   {
+    "id": "29",
+    "ch": "1.2 Implications",
+    "t": "if vs only if",
+    "q": "“I sing if and only if I’m in the shower.” Which part is “I sing if I’m in the shower” and which is “I sing only if I’m in the shower”?",
+    "k": "\"P if Q\" = Q → P, \"P only if Q\" = P → Q.",
+    "s": "sing if shower → shower → sing\nsing only if shower → sing → shower",
+    "a": "Q → P and P → Q"
+   },
+   {
+    "id": "30",
+    "ch": "1.2 Implications",
+    "t": "unless",
+    "q": "Write “I am not dreaming unless I am asleep” as an implication.",
+    "k": "\"P unless Q\" = ¬Q → P.",
+    "s": "¬asleep → ¬dreaming\n= contrapositive of dreaming → asleep",
+    "a": "If I dream, then I am asleep (¬asleep → ¬dream)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2535 @@
+{
+ "title": "CS241 1주차 · 복습 · Discrete Structures & Sets",
+ "summary": "Discrete math 는 하나하나 떨어진(separate, distinct) 대상을 다루는 수학 — 네 퍼즐이 counting · sequences · logic · graphs 네 단원을 미리 보여 줌.\n다섯 structure: set, function, sequence, relation, graph — 모두 set 으로 표현할 수 있음.\nSet 은 membership 으로만 결정 (no order, no repetition). ∈ (element) vs ⊆ (subset) vs meaningless 를 type 으로 구분.\nPower set P(A) 는 모든 subset 의 set, |P(A)| = 2^|A|. Cardinality 는 원소 개수.\nSet 연산: ∪, ∩, complement A̅, difference A \\ B = A ∩ B̅, Cartesian product A × B. |A ∪ B| = |A| + |B| − |A ∩ B|.",
+ "sections": [
+  {
+   "heading": "What this course is about",
+   "ko": "이 과목은 무엇을 배우나",
+   "pages": "m01-a0-welcome · p2",
+   "points": [
+    "Mathematics of individually separate, distinct things",
+    "The four big topics: logic & proofs, induction, graphs, counting",
+    "The two skills that run through everything:",
+    "  – being precise when expressing thoughts",
+    "  – writing arguments that prove things",
+    "Precision has a power bill, too: Google measures the median Gemini text prompt at 0.24 Wh — so a vague prompt you have to send twice costs twice that."
+   ],
+   "explain": "Discrete math 는 \"하나하나 떨어진 것\" 을 다루는 수학이에요. 학기 전체가 네 덩어리 — logic & proofs, induction, graphs, counting — 로 나뉘고, 모든 단원에서 요구하는 건 두 가지예요: 생각을 precise 하게 쓰는 것, 그리고 그것을 prove 하는 argument 를 쓰는 것. 시험 문제도 거의 전부 \"prove or disprove\" 형태라서, 처음부터 정의를 정확히 쓰는 습관이 중요해요.",
+   "fig": 0
+  },
+  {
+   "heading": "The textbook is free",
+   "ko": "교재는 무료",
+   "pages": "m01-a0-welcome · p3",
+   "points": [
+    "Levin, Discrete Mathematics: An Open Introduction, 4th ed.",
+    "Read it free: discrete.openmathbooks.org (interactive) or PDF",
+    "The weekly rhythm:",
+    "  – 1. before class: the preview questions on Canvas (starting week 2; unlimited attempts — they need no prior reading, just thinking)",
+    "  – 2. in class: we work through the class’s two meetings",
+    "  – 3. after class: the reading questions on Canvas (the exit check; unlimited attempts) and the weekly problem set (written, graded, due before next week); the book’s Practice Problems for self-check"
+   ],
+   "explain": "교재는 Levin 의 DMOI (Discrete Mathematics: An Open Introduction) 4판이고 무료예요. 한 주의 흐름: 수업 전 preview questions → 수업 (meeting 2개) → 수업 후 reading questions (exit check) + 주간 problem set. Preview/exit 는 무제한 시도라 점수 챙기기 쉬운 부분이에요.",
+   "fig": 1
+  },
+  {
+   "heading": "How grades work",
+   "ko": "성적 구성",
+   "pages": "m01-a0-welcome · p4",
+   "points": [
+    "Quizzes (meetings 7, 14, 22, 26) 25%",
+    "Homework (problem sets + the preview/exit questions) 10%",
+    "In-class participation (collected each class; two lowest weeks dropped) 5%",
+    "Midterm (meeting 16) 30%",
+    "Final 30%",
+    "Exams are closed book, no calculators — and nearly every question asks you to prove or disprove something."
+   ],
+   "explain": "Midterm 30% + Final 30% + Quiz 25% 로 시험 비중이 85% 예요. Quiz 는 meeting 7 · 14 · 22 · 26 에 있어요. 시험은 closed book, 계산기 없음 — 그래서 notation 과 정의를 외우고 손으로 쓰는 연습이 필요해요.",
+   "fig": 2
+  },
+  {
+   "heading": "Puzzle 1: the party",
+   "ko": "퍼즐 1: 파티 악수",
+   "pages": "m01-a1-four-puzzles · p2",
+   "points": [
+    "Investigate!",
+    "The most popular mathematician in the world is throwing a party for all of his friends. To kick things off, they decide that everyone should shake hands. Assuming all 10 people at the party each shake hands with every other person exactly once (but not themselves), how many handshakes take place?"
+   ],
+   "explain": "10명이 서로 한 번씩 악수하면 몇 번일까요? 한 사람이 9번씩 악수하니 10 × 9 = 90 인데, 악수 한 번에 두 사람이 세어지므로 2로 나눠 45번이에요. 일반식은 n(n − 1)/2 — 뒤에서 나오는 triangular numbers 와 같아요.",
+   "fig": 3
+  },
+  {
+   "heading": "Puzzle 1: start smaller",
+   "ko": "퍼즐 1: 작은 경우부터",
+   "pages": "m01-a1-four-puzzles · p3",
+   "points": [
+    "✎ WORK WITH ME",
+    "How many handshakes with 3, with 4, with 5 people?",
+    "Draw the people. Draw the handshakes. Look for the pattern."
+   ],
+   "explain": "풀이: 3명 → 3번, 4명 → 6번, 5명 → 10번. 사람을 점, 악수를 선으로 그리면 \"모든 점을 서로 잇는\" 그림(complete graph)이 돼요. 한 명이 늘 때마다 새 사람이 기존 사람 모두와 악수하므로 차이가 2, 3, 4, … 로 늘어나요. 이렇게 작은 경우 → pattern → 일반화 하는 것이 이 과목의 기본 방법이에요.",
+   "fig": 4
+  },
+  {
+   "heading": "Puzzle 2: the hot dog contest",
+   "ko": "퍼즐 2: 핫도그 대회",
+   "pages": "m01-a1-four-puzzles · p4",
+   "points": [
+    "Investigate!",
+    "At the warm-up event for Oscar’s All-Star Hot Dog Eating Contest, Al ate one hot dog. Bob then showed him up by eating three. Not to be outdone, Carl ate five. This continued, each contestant eating two more than the previous one.",
+    "How many hot dogs did Zeno (the 26th and final contestant) eat?",
+    "How many were eaten in total?"
+   ],
+   "explain": "1, 3, 5, … 처럼 매번 2씩 늘어나는 sequence 예요 (arithmetic sequence). n번째 사람은 2n − 1 개를 먹으므로 26번째 Zeno 는 51개.",
+   "fig": 5
+  },
+  {
+   "heading": "Puzzle 2: the first few terms",
+   "ko": "퍼즐 2: 처음 몇 항",
+   "pages": "m01-a1-four-puzzles · p5",
+   "points": [
+    "✎ WORK WITH ME",
+    "1, 3, 5, . . . and the running totals: 1, 4, 9, . . .",
+    "What is the 26th term? Do the totals look familiar?"
+   ],
+   "explain": "풀이: 26th term = 2·26 − 1 = 51. Running totals 1, 4, 9, … 는 perfect squares — 처음 n개 홀수의 합은 n² 이에요. 그래서 전체는 26² = 676 개. \"왜 n² 인가\" 는 Unit II 의 induction 으로 prove 하게 돼요.",
+   "fig": 6
+  },
+  {
+   "heading": "Puzzle 3: the two chests",
+   "ko": "퍼즐 3: 두 개의 상자",
+   "pages": "m01-a1-four-puzzles · p6",
+   "points": [
+    "After excavating for weeks, you reach the burial chamber: two large chests, each with a carved message. You don’t know whether the messages are true or false.",
+    "Exactly one of these chests contains a treasure, while the other is filled with deadly immortal scorpions.",
+    "For either chest, if the chest’s message is true, then the chest contains treasure.",
+    "What do you do?"
+   ],
+   "explain": "핵심 규칙은 \"message 가 true 이면 그 상자에 treasure\" 라는 implication 이에요. 반대로 message 가 false 라고 해서 scorpions 라는 보장은 없어요 — 이게 Meeting 4 에서 배울 conditional statement (if P then Q) 의 함정이에요. (상자에 새겨진 문장은 슬라이드 그림에 있어요.)",
+   "fig": 7
+  },
+  {
+   "heading": "Puzzle 3: reason it out",
+   "ko": "퍼즐 3: 경우를 나눠 추론",
+   "pages": "m01-a1-four-puzzles · p7",
+   "points": [
+    "✎ WORK WITH ME",
+    "Suppose the left message is true. What follows?",
+    "Then suppose it is false. Track what each case forces."
+   ],
+   "explain": "방법: 한 message 의 truth value 를 가정하고 (case analysis), 그 가정에서 나오는 결과가 \"treasure 는 정확히 한 상자\" 라는 조건과 모순(contradiction)이 생기는지 확인해요. 모순이 나는 case 는 버리고 남는 case 가 답이에요. 이것이 나중에 proof by cases · proof by contradiction 의 원형이에요.",
+   "fig": 8
+  },
+  {
+   "heading": "Puzzle 4: five towns",
+   "ko": "퍼즐 4: 다섯 마을",
+   "pages": "m01-a1-four-puzzles · p8",
+   "points": [
+    "Investigate!",
+    "Five small towns decide to build roads directly connecting each pair of towns. Money is no issue, but the roads must not cross (no stop signs yet), and no tunnels or bridges (for moral reasons).",
+    "Can every town be connected to every other, with no crossings?",
+    "Figure: ten roads, drawn badly"
+   ],
+   "explain": "5개 마을을 모두 서로 이으면 도로는 5·4/2 = 10개 (퍼즐 1의 악수 수와 같은 계산). 질문은 \"선이 교차하지 않게 그릴 수 있나\" — graph theory 에서 planar graph 문제예요.",
+   "fig": 9
+  },
+  {
+   "heading": "Puzzle 4: try to draw it",
+   "ko": "퍼즐 4: 직접 그려 보기",
+   "pages": "m01-a1-four-puzzles · p9",
+   "points": [
+    "✎ WORK WITH ME",
+    "Five dots. Connect every pair. No crossings.",
+    "How far can you get? What goes wrong?"
+   ],
+   "explain": "답: 불가능해요. 아무리 그려도 마지막 한 선은 꼭 교차해요. 5개 점을 모두 잇는 graph K₅ 는 planar 가 아니라는 것이 알려진 정리이고, Unit III 에서 Euler 의 공식으로 이유를 보게 돼요.",
+   "fig": 10
+  },
+  {
+   "heading": "We are not solving these today",
+   "ko": "오늘은 풀지 않아요",
+   "pages": "m01-a1-four-puzzles · p10",
+   "points": [
+    "The real question, for each puzzle:",
+    "  – What information do we need?",
+    "  – How do we represent the situation?",
+    "Each puzzle will be fully solved later in the course — by you."
+   ],
+   "explain": "오늘의 목표는 답이 아니라 \"상황을 어떤 structure 로 represent 할까\" 를 생각하는 것이에요. 네 퍼즐 모두 학기 중에 다시 나와요.",
+   "fig": 11
+  },
+  {
+   "heading": "The common thread",
+   "ko": "공통점",
+   "pages": "m01-a1-four-puzzles · p11",
+   "points": [
+    "people at a party — separate individuals",
+    "hot dogs — whole numbers, one contestant at a time",
+    "messages — true or false, nothing in between",
+    "towns and roads — distinct dots, distinct connections",
+    "Everything here is made of separate, distinct pieces."
+   ],
+   "explain": "네 퍼즐 모두 \"중간값이 없는\" 대상 — 사람, 정수, true/false, 점과 선 — 으로 이루어져 있어요. 이게 바로 discrete 의 뜻이에요.",
+   "fig": 12
+  },
+  {
+   "heading": "The word",
+   "ko": "discrete 라는 단어",
+   "pages": "m01-a2-what-is-discrete · p2",
+   "points": [
+    "dis·crete /dis’krēt/",
+    "Adjective: individually separate and distinct.",
+    "Synonyms: separate — detached — distinct — abstract."
+   ],
+   "explain": "discrete = individually separate and distinct. 발음이 같은 discreet(신중한)와 헷갈리지 마세요. 반대 개념은 continuous (연속) 예요.",
+   "fig": 13
+  },
+  {
+   "heading": "A set you saw in calculus",
+   "ko": "미적분에서 본 집합",
+   "pages": "m01-a2-what-is-discrete · p3",
+   "points": [
+    "The range of f(x) = x² over the reals:",
+    "[0, ∞)",
+    "an interval — take any two numbers in it. . .",
+    ". . . there are infinitely many more between them",
+    "this set is NOT discrete"
+   ],
+   "explain": "Calculus 의 interval [0, ∞) 은 어떤 두 수 사이에도 무한히 많은 수가 있어서 continuous 해요 → NOT discrete. 판단 기준: \"두 원소 사이에 빈틈이 있나?\"",
+   "fig": 14
+  },
+  {
+   "heading": "A set from this class",
+   "ko": "이 수업에서 보는 집합",
+   "pages": "m01-a2-what-is-discrete · p4",
+   "points": [
+    "The function that gives the number of children of each person in this room. Its range is something like",
+    "{0, 1, 2, 3, 4}",
+    "nobody has 1.32419 children",
+    "the elements are separate: this set is discrete",
+    "so are the inputs — each input is an individual person"
+   ],
+   "explain": "자녀 수처럼 정수로만 세는 값은 discrete 예요. Function 의 range 뿐 아니라 domain (사람들) 도 하나하나 떨어져 있으니 discrete. 이 과목의 function 은 대부분 이런 discrete domain 위에서 정의돼요.",
+   "fig": 15
+  },
+  {
+   "heading": "Discrete or not?",
+   "ko": "discrete 인가 아닌가",
+   "pages": "m01-a2-what-is-discrete · p5",
+   "points": [
+    "✎ WORK WITH ME",
+    "Your turn: name three discrete quantities, and three that are not.",
+    "From your life, your phone, your other classes. . ."
+   ],
+   "explain": "예시 — discrete: 문자 메시지 개수, 휴대폰 화면의 pixel 수, 수강 학점. Not discrete (continuous): 키, 기온, 지나간 시간. 디지털 기기는 결국 bit(0/1) 로 저장하므로 컴퓨터 과학이 discrete math 를 쓰는 이유가 여기 있어요.",
+   "fig": 16
+  },
+  {
+   "heading": "Puzzle 1 again: what’s the structure?",
+   "ko": "퍼즐 1 다시: 어떤 structure?",
+   "pages": "m01-a2-what-is-discrete · p6",
+   "points": [
+    "The party. People are individuals.",
+    "consider the set of people",
+    "a handshake takes exactly two — so consider pairs from that set",
+    "with people 1, 2, 3: the pairs are (1, 2), (1, 3), (2, 3)",
+    ". . . or should (2, 1), (3, 1), (3, 2) count too? (live)"
+   ],
+   "explain": "악수는 두 사람의 \"순서 없는\" 짝이에요. (1, 2) 와 (2, 1) 은 같은 악수이므로 따로 세면 안 돼요 → 그래서 n(n − 1) 을 2로 나눠요. 순서가 중요하면 ordered pair, 아니면 2-element subset — 이 구분이 Unit IV counting 의 핵심이에요.",
+   "fig": 17
+  },
+  {
+   "heading": "Puzzles 2 and 3: what’s the structure?",
+   "ko": "퍼즐 2 · 3: 어떤 structure?",
+   "pages": "m01-a2-what-is-discrete · p7",
+   "points": [
+    "The hot dogs. A sequence of integers: term n = hot dogs eaten by contestant n. A second sequence for the running totals. The answer is the 26th term.",
+    "The chests. Each message has a truth value — True or False, nothing in between. The pieces of a statement interact to determine the truth of the whole."
+   ],
+   "explain": "핫도그 → sequence (각 항 a_n 과 running total 두 개의 sequence). 상자 → symbolic logic (각 statement 의 truth value 가 결합되어 전체의 truth value 를 결정).",
+   "fig": 18
+  },
+  {
+   "heading": "Puzzle 4: what’s the structure?",
+   "ko": "퍼즐 4: 어떤 structure?",
+   "pages": "m01-a2-what-is-discrete · p8",
+   "points": [
+    "The towns. A graph: not the graph of a function — dots and connections.",
+    "vertices = towns, edges = roads",
+    "the question becomes: can we draw a graph with 5 vertices and 10 edges such that no two edges cross?"
+   ],
+   "explain": "여기서 graph 는 y = f(x) 그래프가 아니라 vertices(점) + edges(선) 구조예요. 마을 = vertex, 도로 = edge.",
+   "fig": 19
+  },
+  {
+   "heading": "Four puzzles, four topics, one course",
+   "ko": "네 퍼즐 = 네 단원",
+   "pages": "m01-a2-what-is-discrete · p9",
+   "points": [
+    "party → combinatorics → Unit IV (counting)",
+    "hot dogs → sequences → Unit II (induction, recurrences)",
+    "chests → symbolic logic → Unit I (logic & proof)",
+    "towns → graph theory → Unit III (graphs & relations)",
+    "The best way to learn what discrete math is. . . is to do it."
+   ],
+   "explain": "학기 지도: Unit I logic & proof (상자) → Unit II sequences · induction (핫도그) → Unit III graphs (마을) → Unit IV counting (파티). 시험 범위를 볼 때 이 매핑을 기억해 두면 좋아요.",
+   "fig": 20
+  },
+  {
+   "heading": "A puzzle to carry with us",
+   "ko": "들고 갈 퍼즐: 도미노",
+   "pages": "m01-a3-sets-functions · p2",
+   "points": [
+    "Investigate!",
+    "A double-six domino set consists of tiles containing pairs of numbers, each from 0 to 6.",
+    "How many tiles are in a double-six set?",
+    "How many in a double-nine set?",
+    "How many in a double-n set?"
+   ],
+   "explain": "답: double-six = 28장, double-nine = 55장, double-n = (n + 1)(n + 2)/2 장. 0~n 의 n + 1 개 숫자로 \"순서 없는, 같은 숫자 허용\" 짝을 만드는 개수예요.",
+   "fig": 21
+  },
+  {
+   "heading": "Dominoes: get your hands dirty",
+   "ko": "도미노: 직접 세어 보기",
+   "pages": "m01-a3-sets-functions · p3",
+   "points": [
+    "✎ WORK WITH ME",
+    "How would you list the tiles of a double-two set? A double-three set?",
+    "Careful: is the tile 2|5 the same as the tile 5|2?"
+   ],
+   "explain": "풀이: double-two = 0|0, 0|1, 0|2, 1|1, 1|2, 2|2 → 6장. double-three → 10장. 2|5 와 5|2 는 같은 tile (뒤집으면 같음) — 순서가 없으니 한 번만 세요. 1, 3, 6, 10, … triangular numbers 가 또 나와요.",
+   "fig": 22
+  },
+  {
+   "heading": "Structure 1: sets",
+   "ko": "Structure 1: 집합",
+   "pages": "m01-a3-sets-functions · p4",
+   "points": [
+    "A set is an unordered collection of elements.",
+    "in words: “A is the set of natural numbers less than 10”",
+    "by listing: A = {3, 5, 7}",
+    "by set-builder: A = {x ∈ N : x < 10}",
+    "Here N = {0, 1, 2, 3, . . .}, and “∈” means “is an element of”. In this book, 0 is a natural number."
+   ],
+   "explain": "Set 을 표현하는 세 방법: 말로, roster(나열), set-builder notation. 주의: 이 교재에서는 0 ∈ N 이에요 (교재마다 다르니 시험에서 이 정의를 따라요).",
+   "fig": 23
+  },
+  {
+   "heading": "When are two sets the same?",
+   "ko": "두 집합이 같을 때",
+   "pages": "m01-a3-sets-functions · p5",
+   "points": [
+    "A set is determined by its membership. All four of these are the same set:",
+    "  – 1. {1, 2, 3, 4}",
+    "  – 2. {1, 2, 1 + 1, 1 + 2, 2 + 2} how many elements? (live)",
+    "  – 3. {2, 4, 1, 3} order doesn’t matter",
+    "  – 4. {x ∈ N : x < 5 and x ≥ 1}"
+   ],
+   "explain": "두 set 은 원소(membership)가 같으면 같아요. 2번은 1 + 1 = 2, 1 + 2 = 3, 2 + 2 = 4 라서 중복을 빼면 원소 4개 — set 에는 repetition 이 없어요. 3번처럼 순서도 상관없어요.",
+   "fig": 24
+  },
+  {
+   "heading": "Structure 2: functions",
+   "ko": "Structure 2: 함수",
+   "pages": "m01-a3-sets-functions · p6",
+   "points": [
+    "A function is a rule that assigns each input exactly one output.",
+    "domain: the set of all inputs",
+    "codomain: the set of allowable outputs",
+    "range: the set of actual outputs (the images)",
+    "We write f : X → Y. The name, the domain, the codomain — but not yet the rule."
+   ],
+   "explain": "codomain 과 range 를 꼭 구분하세요: codomain 은 \"나올 수 있는\" 값의 set, range 는 \"실제로 나온\" 값의 set 이라 range ⊆ codomain. f : X → Y 는 이름 · domain · codomain 만 알려 주고 rule 은 따로 써요.",
+   "fig": 25
+  },
+  {
+   "heading": "A very small function",
+   "ko": "아주 작은 함수",
+   "pages": "m01-a3-sets-functions · p7",
+   "points": [
+    "f : {1, 2, 3} → {2, 4, 6}, f(x) = 2x",
+    "to plot it: the points (1, 2), (2, 4), (3, 6)",
+    "and we do NOT connect the dots — this is discrete math; there is nothing between the inputs"
+   ],
+   "explain": "Domain 이 {1, 2, 3} 뿐이라 그래프는 점 세 개예요. 점 사이에 선을 그으면 안 돼요 — 1.5 같은 input 은 없으니까요.",
+   "fig": 26
+  },
+  {
+   "heading": "A function is a set",
+   "ko": "함수는 집합이다",
+   "pages": "m01-a3-sets-functions · p8",
+   "points": [
+    "The set of points { (1, 2), (2, 4), (3, 6) }",
+    "is associated with exactly this function — and only this one.",
+    "So we can think of this set of points as the function itself.",
+    "(One structure describing another. This keeps happening.)"
+   ],
+   "explain": "Function 을 ordered pair 들의 set 으로 볼 수 있어요. 이렇게 \"한 structure 를 다른 structure(set)로 표현\" 하는 일이 계속 나와요 — sequence, relation, graph 도 모두 set 으로 표현돼요.",
+   "fig": 27
+  },
+  {
+   "heading": "Two kinds of rule",
+   "ko": "두 종류의 규칙",
+   "pages": "m01-a3-sets-functions · p9",
+   "points": [
+    "closed formula: output from input directly",
+    "  – f(n) = 3n + 1, f(5) = ?",
+    "recursive definition: output from other outputs",
+    "  – f(n) = 2 · f(n − 1), f(0) = 3"
+   ],
+   "explain": "closed formula 는 n 만 넣으면 바로 값이 나와요: f(5) = 3·5 + 1 = 16. recursive definition 은 앞의 값(f(n − 1))이 있어야 다음 값을 구할 수 있고, 시작값(initial condition, 여기선 f(0) = 3)이 꼭 필요해요.",
+   "fig": 28
+  },
+  {
+   "heading": "Compute f(5)",
+   "ko": "f(5) 계산",
+   "pages": "m01-a3-sets-functions · p10",
+   "points": [
+    "✎ WORK WITH ME",
+    "f(n) = 2 · f(n − 1), f(0) = 3. Find f(5).",
+    "What did you have to compute along the way? Is there a closed formula hiding here?"
+   ],
+   "explain": "풀이: f(0) = 3 → f(1) = 6 → f(2) = 12 → f(3) = 24 → f(4) = 48 → f(5) = 96. 중간값을 모두 계산해야 했죠. 매번 2배이므로 closed formula 는 f(n) = 3 · 2ⁿ (geometric sequence). Recursive → closed 로 바꾸는 것이 Unit II 의 주제예요.",
+   "fig": 29
+  },
+  {
+   "heading": "Structure 3: sequences",
+   "ko": "Structure 3: 수열",
+   "pages": "m01-a4-sequences-relations-graphs · p2",
+   "points": [
+    "Sometimes we care about order. Sets can’t help us there:",
+    "(1, 2, 3) ≠ (2, 3, 1) but {1, 2, 3} = {2, 3, 1}",
+    "(1, 2, 3): a finite sequence; an ordered triple; an n-tuple with n = 3",
+    "terms: a₀, a₁, a₂, . . . whole sequence: (aₙ)ₙ≥₀"
+   ],
+   "explain": "괄호 ( ) 는 순서가 있는 sequence/tuple, 중괄호 { } 는 순서 없는 set. 이 기호 차이가 시험에서 자주 나와요. aₙ 은 한 항(term), (aₙ)ₙ≥₀ 는 sequence 전체예요.",
+   "fig": 30
+  },
+  {
+   "heading": "Sequences answer infinitely many questions at once",
+   "ko": "수열은 무한히 많은 질문에 한 번에 답한다",
+   "pages": "m01-a4-sequences-relations-graphs · p3",
+   "points": [
+    "How many wheels do 100 cars have?",
+    "generalize: how many wheels do n cars have?",
+    "the answers form the sequence (4, 8, 12, . . .)",
+    "each position corresponds to a specific version of the question"
+   ],
+   "explain": "\"차 n대의 바퀴 수\" 처럼 질문을 n 으로 일반화하면 답이 sequence (4, 8, 12, …) 가 돼요. n번째 항 = n번째 질문의 답, 여기서는 aₙ = 4n.",
+   "fig": 31
+  },
+  {
+   "heading": "A sequence in a table",
+   "ko": "표로 본 수열",
+   "pages": "m01-a4-sequences-relations-graphs · p4",
+   "points": [
+    "✎ WORK WITH ME",
+    "n | 1 | 2 | 3 | 4 | · · ·",
+    "aₙ | 1 | 3 | 6 | 10 | · · ·",
+    "Next two terms? A formula for aₙ? Where have we seen these numbers today already?"
+   ],
+   "explain": "풀이: 다음 두 항은 15, 21 (차이가 2, 3, 4, 5, 6 으로 늘어남). 공식 aₙ = n(n + 1)/2. 오늘 악수 퍼즐과 도미노에서 본 triangular numbers 예요.",
+   "fig": 32
+  },
+  {
+   "heading": "A sequence is a function (with subscripts)",
+   "ko": "수열은 (첨자를 쓴) 함수다",
+   "pages": "m01-a4-sequences-relations-graphs · p5",
+   "points": [
+    "domain: positions {1, 2, 3, . . .} outputs: the terms",
+    "Fibonacci: 1, 1, 2, 3, 5, 8, . . . f₄ = 3 (we could write f(4) = 3; we just like subscripts)",
+    "closed formula: aₙ = n(n + 1)/2",
+    "recursive: fₙ = fₙ₋₁ + fₙ₋₂, f₁ = 1, f₂ = 1",
+    "Much of Unit II: turning recursive definitions into closed formulas."
+   ],
+   "explain": "Sequence 는 domain 이 자연수(위치)인 function 이에요 — f₄ 는 f(4) 의 다른 표기일 뿐. Fibonacci 는 initial condition 이 두 개(f₁ = 1, f₂ = 1) 필요한 recursive definition 이에요.",
+   "fig": 33
+  },
+  {
+   "heading": "Structure 4: relations",
+   "ko": "Structure 4: 관계",
+   "pages": "m01-a4-sequences-relations-graphs · p6",
+   "points": [
+    "✎ WORK WITH ME",
+    "How are the numbers 2 and 6 related?",
+    "Find as many different relations as you can. There are infinitely many."
+   ],
+   "explain": "예: 2 < 6, 6 은 2 의 multiple (2 | 6), 둘 다 even, 2 ≠ 6, 6 = 2 + 4, 6 = 3 · 2 … 무한히 만들 수 있어요.",
+   "fig": 34
+  },
+  {
+   "heading": "Relations, collected",
+   "ko": "관계 모음",
+   "pages": "m01-a4-sequences-relations-graphs · p7",
+   "points": [
+    "2 < 6 — 6 is a multiple of 2 — both are even — 2 ≠ 6",
+    "each of these is a binary relation — it relates two elements",
+    "relations of three elements too: Pythagorean triple",
+    "(3, 4, 5) satisfies it (3² + 4² = 5²); (4, 5, 6) does not (4² + 5² ≠ 6²)"
+   ],
+   "explain": "binary relation 은 원소 두 개 사이의 관계, 세 개 사이의 관계도 있어요 (Pythagorean triple: a² + b² = c²). 9 + 16 = 25 이므로 (3, 4, 5) 는 만족, 16 + 25 = 41 ≠ 36 이므로 (4, 5, 6) 은 불만족.",
+   "fig": 35
+  },
+  {
+   "heading": "A relation is a set, too",
+   "ko": "관계도 집합이다",
+   "pages": "m01-a4-sequences-relations-graphs · p8",
+   "points": [
+    "Consider the set of all ordered pairs (a, b) with a < b.",
+    "every pair in the set satisfies “less than”",
+    "every pair satisfying “less than” is in the set",
+    "so this set of pairs is the relation <",
+    "Relations have properties (reflexive? symmetric? transitive?) — bundles of properties will earn special names in Unit III."
+   ],
+   "explain": "Relation 도 ordered pair 의 set 으로 정의해요: < = {(a, b) : a < b}. Reflexive · symmetric · transitive 성질은 Unit III 에서 equivalence relation · partial order 같은 이름으로 다시 나와요.",
+   "fig": 36
+  },
+  {
+   "heading": "Structure 5: graphs",
+   "ko": "Structure 5: 그래프",
+   "pages": "m01-a4-sequences-relations-graphs · p9",
+   "points": [
+    "✎ WORK WITH ME",
+    "V = {1, 2, 3, 4, 5, 6}. Draw the six numbers as dots. Connect two numbers if they add up to 7.",
+    "What shape appears?"
+   ],
+   "explain": "풀이: 합이 7 인 짝은 1–6, 2–5, 3–4 세 개뿐이라, 서로 떨어진 선분 세 개가 나와요 (모든 vertex 가 정확히 한 edge 에 — perfect matching).",
+   "fig": 37
+  },
+  {
+   "heading": "Same dots, different relation",
+   "ko": "같은 점, 다른 관계",
+   "pages": "m01-a4-sequences-relations-graphs · p10",
+   "points": [
+    "Now connect two numbers if their sum is even:",
+    "  – odd + odd = even",
+    "  – even + even = even",
+    "the graph splits into two triangles: {1, 3, 5} and {2, 4, 6}",
+    "A graph: a set of vertices + a set of edges (each edge: a two-element subset of the vertices — sets again!)"
+   ],
+   "explain": "홀수끼리, 짝수끼리만 이어지므로 삼각형 두 개로 나뉘어요. Graph 의 정의: G = (V, E), edge 는 vertex 두 개짜리 subset — 결국 graph 도 set 으로 표현돼요. 같은 vertex 라도 relation 을 바꾸면 전혀 다른 graph 가 나와요.",
+   "fig": 38
+  },
+  {
+   "heading": "Graphs in the wild",
+   "ko": "현실 속 그래프",
+   "pages": "m01-a4-sequences-relations-graphs · p11",
+   "points": [
+    "students & friendships — vertices & edges",
+    "countries & shared borders",
+    "airports & flights: Denver → Paris direct? or via Newark?",
+    "the delivery app choosing the order of 10 package drop-offs",
+    "Whole careers live inside this structure. Unit III scratches the surface."
+   ],
+   "explain": "SNS 친구 관계, 국경, 항공 노선(shortest path), 배달 순서(traveling salesman 류의 문제) 모두 graph 문제예요.",
+   "fig": 39
+  },
+  {
+   "heading": "The dominoes were watching",
+   "ko": "도미노가 다시 등장",
+   "pages": "m01-a4-sequences-relations-graphs · p12",
+   "points": [
+    "Count the dominoes in a double-n set, for n = 0, 1, 2, 3, . . .:",
+    "1, 3, 6, 10, . . .",
+    "The triangular numbers — the handshake numbers — again.",
+    "Different puzzle, same structure. That is the whole point of structures."
+   ],
+   "explain": "도미노 수 = 악수 수 = triangular numbers. 겉모습이 다른 문제도 같은 structure 를 가지면 같은 방법으로 풀린다 — 이것이 Meeting 1 의 결론이에요.",
+   "fig": 40
+  },
+  {
+   "heading": "Sets, now with precision",
+   "ko": "집합, 이제 정확하게",
+   "pages": "m02-a1-language-of-sets · p2",
+   "points": [
+    "A set: an unordered collection of objects. Two from the book:",
+    "  – the set of all actors who have played The Doctor on Doctor Who",
+    "  – Tom Baker ∈ this set; Idris Elba ∉ it",
+    "  – the set of natural numbers between 1 and 10 inclusive",
+    "Membership is all a set knows."
+   ],
+   "explain": "Set 이 아는 것은 오직 \"이것이 원소인가 아닌가(membership)\" 뿐이에요. ∈ 는 is an element of, ∉ 는 is not an element of.",
+   "fig": 41
+  },
+  {
+   "heading": "Membership is all that matters",
+   "ko": "중요한 건 원소뿐",
+   "pages": "m02-a1-language-of-sets · p3",
+   "points": [
+    "The set of vowels appearing in the Declaration of Independence",
+    "=",
+    "the set of vowels in the word “questionably”",
+    "(namely: all of them — no order, no repetition, no context; just membership)"
+   ],
+   "explain": "두 set 모두 {a, e, i, o, u} — 몇 번 나왔는지, 어디서 나왔는지는 상관없어요. No order, no repetition.",
+   "fig": 42
+  },
+  {
+   "heading": "First notation",
+   "ko": "첫 기호",
+   "pages": "m02-a1-language-of-sets · p4",
+   "points": [
+    "A = {1, 2, 3} — braces enclose the elements",
+    "a ∈ {a, b, c} — “∈” = is an element of (a TRUE statement)",
+    "d ∉ {a, b, c} — also true"
+   ],
+   "explain": "a ∈ {a, b, c} 는 set 이 아니라 statement (true/false 가 있는 문장) 예요. 이 구분이 Act 3 의 \"A set is not a statement\" 와 이어져요.",
+   "fig": 43
+  },
+  {
+   "heading": "A strange set",
+   "ko": "이상한 집합",
+   "pages": "m02-a1-language-of-sets · p5",
+   "points": [
+    "✎ WORK WITH ME",
+    "A = {1, b, {x, y, z}, ∅}",
+    "How many elements does A have? Is x ∈ A? Is {x, y, z} ∈ A? If B = {1, b}, is B ∈ A?"
+   ],
+   "explain": "다음 슬라이드가 답이에요. 원소는 쉼표로 나뉜 \"덩어리\" 단위로 세요 — {x, y, z} 는 통째로 원소 하나.",
+   "fig": 44
+  },
+  {
+   "heading": "Debrief: elements vs. things inside elements",
+   "ko": "정리: 원소 vs 원소 안의 것",
+   "pages": "m02-a1-language-of-sets · p6",
+   "points": [
+    "A has four elements: 1, b, the set {x, y, z}, and the empty set ∅ = { }",
+    "x ∉ A — x is inside an element, not an element",
+    "B = {1, b} ∉ A — its elements are in A, but the set B is not",
+    "Soon: B is a subset of A. Different thing entirely."
+   ],
+   "explain": "|A| = 4. x 는 원소 {x, y, z} \"안에\" 있을 뿐 A 의 원소가 아니에요. B = {1, b} 는 A 의 원소가 아니지만 B ⊆ A (subset) 예요. ∈ (element) 와 ⊆ (subset) 구분이 이번 주 최대 함정이에요.",
+   "fig": 45
+  },
+  {
+   "heading": "Set-builder notation, decoded",
+   "ko": "set-builder 표기 해석",
+   "pages": "m02-a1-language-of-sets · p7",
+   "points": [
+    "The even natural numbers, precisely:",
+    "A = { x ∈ N : there exists n ∈ N such that x = 2n }",
+    "  – x ∈ N — where the candidates come from",
+    "  – “:” — read such that",
+    "  – the condition — the price of admission",
+    "Shorter: A = {x ∈ N : x is even}"
+   ],
+   "explain": "Set-builder 읽는 법: { 후보 : 조건 } = \"후보 중 조건을 만족하는 것들의 set\". 콜론(:)은 \"such that\" 으로 읽어요 (교재에 따라 | 도 씀).",
+   "fig": 46
+  },
+  {
+   "heading": "Decode these sets",
+   "ko": "집합 해석하기",
+   "pages": "m02-a1-language-of-sets · p8",
+   "points": [
+    "✎ WORK WITH ME",
+    "{x : x + 3 ∈ N}    {x ∈ N : x + 3 ∈ N}",
+    "{x : x ∈ N or −x ∈ N}    {x : x ∈ N and −x ∈ N}",
+    "For each: describe it in words, and list enough elements to see the pattern."
+   ],
+   "explain": "풀이: ① {x : x + 3 ∈ N} = {−3, −2, −1, 0, 1, …} (−3 이상의 정수). ② {x ∈ N : x + 3 ∈ N} = N (자연수에 3을 더해도 자연수). ③ or → x 또는 −x 가 자연수 = Z (모든 정수). ④ and → 둘 다 자연수인 수는 0 뿐 = {0}. 후보 범위(콜론 왼쪽)가 바뀌면 결과가 달라진다는 점이 포인트예요.",
+   "fig": 47
+  },
+  {
+   "heading": "A subtle pair",
+   "ko": "미묘한 한 쌍",
+   "pages": "m02-a1-language-of-sets · p9",
+   "points": [
+    "✎ WORK WITH ME",
+    "A = {x ∈ Z : x² ∈ N} vs. B = {x² : x ∈ N}",
+    "The condition can hide on either side of the colon. What is each set?"
+   ],
+   "explain": "풀이: A 는 \"정수 중 제곱이 자연수인 것\" — 모든 정수의 제곱은 자연수이므로 A = Z. B 는 \"자연수를 제곱한 값들\" = {0, 1, 4, 9, 16, …} (perfect squares). 콜론 왼쪽이 x 인지 x² 인지에 따라 \"걸러내기\" vs \"만들어 내기\" 로 의미가 달라요.",
+   "fig": 48
+  },
+  {
+   "heading": "Reference: special sets",
+   "ko": "참고: 특별한 집합",
+   "pages": "m02-a1-language-of-sets · p10",
+   "points": [
+    "∅ — the empty set — no elements",
+    "N — natural numbers {0, 1, 2, 3, . . .}",
+    "Z — integers {. . . , −2, −1, 0, 1, 2, . . .}",
+    "Q — rational numbers",
+    "R — real numbers",
+    "P(A) — the power set: all subsets of A (coming right up)"
+   ],
+   "explain": "시험에 그대로 나오는 기호예요. N 에 0 이 포함된다는 것, Z 는 음수 포함, Q 는 분수로 쓸 수 있는 수, R 은 실수 전체. N ⊆ Z ⊆ Q ⊆ R.",
+   "fig": 49
+  },
+  {
+   "heading": "Reference: the symbols",
+   "ko": "참고: 기호들",
+   "pages": "m02-a1-language-of-sets · p11",
+   "points": [
+    "∈, ∉ — is (not) an element of",
+    "⊆, ⊂ — is a subset of; a proper subset of",
+    "∩, ∪ — intersection; union",
+    "× — Cartesian product — ordered pairs",
+    "\\ — set difference",
+    "A̅ — complement of A",
+    "|A| — cardinality (size) of A",
+    "Keep this page. Every symbol gets its moment today."
+   ],
+   "explain": "이 페이지는 통째로 외워 두세요. 특히 ⊆ (같아도 됨) 와 ⊂ (proper — 같으면 안 됨) 의 차이, 그리고 결과가 set 인 기호(∩ ∪ \\ × A̅)와 statement 인 기호(∈ ⊆)를 구분하는 것이 중요해요.",
+   "fig": 50
+  },
+  {
+   "heading": "Subset",
+   "ko": "부분집합",
+   "pages": "m02-a2-comparing-sets · p2",
+   "points": [
+    "A = {1, 2, 3}, B = {1, 2, 3, 4}. Clearly A ≠ B, but every element of A is an element of B:",
+    "A ⊆ B",
+    "⊆ allows equality; ⊂ forbids it (proper subset)",
+    "the same distinction as ≤ vs. <"
+   ],
+   "explain": "A ⊆ B 의 정의: A 의 모든 원소가 B 의 원소. ⊆ 와 ⊂ 의 관계는 ≤ 와 < 의 관계와 같아요. 모든 set 은 자기 자신의 subset (A ⊆ A) 이지만 proper subset 은 아니에요 (A ⊄ A).",
+   "fig": 51
+  },
+  {
+   "heading": "The nine claims",
+   "ko": "아홉 개의 주장",
+   "pages": "m02-a2-comparing-sets · p3",
+   "points": [
+    "A = {1, 2, 3, 4, 5, 6}  B = {2, 4, 6}  C = {1, 2, 3}  D = {7, 8, 9}",
+    "Each claim on the next slides is true, false, or. . .",
+    "meaningless.",
+    "Yes, that is a real option, and it will catch you all semester."
+   ],
+   "explain": "\"meaningless\" — 기호의 type 이 맞지 않아 true/false 를 따질 수조차 없는 문장. 시험에서 자주 나오는 선택지예요.",
+   "fig": 52
+  },
+  {
+   "heading": "True, false, or meaningless? (I)",
+   "ko": "참 · 거짓 · 무의미 (I)",
+   "pages": "m02-a2-comparing-sets · p4",
+   "points": [
+    "✎ WORK WITH ME",
+    "A ⊂ B    B ⊂ A    B ∈ C    ∅ ∈ A    ∅ ⊂ A",
+    "A = {1, . . . , 6}, B = {2, 4, 6}, C = {1, 2, 3}, D = {7, 8, 9}. Verdict + one-line reason, each."
+   ],
+   "explain": "풀이: A ⊂ B false (1 ∈ A 인데 1 ∉ B). B ⊂ A true (2, 4, 6 모두 A 에 있고 A ≠ B). B ∈ C false (C 의 원소는 숫자 1, 2, 3 뿐 — set B 는 원소가 아님). ∅ ∈ A false (A 의 원소 중 ∅ 은 없음). ∅ ⊂ A true (empty set 은 모든 set 의 subset 이고 A ≠ ∅).",
+   "fig": 53
+  },
+  {
+   "heading": "True, false, or meaningless? (II)",
+   "ko": "참 · 거짓 · 무의미 (II)",
+   "pages": "m02-a2-comparing-sets · p5",
+   "points": [
+    "✎ WORK WITH ME",
+    "A < D    3 ∈ C    3 ⊂ C    {3} ⊂ C",
+    "Same sets. Watch the types: is the thing on the left a set, or an element?"
+   ],
+   "explain": "풀이: A < D meaningless (set 에는 < 순서가 없음). 3 ∈ C true. 3 ⊂ C meaningless (3 은 set 이 아니라 ⊂ 를 쓸 수 없음). {3} ⊂ C true ({3} 은 C 의 proper subset). 왼쪽이 element 면 ∈, set 이면 ⊆/⊂.",
+   "fig": 54
+  },
+  {
+   "heading": "Debrief: the two traps",
+   "ko": "정리: 두 가지 함정",
+   "pages": "m02-a2-comparing-sets · p6",
+   "points": [
+    "∅ ⊂ A is true: everything in ∅ (nothing) is in A.",
+    "The empty set is a subset of every set.",
+    "3 ⊂ C is meaningless: 3 is not a set.",
+    "A < D is meaningless too — sets aren’t ordered by <.",
+    "Element vs. subset vs. nonsense: check the type first."
+   ],
+   "explain": "함정 1: ∅ ⊆ A 는 항상 true — \"∅ 의 모든 원소가 A 에 있다\" 는 반례가 없어서 vacuously true. 하지만 ∅ ∈ A 는 A 가 ∅ 을 원소로 가질 때만 true. 함정 2: 기호 양쪽의 type(element / set)을 먼저 확인하기.",
+   "fig": 55
+  },
+  {
+   "heading": "The power set",
+   "ko": "멱집합",
+   "pages": "m02-a2-comparing-sets · p7",
+   "points": [
+    "Collect all subsets of A into one new set:",
+    "P(A) = the set of all subsets of A",
+    "A set whose elements are sets. Sets all the way down."
+   ],
+   "explain": "Power set P(A) 는 A 의 모든 subset 을 원소로 갖는 set 이에요. 그래서 P(A) 의 원소는 전부 set 이에요.",
+   "fig": 56
+  },
+  {
+   "heading": "Enumerate a power set",
+   "ko": "멱집합 나열하기",
+   "pages": "m02-a2-comparing-sets · p8",
+   "points": [
+    "✎ WORK WITH ME",
+    "A = {1, 2, 3}. List every element of P(A).",
+    "Don’t forget the two easy-to-miss subsets. How many did you find?"
+   ],
+   "explain": "풀이: P(A) = {∅, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}} — 8개. 잊기 쉬운 두 개는 ∅ 과 A 자기 자신({1, 2, 3}) 이에요.",
+   "fig": 57
+  },
+  {
+   "heading": "Living inside P(A)",
+   "ko": "P(A) 안에서 살기",
+   "pages": "m02-a2-comparing-sets · p9",
+   "points": [
+    "With A = {1, 2, 3}:",
+    "2 ∈ A but 2 ∉ P(A) — no numbers live in P(A)",
+    "{2} ∈ P(A) because {2} ⊆ A",
+    "{2} ⊈ P(A) but {{2}} ⊆ P(A)",
+    "And yes, P(P(A)) exists. Breathe."
+   ],
+   "explain": "핵심 공식: X ∈ P(A) ⟺ X ⊆ A. {2} ⊈ P(A) 인 이유: {2} 의 원소 2 가 P(A) 의 원소가 아니기 때문. {{2}} ⊆ P(A) 인 이유: 그 원소 {2} 가 P(A) 의 원소이기 때문. 괄호 한 겹 차이로 답이 바뀌니 천천히 type 을 따지세요.",
+   "fig": 58
+  },
+  {
+   "heading": "Cardinality",
+   "ko": "원소의 개수",
+   "pages": "m02-a2-comparing-sets · p10",
+   "points": [
+    "For a finite set: |A| = the number of elements.",
+    "|{1, 2, 3, 2, 1}| = 3 — repeats don’t exist",
+    "|{23, 24, . . . , 38}| = ? (live) — careful: 38 − 23 = 15. . .",
+    "|{1, {2, 3, 4}, ∅}| = 3 — elements can be big; they still count as one"
+   ],
+   "explain": "풀이: |{23, …, 38}| = 38 − 23 + 1 = 16 (양 끝 포함이라 +1, fencepost error 주의). 원소가 set 이든 ∅ 이든 하나로 세요.",
+   "fig": 59
+  },
+  {
+   "heading": "A pattern worth chasing",
+   "ko": "쫓아갈 만한 패턴",
+   "pages": "m02-a2-comparing-sets · p11",
+   "points": [
+    "C = {1, 2, 3}, |P(C)| = 8",
+    "Is there a relationship between |A| and |P(A)|?",
+    "We will prove the answer — three different ways — before the course ends."
+   ],
+   "explain": "답: |P(A)| = 2^|A|. 각 원소마다 \"넣는다 / 안 넣는다\" 두 가지 선택이 있기 때문이에요. 학기 중에 induction, counting 등 세 가지 방법으로 증명해요.",
+   "fig": 60
+  },
+  {
+   "heading": "Cardinality puzzles (from the book’s Investigate!)",
+   "ko": "cardinality 퍼즐",
+   "pages": "m02-a2-comparing-sets · p12",
+   "points": [
+    "✎ WORK WITH ME",
+    "Find sets with |A| = 5, |B| = 6, and |A ∪ B| = 9. What must |A ∩ B| be?",
+    "Then: |A| = |B|, |A ∪ B| = 7, |A ∩ B| = 3 — what is |A|? (A first taste of Unit IV.)"
+   ],
+   "explain": "풀이: |A ∪ B| = |A| + |B| − |A ∩ B| 이므로 9 = 5 + 6 − |A ∩ B| → |A ∩ B| = 2. 예: A = {1, …, 5}, B = {4, …, 9}. 두 번째: 7 = 2|A| − 3 → |A| = 5. 이 공식이 Unit IV 의 inclusion–exclusion principle 이에요.",
+   "fig": 61
+  },
+  {
+   "heading": "Union and intersection",
+   "ko": "합집합과 교집합",
+   "pages": "m02-a3-building-new-sets · p2",
+   "points": [
+    "A ∪ B: elements in A or B (or both)",
+    "A ∩ B: elements in A and B",
+    "{1, 2, 3} ∪ {2, 3, 4} = {1, 2, 3, 4}    {1, 2, 3} ∩ {2, 3, 4} = {2, 3}"
+   ],
+   "explain": "union 의 \"or\" 는 inclusive or — 둘 다에 있어도 포함돼요. ∪ ↔ or, ∩ ↔ and 의 대응은 Meeting 3 의 logic connectives 와 그대로 이어져요.",
+   "fig": 62
+  },
+  {
+   "heading": "Universe and complement",
+   "ko": "전체집합과 여집합",
+   "pages": "m02-a3-building-new-sets · p3",
+   "points": [
+    "often there’s an understood universe U (“everything” for the problem at hand)",
+    "A̅: everything not in A",
+    "U = {1, . . . , 10}, A = {2, 3, 5, 7} ⇒ A̅ = {1, 4, 6, 8, 9, 10}",
+    "And difference: A \\ B = A ∩ B̅ — start with A, remove what’s in B"
+   ],
+   "explain": "complement A̅ 는 universe U 가 정해져야 의미가 있어요. set difference A \\ B = A ∩ B̅ — A 에서 B 에 있는 것을 뺀 것. A \\ B 와 B \\ A 는 보통 달라요.",
+   "fig": 63
+  },
+  {
+   "heading": "A set is not a statement",
+   "ko": "집합은 명제가 아니다",
+   "pages": "m02-a3-building-new-sets · p4",
+   "points": [
+    "A ∩ B is a set",
+    "A ⊆ B is a statement (true or false)",
+    "3 + 2 is a number",
+    "3 ≤ 2 is a statement (false)",
+    "Same grammar as arithmetic. Don’t mix the types."
+   ],
+   "explain": "∩ ∪ \\ × 는 set 을 만드는 연산 (3 + 2 처럼 \"값\"), ∈ ⊆ ⊂ = 는 true/false 를 갖는 statement (3 ≤ 2 처럼 \"문장\"). 증명에서 \"A ∩ B is true\" 처럼 쓰면 type 오류예요.",
+   "fig": 64
+  },
+  {
+   "heading": "Compute (the book’s Example 5.1.6)",
+   "ko": "계산하기 (교재 예제 5.1.6)",
+   "pages": "m02-a3-building-new-sets · p5",
+   "points": [
+    "✎ WORK WITH ME",
+    "U = {1, . . . , 10}, A = {1, . . . , 6}, B = {2, 4, 6}, C = {1, 2, 3}, D = {7, 8, 9}",
+    "B ∩ C    A ∩ D    B ∪ C    A \\ B    ∅ ∩ C"
+   ],
+   "explain": "풀이: B ∩ C = {2}. A ∩ D = ∅ (겹치는 원소 없음 — disjoint). B ∪ C = {1, 2, 3, 4, 6}. A \\ B = {1, 3, 5}. ∅ ∩ C = ∅ (empty set 과의 intersection 은 항상 ∅).",
+   "fig": 65
+  },
+  {
+   "heading": "Growing and shrinking sets",
+   "ko": "집합 늘리고 줄이기",
+   "pages": "m02-a3-building-new-sets · p6",
+   "points": [
+    "With A = {1, 2, 3}:",
+    "add an element: A ∪ {4}",
+    "remove one: A \\ {2}",
+    "careful: these are new sets — A itself never changed"
+   ],
+   "explain": "원소를 더할 때는 A ∪ {4} — A ∪ 4 라고 쓰면 4 가 set 이 아니라 type 오류예요. 그리고 연산 결과는 새로운 set 이고 A 자체는 그대로예요.",
+   "fig": 66
+  },
+  {
+   "heading": "The Cartesian product",
+   "ko": "곱집합",
+   "pages": "m02-a3-building-new-sets · p7",
+   "points": [
+    "A × B = { (a, b) : a ∈ A and b ∈ B }",
+    "all ordered pairs: first coordinate from A, second from B",
+    "you know one already: R × R is the Cartesian plane",
+    "A × A (also written A²) — all pairs, repeats allowed"
+   ],
+   "explain": "Cartesian product 의 원소는 ordered pair 라 (1, 3) ≠ (3, 1). 좌표평면 R × R = R² 가 대표 예. |A × B| = |A| · |B|.",
+   "fig": 67
+  },
+  {
+   "heading": "Products, concretely",
+   "ko": "곱집합 직접 해 보기",
+   "pages": "m02-a3-building-new-sets · p8",
+   "points": [
+    "✎ WORK WITH ME",
+    "A = {1, 2}, B = {3, 4, 5}. List A × B. List A × A.",
+    "Before listing: predict |A × B| and |B × B|."
+   ],
+   "explain": "풀이: A × B = {(1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)} — 2 · 3 = 6개. A × A = {(1, 1), (1, 2), (2, 1), (2, 2)} — 4개. |B × B| = 3 · 3 = 9.",
+   "fig": 68
+  },
+  {
+   "heading": "Venn diagrams",
+   "ko": "벤 다이어그램",
+   "pages": "m02-a3-building-new-sets · p9",
+   "points": [
+    "✎ WORK WITH ME",
+    "Shade: (a) A ∩ B̅ (b) A̅ ∩ B",
+    "Two overlapping circles A and B, inside the universe box U."
+   ],
+   "explain": "(슬라이드 그림의 윗줄 기호는 complement 예요.) A ∩ B̅ = A 에만 있고 B 에는 없는 부분 = A \\ B (왼쪽 초승달). A̅ ∩ B = B \\ A (오른쪽 초승달). Venn diagram 은 identity 를 \"보는\" 도구이지 증명은 아니에요 — 증명은 Meeting 9 의 element chasing 으로 해요.",
+   "fig": 69
+  },
+  {
+   "heading": "Reading a Venn diagram backwards",
+   "ko": "Venn 다이어그램 거꾸로 읽기",
+   "pages": "m02-a3-building-new-sets · p10",
+   "points": [
+    "The book shades (B ∩ C) ∪ (C ∩ A) — and then notices the same region is",
+    "C ∩ [ (A̅ ∩ C) ∩ B̅ ]‾ — the bar covers the whole bracket (see the slide figure)",
+    "Two expressions, one picture: we just discovered an identity."
+   ],
+   "explain": "같은 영역을 두 가지 식으로 표현할 수 있으면 두 식은 같은 set — 즉 set identity 를 발견한 거예요. 두 식 모두 \"C 안에서 A 나 B 에 걸친 부분\" = C ∩ (A ∪ B) 예요. 두 번째 식은 \"C 중에서 A 에도 B 에도 없는 부분 (A̅ ∩ C ∩ B̅)\" 을 빼는 방식 — Meeting 5 의 De Morgan 법칙으로 정확히 같음을 보일 수 있어요.",
+   "fig": 70
+  },
+  {
+   "heading": "One last card trick",
+   "ko": "마지막 카드 트릭",
+   "pages": "m02-a3-building-new-sets · p11",
+   "points": [
+    "A standard deck: 26 red cards, 12 face cards.",
+    "Why are there only 32 cards that are red or face?",
+    "Sets explain it today. Unit IV will turn it into a counting principle with a name."
+   ],
+   "explain": "풀이: 26 + 12 = 38 이지만 빨간 face card 6장 (♥ · ♦ 의 J, Q, K) 이 두 번 세어졌어요. |R ∪ F| = |R| + |F| − |R ∩ F| = 26 + 12 − 6 = 32. 이것이 inclusion–exclusion principle.",
+   "fig": 71
+  },
+  {
+   "heading": "Meetings 1–2, in one slide",
+   "ko": "Meeting 1–2 한 장 요약",
+   "pages": "m02-a3-building-new-sets · p12",
+   "points": [
+    "discrete = separate, distinct pieces",
+    "five structures: sets, functions, sequences, relations, graphs — and each can be described using sets",
+    "sets: membership only; ∈ vs. ⊆ vs. meaningless",
+    "P(A), |A|, ∪ ∩ \\ ×, Venn",
+    "Next meeting: Mathematical Statements (DMOI 1.1)"
+   ],
+   "explain": "이번 주 시험 포인트 정리: ① 다섯 가지 structure 와 모두 set 으로 표현된다는 것 ② ∈ / ⊆ / meaningless 판정 ③ P(A) 나열과 |P(A)| = 2ⁿ ④ ∪ ∩ \\ × complement 계산 ⑤ |A ∪ B| = |A| + |B| − |A ∩ B|.",
+   "fig": 72
+  },
+  {
+   "heading": "Homework",
+   "ko": "과제",
+   "pages": "m02-a3-building-new-sets · p13",
+   "points": [
+    "Today’s exit questions: on Canvas now (the reading questions for § 0.1, 0.2, 5.1; unlimited attempts)",
+    "This week’s problem set: on Canvas, due before next week (written, graded)",
+    "Self-check, not collected: the book’s Practice Problems for § 0.1, 0.2, 5.1 (online, instant feedback)",
+    "Before next week’s class: the preview questions for § 1.1–1.2 on Canvas (no reading needed — just think)",
+    "To think about: which of the five structures is a domino set? How many doubleton subsets does {1, . . . , 9} have?"
+   ],
+   "explain": "생각해 볼 문제 답: 도미노 set 은 \"숫자 짝들의 set\" — 순서 없는 짝이므로 set (각 tile 은 크기 2 이하의 multiset) 이에요. {1, …, 9} 의 doubleton(원소 2개짜리 subset) 개수는 9 · 8 / 2 = 36 — 또 악수 공식이에요.",
+   "fig": 73
+  }
+ ],
+ "terms": [
+  {
+   "en": "discrete",
+   "ko": "이산적",
+   "tag": "adj",
+   "def": "하나하나 떨어져 있고 구별되는 (individually separate and distinct). 두 원소 사이에 다른 원소가 없음.",
+   "meaning": "이 과목 전체의 대상 — 정수, true/false, vertices 처럼 중간값이 없는 것.",
+   "example": "the range {0, 1, 2, 3, 4} is discrete; [0, ∞) is not [m01-a2 p3–4]",
+   "tip": "discreet(신중한)와 철자 구분. 반대말은 continuous."
+  },
+  {
+   "en": "set",
+   "ko": "집합",
+   "tag": "{ }",
+   "def": "순서 없는 원소들의 모음 (an unordered collection of elements). membership 만으로 결정됨.",
+   "meaning": "다섯 structure 모두 set 으로 표현됨 — 모든 단원의 기초 언어.",
+   "example": "{1, 2, 3, 4} = {2, 4, 1, 3} [m01-a3 p5]",
+   "tip": "No order, no repetition."
+  },
+  {
+   "en": "element",
+   "ko": "원소",
+   "tag": "∈",
+   "def": "set 에 속한 대상. x ∈ A 는 \"x is an element of A\".",
+   "meaning": "∈ 는 statement 를 만든다 (true/false).",
+   "example": "Tom Baker ∈ the set of actors who played The Doctor [m02-a1 p2]",
+   "tip": "원소 \"안의\" 것은 원소가 아님: x ∉ {1, b, {x, y, z}, ∅}."
+  },
+  {
+   "en": "set-builder notation",
+   "ko": "조건제시법",
+   "tag": "{x : P(x)}",
+   "def": "{ 후보 : 조건 } — 후보 중 조건을 만족하는 것들의 set. 콜론은 \"such that\".",
+   "meaning": "infinite set 을 정확히 쓰는 표준 방법.",
+   "example": "A = {x ∈ N : x < 10} [m01-a3 p4]",
+   "tip": "콜론 왼쪽이 x 인지 x² 인지에 따라 의미가 바뀜 [m02-a1 p9]."
+  },
+  {
+   "en": "roster notation",
+   "ko": "원소나열법",
+   "tag": "{a, b, c}",
+   "def": "원소를 중괄호 안에 직접 나열하는 방법.",
+   "meaning": "작은 finite set 에 사용.",
+   "example": "A = {3, 5, 7} [m01-a3 p4]",
+   "tip": "중복되거나 순서가 바뀌어도 같은 set."
+  },
+  {
+   "en": "natural numbers",
+   "ko": "자연수",
+   "tag": "N",
+   "def": "N = {0, 1, 2, 3, …}. 이 교재에서는 0 을 포함.",
+   "meaning": "셀 수 있는 수의 기본 set.",
+   "example": "N = {0, 1, 2, 3, . . .} [m02-a1 p10]",
+   "tip": "0 ∈ N — 교재 정의를 따를 것."
+  },
+  {
+   "en": "integers",
+   "ko": "정수",
+   "tag": "Z",
+   "def": "Z = {…, −2, −1, 0, 1, 2, …}.",
+   "meaning": "음수를 포함한 정수 전체.",
+   "example": "{x : x ∈ N or −x ∈ N} = Z [m02-a1 p8]",
+   "tip": "N ⊆ Z ⊆ Q ⊆ R."
+  },
+  {
+   "en": "empty set",
+   "ko": "공집합",
+   "tag": "∅ = { }",
+   "def": "원소가 하나도 없는 set.",
+   "meaning": "모든 set 의 subset.",
+   "example": "∅ ⊂ A is true [m02-a2 p6]",
+   "tip": "∅ ⊆ A 는 항상 true, ∅ ∈ A 는 보통 false. {∅} 는 원소 1개짜리 set (∅ 아님)."
+  },
+  {
+   "en": "function",
+   "ko": "함수",
+   "tag": "f : X → Y",
+   "def": "각 input 에 정확히 하나의 output 을 주는 rule.",
+   "meaning": "sequence 도 function 이고, function 도 ordered pair 의 set 으로 볼 수 있음.",
+   "example": "f : {1, 2, 3} → {2, 4, 6}, f(x) = 2x [m01-a3 p7]",
+   "tip": "discrete domain 이면 점을 잇지 않음."
+  },
+  {
+   "en": "domain",
+   "ko": "정의역",
+   "tag": "X in f : X → Y",
+   "def": "function 의 모든 input 의 set.",
+   "meaning": "function 을 정의할 때 반드시 명시.",
+   "example": "domain {1, 2, 3} [m01-a3 p7]",
+   "tip": ""
+  },
+  {
+   "en": "codomain",
+   "ko": "공역",
+   "tag": "Y in f : X → Y",
+   "def": "허용되는 output 의 set (set of allowable outputs).",
+   "meaning": "range 와 구분해야 함 — range ⊆ codomain.",
+   "example": "codomain {2, 4, 6} [m01-a3 p7]",
+   "tip": "codomain = 나올 수 \"있는\" 값, range = 실제로 나온 값."
+  },
+  {
+   "en": "range",
+   "ko": "치역",
+   "tag": "f(X)",
+   "def": "실제로 나오는 output (images) 의 set.",
+   "meaning": "surjective 판정 (Meeting 8) 에서 codomain 과 비교.",
+   "example": "range of x² over R = [0, ∞) [m01-a2 p3]",
+   "tip": ""
+  },
+  {
+   "en": "closed formula",
+   "ko": "일반항 공식",
+   "tag": "aₙ = …",
+   "def": "input n 에서 output 을 바로 계산하는 공식.",
+   "meaning": "Unit II 의 목표: recursive → closed 로 바꾸기.",
+   "example": "f(n) = 3n + 1, aₙ = n(n + 1)/2 [m01-a3 p9]",
+   "tip": ""
+  },
+  {
+   "en": "recursive definition",
+   "ko": "재귀적 정의",
+   "tag": "fₙ = g(fₙ₋₁)",
+   "def": "앞의 output 으로 다음 output 을 정의. initial condition 이 필요.",
+   "meaning": "recurrence relation (Meeting 12), induction 의 기초.",
+   "example": "f(n) = 2 · f(n − 1), f(0) = 3 → f(5) = 96 [m01-a3 p10]",
+   "tip": "initial condition 을 빠뜨리면 정의가 완성되지 않음."
+  },
+  {
+   "en": "sequence",
+   "ko": "수열",
+   "tag": "(aₙ)ₙ≥₀",
+   "def": "순서가 있는 항들의 나열 — domain 이 위치(자연수)인 function.",
+   "meaning": "질문을 n 으로 일반화하면 답이 sequence 가 됨.",
+   "example": "(4, 8, 12, . . .) wheels of n cars [m01-a4 p3]",
+   "tip": "( ) 는 순서 있음, { } 는 순서 없음."
+  },
+  {
+   "en": "ordered pair",
+   "ko": "순서쌍",
+   "tag": "(a, b)",
+   "def": "순서가 있는 두 원소의 짝. (a, b) ≠ (b, a) (a ≠ b 일 때).",
+   "meaning": "function · relation · Cartesian product 의 재료.",
+   "example": "(1, 2, 3) ≠ (2, 3, 1) [m01-a4 p2]",
+   "tip": "n-tuple 은 n 개짜리."
+  },
+  {
+   "en": "Fibonacci",
+   "ko": "피보나치 수열",
+   "tag": "fₙ = fₙ₋₁ + fₙ₋₂",
+   "def": "1, 1, 2, 3, 5, 8, … — 앞의 두 항을 더함. f₁ = f₂ = 1.",
+   "meaning": "recursive definition 의 대표 예.",
+   "example": "f₄ = 3 [m01-a4 p5]",
+   "tip": "initial condition 이 두 개 필요."
+  },
+  {
+   "en": "triangular numbers",
+   "ko": "삼각수",
+   "tag": "n(n + 1)/2",
+   "def": "1, 3, 6, 10, 15, … — 1 부터 n 까지의 합.",
+   "meaning": "악수 수, 도미노 수가 모두 이 수열 — 같은 structure.",
+   "example": "double-n dominoes: 1, 3, 6, 10, . . . [m01-a4 p12]",
+   "tip": "10명 악수 = 9 · 10/2 = 45."
+  },
+  {
+   "en": "binary relation",
+   "ko": "이항 관계",
+   "tag": "R ⊆ A × B",
+   "def": "두 원소 사이의 관계. ordered pair 의 set 으로 정의.",
+   "meaning": "Unit III 에서 reflexive · symmetric · transitive 성질로 분류.",
+   "example": "< = {(a, b) : a < b} [m01-a4 p8]",
+   "tip": "세 원소 관계도 있음: Pythagorean triple."
+  },
+  {
+   "en": "graph",
+   "ko": "그래프",
+   "tag": "G = (V, E)",
+   "def": "vertices 의 set + edges 의 set. 각 edge 는 vertex 두 개짜리 subset.",
+   "meaning": "Unit III 전체 — 네트워크, 경로, 지도.",
+   "example": "V = {1, …, 6}, sum is even → two triangles [m01-a4 p10]",
+   "tip": "y = f(x) 의 그래프와 다른 개념."
+  },
+  {
+   "en": "vertex",
+   "ko": "꼭짓점",
+   "tag": "V",
+   "def": "graph 의 점. (복수 vertices)",
+   "meaning": "",
+   "example": "towns = vertices [m01-a2 p8]",
+   "tip": ""
+  },
+  {
+   "en": "edge",
+   "ko": "변",
+   "tag": "E",
+   "def": "graph 에서 두 vertex 를 잇는 연결.",
+   "meaning": "",
+   "example": "roads = edges [m01-a2 p8]",
+   "tip": ""
+  },
+  {
+   "en": "subset",
+   "ko": "부분집합",
+   "tag": "⊆",
+   "def": "A 의 모든 원소가 B 의 원소이면 A ⊆ B. 같아도 됨.",
+   "meaning": "power set, set identity 증명의 기본.",
+   "example": "{1, 2, 3} ⊆ {1, 2, 3, 4} [m02-a2 p2]",
+   "tip": "⊆ 는 ≤, ⊂ 는 < 와 같은 관계. B = {1, b} ⊆ A 지만 B ∉ A."
+  },
+  {
+   "en": "proper subset",
+   "ko": "진부분집합",
+   "tag": "⊂",
+   "def": "A ⊆ B 이고 A ≠ B.",
+   "meaning": "",
+   "example": "B = {2, 4, 6} ⊂ A = {1, …, 6} [m02-a2 p4]",
+   "tip": "A ⊄ A."
+  },
+  {
+   "en": "meaningless",
+   "ko": "무의미한 문장",
+   "tag": "type error",
+   "def": "기호 양쪽의 type 이 맞지 않아 true/false 를 정할 수 없는 문장.",
+   "meaning": "시험의 \"true / false / meaningless\" 문제.",
+   "example": "3 ⊂ C, A < D are meaningless [m02-a2 p6]",
+   "tip": "element vs set — type 부터 확인."
+  },
+  {
+   "en": "power set",
+   "ko": "멱집합",
+   "tag": "P(A)",
+   "def": "A 의 모든 subset 을 원소로 갖는 set.",
+   "meaning": "X ∈ P(A) ⟺ X ⊆ A. |P(A)| = 2^|A|.",
+   "example": "P({1, 2, 3}) has 8 elements [m02-a2 p8]",
+   "tip": "∅ 과 A 자신을 빠뜨리지 말 것. 2 ∉ P(A), {2} ∈ P(A)."
+  },
+  {
+   "en": "cardinality",
+   "ko": "원소의 개수",
+   "tag": "|A|",
+   "def": "finite set 의 원소 개수.",
+   "meaning": "Unit IV counting 의 기본 단위.",
+   "example": "|{23, 24, . . . , 38}| = 16 [m02-a2 p10]",
+   "tip": "양 끝 포함이면 (끝 − 시작 + 1). 원소가 set 이어도 하나로 셈."
+  },
+  {
+   "en": "union",
+   "ko": "합집합",
+   "tag": "∪",
+   "def": "A 또는 B (또는 둘 다) 에 있는 원소들의 set.",
+   "meaning": "\"or\" 와 대응.",
+   "example": "{1, 2, 3} ∪ {2, 3, 4} = {1, 2, 3, 4} [m02-a3 p2]",
+   "tip": "inclusive or."
+  },
+  {
+   "en": "intersection",
+   "ko": "교집합",
+   "tag": "∩",
+   "def": "A 와 B 둘 다에 있는 원소들의 set.",
+   "meaning": "\"and\" 와 대응.",
+   "example": "{1, 2, 3} ∩ {2, 3, 4} = {2, 3} [m02-a3 p2]",
+   "tip": "A ∩ B = ∅ 이면 disjoint."
+  },
+  {
+   "en": "universe",
+   "ko": "전체집합",
+   "tag": "U",
+   "def": "문제에서 \"전부\" 로 정한 set.",
+   "meaning": "complement 를 정의하려면 필요.",
+   "example": "U = {1, . . . , 10} [m02-a3 p3]",
+   "tip": ""
+  },
+  {
+   "en": "complement",
+   "ko": "여집합",
+   "tag": "A̅",
+   "def": "U 에서 A 에 없는 원소들의 set.",
+   "meaning": "De Morgan 법칙 (Meeting 5) 과 연결.",
+   "example": "U = {1..10}, A = {2, 3, 5, 7} ⇒ A̅ = {1, 4, 6, 8, 9, 10} [m02-a3 p3]",
+   "tip": "U 없이 쓰면 의미가 불분명."
+  },
+  {
+   "en": "set difference",
+   "ko": "차집합",
+   "tag": "A \\ B",
+   "def": "A 에서 B 에 있는 원소를 뺀 set. A \\ B = A ∩ B̅.",
+   "meaning": "",
+   "example": "A \\ B = {1, 3, 5} for A = {1..6}, B = {2, 4, 6} [m02-a3 p5]",
+   "tip": "A \\ B ≠ B \\ A (보통)."
+  },
+  {
+   "en": "Cartesian product",
+   "ko": "곱집합",
+   "tag": "×",
+   "def": "A × B = {(a, b) : a ∈ A and b ∈ B} — 모든 ordered pair.",
+   "meaning": "relation, 좌표평면 R × R 의 정의.",
+   "example": "{1, 2} × {3, 4, 5} has 6 pairs [m02-a3 p8]",
+   "tip": "|A × B| = |A| · |B|. A × A = A²."
+  },
+  {
+   "en": "Venn diagram",
+   "ko": "벤 다이어그램",
+   "tag": "circles in U",
+   "def": "set 들을 universe 상자 안의 원으로 그린 그림.",
+   "meaning": "identity 를 \"발견\" 하는 도구 — 증명은 아님.",
+   "example": "shade A ∩ B̅ [m02-a3 p9]",
+   "tip": ""
+  },
+  {
+   "en": "statement",
+   "ko": "명제",
+   "tag": "true / false",
+   "def": "true 또는 false 인 문장. A ⊆ B, 3 ≤ 2 등.",
+   "meaning": "Meeting 3 의 주제 (Mathematical Statements).",
+   "example": "A ⊆ B is a statement; A ∩ B is a set [m02-a3 p4]",
+   "tip": "set 과 statement 를 섞어 쓰지 말 것."
+  },
+  {
+   "en": "inclusion–exclusion",
+   "ko": "포함배제 원리",
+   "tag": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+   "def": "두 set 을 합칠 때 겹친 부분을 한 번 빼야 함.",
+   "meaning": "Unit IV counting principle.",
+   "example": "26 red + 12 face − 6 = 32 [m02-a3 p11]",
+   "tip": ""
+  }
+ ],
+ "quiz": [
+  {
+   "q": "10명이 서로 한 번씩 악수하면 handshake 는 몇 번인가?",
+   "a": "10 · 9 / 2 = 45"
+  },
+  {
+   "q": "f(n) = 2 · f(n − 1), f(0) = 3 일 때 f(5) 와 closed formula 는?",
+   "a": "f(5) = 96, f(n) = 3 · 2ⁿ"
+  },
+  {
+   "q": "A = {1, b, {x, y, z}, ∅} 의 cardinality 는? x ∈ A 인가?",
+   "a": "|A| = 4, x ∉ A (원소 {x, y, z} 안에 있을 뿐)"
+  },
+  {
+   "q": "{x : x ∈ N and −x ∈ N} 은?",
+   "a": "{0}"
+  },
+  {
+   "q": "A = {x ∈ Z : x² ∈ N} 과 B = {x² : x ∈ N} 은 각각 무엇인가?",
+   "a": "A = Z, B = {0, 1, 4, 9, …}"
+  },
+  {
+   "q": "C = {1, 2, 3} 일 때 3 ⊂ C 는 true / false / meaningless?",
+   "a": "meaningless — 3 은 set 이 아님"
+  },
+  {
+   "q": "∅ ⊆ A 는 항상 true 인가? ∅ ∈ A 는?",
+   "a": "∅ ⊆ A 는 항상 true, ∅ ∈ A 는 A 가 ∅ 을 원소로 가질 때만 true"
+  },
+  {
+   "q": "P({1, 2, 3}) 의 원소를 모두 쓰고 개수를 구하라.",
+   "a": "∅, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3} — 8개 = 2³"
+  },
+  {
+   "q": "A = {1, 2, 3} 에서 {2} ⊆ P(A) 인가? {{2}} ⊆ P(A) 인가?",
+   "a": "{2} ⊈ P(A) (2 ∉ P(A)), {{2}} ⊆ P(A)"
+  },
+  {
+   "q": "|{23, 24, …, 38}| 은?",
+   "a": "16"
+  },
+  {
+   "q": "|A| = 5, |B| = 6, |A ∪ B| = 9 이면 |A ∩ B| 는?",
+   "a": "2"
+  },
+  {
+   "q": "A = {1, 2}, B = {3, 4, 5} 일 때 |A × B| 와 |B × B| 는?",
+   "a": "6, 9"
+  },
+  {
+   "q": "U = {1..10}, A = {1..6}, B = {2, 4, 6} 일 때 A \\ B 와 A ∩ B̅ 는?",
+   "a": "둘 다 {1, 3, 5}"
+  },
+  {
+   "q": "codomain 과 range 의 차이는?",
+   "a": "codomain = 허용되는 output 의 set, range = 실제 output 의 set (range ⊆ codomain)"
+  }
+ ],
+ "figures": [
+  {
+   "title": "What this course is about",
+   "source": "pdf",
+   "file": "m01-a0-welcome.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The textbook is free",
+   "source": "pdf",
+   "file": "m01-a0-welcome.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "How grades work",
+   "source": "pdf",
+   "file": "m01-a0-welcome.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 1: the party",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 1: start smaller",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 2: the hot dog contest",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 2: the first few terms",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 3: the two chests",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 3: reason it out",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 4: five towns",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 4: try to draw it",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "We are not solving these today",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The common thread",
+   "source": "pdf",
+   "file": "m01-a1-four-puzzles.pdf",
+   "page": 11,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The word",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A set you saw in calculus",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A set from this class",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Discrete or not?",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 1 again: what’s the structure?",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzles 2 and 3: what’s the structure?",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Puzzle 4: what’s the structure?",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Four puzzles, four topics, one course",
+   "source": "pdf",
+   "file": "m01-a2-what-is-discrete.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A puzzle to carry with us",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Dominoes: get your hands dirty",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Structure 1: sets",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "When are two sets the same?",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Structure 2: functions",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A very small function",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A function is a set",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Two kinds of rule",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Compute f(5)",
+   "source": "pdf",
+   "file": "m01-a3-sets-functions.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Structure 3: sequences",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Sequences answer infinitely many questions at once",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A sequence in a table",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A sequence is a function (with subscripts)",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Structure 4: relations",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Relations, collected",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A relation is a set, too",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Structure 5: graphs",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Same dots, different relation",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Graphs in the wild",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 11,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The dominoes were watching",
+   "source": "pdf",
+   "file": "m01-a4-sequences-relations-graphs.pdf",
+   "page": 12,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Sets, now with precision",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Membership is all that matters",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "First notation",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A strange set",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Debrief: elements vs. things inside elements",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Set-builder notation, decoded",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Decode these sets",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A subtle pair",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Reference: special sets",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Reference: the symbols",
+   "source": "pdf",
+   "file": "m02-a1-language-of-sets.pdf",
+   "page": 11,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Subset",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The nine claims",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "True, false, or meaningless? (I)",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "True, false, or meaningless? (II)",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Debrief: the two traps",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The power set",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Enumerate a power set",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Living inside P(A)",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Cardinality",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A pattern worth chasing",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 11,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Cardinality puzzles (from the book’s Investigate!)",
+   "source": "pdf",
+   "file": "m02-a2-comparing-sets.pdf",
+   "page": 12,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Union and intersection",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 2,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Universe and complement",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 3,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "A set is not a statement",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 4,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Compute (the book’s Example 5.1.6)",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 5,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Growing and shrinking sets",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 6,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "The Cartesian product",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 7,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Products, concretely",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 8,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Venn diagrams",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 9,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Reading a Venn diagram backwards",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 10,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "One last card trick",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 11,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Meetings 1–2, in one slide",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 12,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Homework",
+   "source": "pdf",
+   "file": "m02-a3-building-new-sets.pdf",
+   "page": 13,
+   "box": [],
+   "svg": "",
+   "explain": "",
+   "caption": "",
+   "terms": []
+  },
+  {
+   "title": "Element vs. subset vs. meaningless",
+   "source": "draw",
+   "file": "",
+   "page": 0,
+   "box": [],
+   "svg": "<svg viewBox=\"0 0 700 250\"><rect class=\"sunk\" x=\"10\" y=\"10\" width=\"680\" height=\"230\" rx=\"12\"/><text class=\"tb\" x=\"30\" y=\"42\">C = {1, 2, 3}</text><rect class=\"good\" x=\"30\" y=\"62\" width=\"200\" height=\"70\" rx=\"10\"/><text class=\"tb\" x=\"50\" y=\"92\">3 ∈ C</text><text class=\"tm\" x=\"50\" y=\"116\">element → ∈ (true)</text><rect class=\"good\" x=\"250\" y=\"62\" width=\"200\" height=\"70\" rx=\"10\"/><text class=\"tb\" x=\"270\" y=\"92\">{3} ⊂ C</text><text class=\"tm\" x=\"270\" y=\"116\">set → ⊆ / ⊂ (true)</text><rect class=\"bad\" x=\"470\" y=\"62\" width=\"200\" height=\"70\" rx=\"10\"/><text class=\"tbad\" x=\"490\" y=\"92\">3 ⊂ C</text><text class=\"tm\" x=\"490\" y=\"116\">3 is not a set → meaningless</text><rect class=\"acc\" x=\"30\" y=\"156\" width=\"640\" height=\"64\" rx=\"10\"/><text class=\"tla\" x=\"50\" y=\"184\">왼쪽이 element 면 ∈, set 이면 ⊆ · ⊂</text><text class=\"tm\" x=\"50\" y=\"206\">∅ ⊆ A 는 항상 true · ∅ ∈ A 는 A 가 ∅ 을 원소로 가질 때만</text></svg>",
+   "explain": "",
+   "caption": "기호를 쓰기 전에 왼쪽이 element 인지 set 인지 type 부터 확인하세요. type 이 맞지 않으면 true/false 가 아니라 meaningless 예요.",
+   "terms": [
+    "element",
+    "subset",
+    "meaningless"
+   ]
+  },
+  {
+   "title": "Triangular numbers: handshakes = dominoes",
+   "source": "draw",
+   "file": "",
+   "page": 0,
+   "box": [],
+   "svg": "<svg viewBox=\"0 0 700 210\"><text class=\"tb\" x=\"20\" y=\"30\">n people / double-(n−1) dominoes</text><g><rect class=\"bx\" x=\"20\" y=\"50\" width=\"120\" height=\"60\" rx=\"8\"/><text class=\"t\" x=\"40\" y=\"78\">n = 2</text><text class=\"tla\" x=\"40\" y=\"100\">1</text></g><g><rect class=\"bx\" x=\"160\" y=\"50\" width=\"120\" height=\"60\" rx=\"8\"/><text class=\"t\" x=\"180\" y=\"78\">n = 3</text><text class=\"tla\" x=\"180\" y=\"100\">3</text></g><g><rect class=\"bx\" x=\"300\" y=\"50\" width=\"120\" height=\"60\" rx=\"8\"/><text class=\"t\" x=\"320\" y=\"78\">n = 4</text><text class=\"tla\" x=\"320\" y=\"100\">6</text></g><g><rect class=\"bx\" x=\"440\" y=\"50\" width=\"120\" height=\"60\" rx=\"8\"/><text class=\"t\" x=\"460\" y=\"78\">n = 5</text><text class=\"tla\" x=\"460\" y=\"100\">10</text></g><line class=\"lna\" x1=\"140\" y1=\"80\" x2=\"160\" y2=\"80\" marker-end=\"url(#ahA)\"/><line class=\"lna\" x1=\"280\" y1=\"80\" x2=\"300\" y2=\"80\" marker-end=\"url(#ahA)\"/><line class=\"lna\" x1=\"420\" y1=\"80\" x2=\"440\" y2=\"80\" marker-end=\"url(#ahA)\"/><rect class=\"acc\" x=\"20\" y=\"130\" width=\"660\" height=\"60\" rx=\"10\"/><text class=\"tla\" x=\"40\" y=\"158\">n(n − 1)/2 handshakes · 10 people → 45</text><text class=\"tm\" x=\"40\" y=\"180\">차이가 +2, +3, +4 … — 같은 structure, 다른 퍼즐</text></svg>",
+   "explain": "",
+   "caption": "악수 수와 도미노 수는 둘 다 \"순서 없는 짝\" 을 세는 문제라 같은 triangular numbers 가 나와요.",
+   "terms": [
+    "triangular numbers"
+   ]
+  }
+ ],
+ "atlas": {
+  "name": "Discrete Atlas",
+  "lede": "Meeting 1 은 네 퍼즐로 discrete math 의 네 단원을 미리 보고, 다섯 structure (set · function · sequence · relation · graph) 가 모두 set 으로 표현된다는 것을 봐요. Meeting 2 는 그 기초 언어인 set 을 정확하게 — ∈ vs ⊆, power set, cardinality, set 연산 — 다뤄요.",
+  "subjects": [
+   {
+    "title": "Four puzzles & what is discrete",
+    "ko": "네 퍼즐과 discrete 의 뜻",
+    "pages": "m01-a1 · m01-a2",
+    "lede": "파티 악수 · 핫도그 · 두 상자 · 다섯 마을 퍼즐이 각각 counting · sequences · logic · graphs 단원에 대응해요. discrete = 하나하나 떨어진 것.",
+    "keyTerms": [
+     {
+      "en": "discrete",
+      "ko": "이산적",
+      "short": "중간값 없이 떨어진 (separate and distinct)",
+      "notation": "",
+      "tip": "continuous 와 반대"
+     },
+     {
+      "en": "triangular numbers",
+      "ko": "삼각수",
+      "short": "악수 · 도미노 수",
+      "notation": "n(n + 1)/2",
+      "tip": "10명 → 45"
+     }
+    ],
+    "traps": [
+     {
+      "label": "순서",
+      "text": "악수 (1, 2) 와 (2, 1) 은 같은 것 — 2로 나눠야 함"
+     },
+     {
+      "label": "K₅",
+      "text": "다섯 마을을 교차 없이 모두 잇는 것은 불가능"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "discrete",
+      "b": "continuous",
+      "diff": "두 원소 사이에 다른 원소가 없음 vs 무한히 많음"
+     }
+    ],
+    "figures": [
+     0,
+     2,
+     75
+    ],
+    "quiz": [
+     {
+      "q": "26번째 참가자가 먹은 hot dog 수와 전체 합은?",
+      "a": "51, 26² = 676"
+     }
+    ]
+   },
+   {
+    "title": "Structures I: sets and functions",
+    "ko": "집합과 함수",
+    "pages": "m01-a3",
+    "lede": "set 은 membership 으로만 결정되고, function 은 각 input 에 output 하나를 주는 rule 이에요. function 도 ordered pair 의 set 으로 볼 수 있어요.",
+    "keyTerms": [
+     {
+      "en": "set",
+      "ko": "집합",
+      "short": "순서 없는 원소 모음",
+      "notation": "{ }",
+      "tip": "no order, no repetition"
+     },
+     {
+      "en": "codomain",
+      "ko": "공역",
+      "short": "허용 output 의 set",
+      "notation": "Y in f : X → Y",
+      "tip": "range ⊆ codomain"
+     },
+     {
+      "en": "recursive definition",
+      "ko": "재귀적 정의",
+      "short": "앞 output 으로 다음 output",
+      "notation": "f(n) = 2f(n − 1)",
+      "tip": "initial condition 필수"
+     }
+    ],
+    "traps": [
+     {
+      "label": "도미노",
+      "text": "2|5 와 5|2 는 같은 tile"
+     },
+     {
+      "label": "점 잇기",
+      "text": "discrete domain 함수의 그래프는 점을 잇지 않음"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "codomain",
+      "b": "range",
+      "diff": "나올 수 있는 값 vs 실제로 나온 값"
+     },
+     {
+      "a": "closed formula",
+      "b": "recursive definition",
+      "diff": "n 에서 바로 계산 vs 앞의 값에서 계산"
+     }
+    ],
+    "figures": [],
+    "quiz": [
+     {
+      "q": "double-six domino 는 몇 장?",
+      "a": "28"
+     }
+    ]
+   },
+   {
+    "title": "Structures II: sequences, relations, graphs",
+    "ko": "수열 · 관계 · 그래프",
+    "pages": "m01-a4",
+    "lede": "sequence 는 순서가 있는 function, relation 과 graph 도 모두 set 으로 표현돼요. 같은 vertex 라도 relation 이 바뀌면 다른 graph.",
+    "keyTerms": [
+     {
+      "en": "sequence",
+      "ko": "수열",
+      "short": "위치 → 항 의 function",
+      "notation": "(aₙ)ₙ≥₀",
+      "tip": "( ) vs { }"
+     },
+     {
+      "en": "binary relation",
+      "ko": "이항 관계",
+      "short": "ordered pair 의 set",
+      "notation": "R ⊆ A × B",
+      "tip": ""
+     },
+     {
+      "en": "graph",
+      "ko": "그래프",
+      "short": "vertices + edges",
+      "notation": "G = (V, E)",
+      "tip": "edge = 2-element subset"
+     }
+    ],
+    "traps": [
+     {
+      "label": "괄호",
+      "text": "(1, 2, 3) ≠ (2, 3, 1) 이지만 {1, 2, 3} = {2, 3, 1}"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "sequence",
+      "b": "set",
+      "diff": "순서 · 반복 있음 vs 없음"
+     }
+    ],
+    "figures": [],
+    "quiz": [
+     {
+      "q": "V = {1..6}, 합이 짝수인 두 수를 이으면 어떤 모양?",
+      "a": "삼각형 두 개 {1, 3, 5}, {2, 4, 6}"
+     }
+    ]
+   },
+   {
+    "title": "The language of sets",
+    "ko": "집합의 언어",
+    "pages": "m02-a1",
+    "lede": "element 와 element 안의 것을 구분하고, set-builder notation 을 { 후보 : 조건 } 으로 읽어요.",
+    "keyTerms": [
+     {
+      "en": "element",
+      "ko": "원소",
+      "short": "set 에 속한 대상",
+      "notation": "∈",
+      "tip": "원소 안의 것은 원소가 아님"
+     },
+     {
+      "en": "set-builder notation",
+      "ko": "조건제시법",
+      "short": "{ 후보 : 조건 }",
+      "notation": "{x ∈ N : …}",
+      "tip": "콜론 = such that"
+     },
+     {
+      "en": "empty set",
+      "ko": "공집합",
+      "short": "원소 없는 set",
+      "notation": "∅",
+      "tip": "{∅} ≠ ∅"
+     }
+    ],
+    "traps": [
+     {
+      "label": "중첩",
+      "text": "x ∉ {1, b, {x, y, z}, ∅}"
+     },
+     {
+      "label": "콜론 위치",
+      "text": "{x ∈ Z : x² ∈ N} = Z 이지만 {x² : x ∈ N} = perfect squares"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "B ∈ A",
+      "b": "B ⊆ A",
+      "diff": "B 자체가 원소 vs B 의 원소들이 모두 A 에"
+     }
+    ],
+    "figures": [
+     74
+    ],
+    "quiz": [
+     {
+      "q": "{x : x ∈ N or −x ∈ N} 은?",
+      "a": "Z"
+     }
+    ]
+   },
+   {
+    "title": "Comparing sets: subsets, power sets, cardinality",
+    "ko": "부분집합 · 멱집합 · 원소 개수",
+    "pages": "m02-a2",
+    "lede": "⊆ 와 ⊂ 는 ≤ 와 < 처럼 구분하고, true / false / meaningless 를 type 으로 판정해요. |P(A)| = 2^|A|.",
+    "keyTerms": [
+     {
+      "en": "subset",
+      "ko": "부분집합",
+      "short": "모든 원소가 B 에",
+      "notation": "⊆",
+      "tip": "∅ ⊆ 모든 set"
+     },
+     {
+      "en": "power set",
+      "ko": "멱집합",
+      "short": "모든 subset 의 set",
+      "notation": "P(A)",
+      "tip": "X ∈ P(A) ⟺ X ⊆ A"
+     },
+     {
+      "en": "cardinality",
+      "ko": "원소 개수",
+      "short": "finite set 의 크기",
+      "notation": "|A|",
+      "tip": "끝 − 시작 + 1"
+     }
+    ],
+    "traps": [
+     {
+      "label": "공집합",
+      "text": "∅ ⊂ A true, ∅ ∈ A 보통 false"
+     },
+     {
+      "label": "type",
+      "text": "3 ⊂ C, A < D 는 meaningless"
+     },
+     {
+      "label": "세기",
+      "text": "|{23..38}| = 16, 15 아님"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "⊆",
+      "b": "⊂",
+      "diff": "같아도 됨 vs 같으면 안 됨"
+     }
+    ],
+    "figures": [
+     74
+    ],
+    "quiz": [
+     {
+      "q": "|P(A)| 와 |A| 의 관계는?",
+      "a": "|P(A)| = 2^|A|"
+     }
+    ]
+   },
+   {
+    "title": "Building new sets",
+    "ko": "새 집합 만들기",
+    "pages": "m02-a3",
+    "lede": "∪ ∩ complement \\ × 로 새 set 을 만들어요. set 과 statement 는 다른 type 이고, inclusion–exclusion 이 Unit IV 로 이어져요.",
+    "keyTerms": [
+     {
+      "en": "union",
+      "ko": "합집합",
+      "short": "A or B",
+      "notation": "∪",
+      "tip": "inclusive or"
+     },
+     {
+      "en": "complement",
+      "ko": "여집합",
+      "short": "U 에서 A 밖",
+      "notation": "A̅",
+      "tip": "U 가 있어야 의미"
+     },
+     {
+      "en": "Cartesian product",
+      "ko": "곱집합",
+      "short": "모든 ordered pair",
+      "notation": "A × B",
+      "tip": "|A × B| = |A||B|"
+     },
+     {
+      "en": "inclusion–exclusion",
+      "ko": "포함배제",
+      "short": "겹친 것 한 번 빼기",
+      "notation": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+      "tip": "카드 32장"
+     }
+    ],
+    "traps": [
+     {
+      "label": "type",
+      "text": "A ∩ B 는 set, A ⊆ B 는 statement"
+     },
+     {
+      "label": "표기",
+      "text": "A ∪ 4 가 아니라 A ∪ {4}"
+     }
+    ],
+    "pairs": [
+     {
+      "a": "A \\ B",
+      "b": "B \\ A",
+      "diff": "A 에만 있는 것 vs B 에만 있는 것"
+     }
+    ],
+    "figures": [],
+    "quiz": [
+     {
+      "q": "red 26장, face 12장일 때 red or face 카드 수는?",
+      "a": "26 + 12 − 6 = 32"
+     }
+    ]
+   }
+  ]
+ }
+}
