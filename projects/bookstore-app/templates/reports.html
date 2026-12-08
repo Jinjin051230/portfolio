@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="muted">Each report runs its SQL query live against the Oracle database.</p>
+{% for r in results %}
+<div class="card">
+  <h3>{{ loop.index }}. {{ r.title }}</h3>
+  <pre>{{ r.sql }}</pre>
+  {% if r.error %}
+    <div class="flash error">{{ r.error }}</div>
+  {% elif r.rows %}
+    <table>
+      <tr>{% for col in r.rows[0].keys() %}<th>{{ col|upper }}</th>{% endfor %}</tr>
+      {% for row in r.rows %}<tr>{% for v in row.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
+  {% else %}
+    <p class="muted">No rows returned.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

@@ -4,6 +4,7 @@ Interactive study pages I built for my NJIT courses. Click a name to open the pa
 
 | Page | What it is |
 |---|---|
+| [CS 331 Final Report (PDF)](cs331-final-report/Final_Report.pdf) | Online Bookstore database group project report. |
 | [CS 331 Glossary](https://claude.ai/artifact/2UEZX5LW39vbUS282jBWut) | CS 331 (Database Systems) glossary for Ch 1–9 and 14–17 with search, flashcards, quizzes, comparison tables and a mind map. |
 | [CS 331 Midterm Cram](https://claude.ai/artifact/WjBo4RsumKg4k7H2UHUcr9) | Midterm (Ch 1–9) review: terms, flashcards, quiz, comparison tables, mind map and drawing practice. |
 | [CS 331 Concept Map](https://claude.ai/artifact/Ae1YCnDMihg6YKEVQsZvJ3) | Interactive map of 285 database terms as a concept network and a chapter → section → term hierarchy. |

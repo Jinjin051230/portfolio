@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ book.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('admin_books') }}">&larr; Back to Manage Books</a></p>
+<h1>Edit Book · {{ book.isbn }}</h1>
+<form class="card form" method="post">
+  <label class="wide">Title<input name="title" value="{{ book.title }}" maxlength="100" required></label>
+  <label>Edition<input type="number" name="edition" value="{{ book.edition if book.edition is not none else '' }}"></label>
+  <label>Price ($)<input name="price" value="{{ book.price }}" required></label>
+  <label>Publication year<input type="number" name="year" value="{{ book.publication_year if book.publication_year is not none else '' }}"></label>
+  <label>Stock quantity<input type="number" name="stock" value="{{ book.stock_quantity }}" required></label>
+  <button>Save changes</button>
+</form>
+{% endblock %}

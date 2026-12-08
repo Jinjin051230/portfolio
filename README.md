@@ -8,12 +8,14 @@ Projects and study documents. Click a name to open it.
 |---|---|---|
 | [my-virtual-office](projects/my-virtual-office) | 3D isometric personal virtual office / library — floors for classes, English, notes, career and creative work, with an AI "librarian" that suggests where to file things. React · TypeScript · Three.js · Supabase | [Open site](https://my-virtual-office-ten.vercel.app) |
 | [ocean-office](projects/ocean-office) | "Ocean Company" — a local AI agent office where sea-animal employees (orca, manta, jelly, turtle…) in five teams take on tasks, with live progress on PC and phone. React · Vite · Node.js | [Open demo](https://jinjin051230.github.io/portfolio/ocean-office/) |
+| [bookstore-app](projects/bookstore-app) | CS 331 Group 6 Online Bookstore — Flask web app on an Oracle database (11 tables): browse/search books, reviews, orders with payment in one transaction, admin book & order management, live SQL reports. 📄 [Final report](documents/cs331-final-report/Final_Report.pdf) | Needs NJIT Oracle |
 | [CS113](projects/CS113) | First Java project set up in IntelliJ. | — |
 
 ## Documents (`documents/`)
 
 | Page | What it is |
 |---|---|
+| [CS 331 Final Report (PDF)](documents/cs331-final-report/Final_Report.pdf) | Online Bookstore database group project report — ER diagram, schemas, SQL, web app. |
 | [CS 331 Glossary](https://claude.ai/artifact/2UEZX5LW39vbUS282jBWut) | CS 331 (Database Systems) glossary for Ch 1–9 and 14–17 with search, flashcards, quizzes, comparison tables and a mind map. |
 | [CS 331 Midterm Cram](https://claude.ai/artifact/WjBo4RsumKg4k7H2UHUcr9) | Midterm (Ch 1–9) review: terms, flashcards, quiz, comparison tables, mind map and drawing practice. |
 | [CS 331 Concept Map](https://claude.ai/artifact/Ae1YCnDMihg6YKEVQsZvJ3) | Interactive map of 285 database terms as a concept network and a chapter → section → term hierarchy. |

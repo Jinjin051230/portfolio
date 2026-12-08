@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Online Bookstore{% endblock %} · Group 6</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand">Online Bookstore <span>CS331-004 Group 6</span></div>
+  <nav>
+    <span class="nav-label">Customer</span>
+    <a href="{{ url_for('books') }}">Browse Books</a>
+    <a href="{{ url_for('new_order') }}">Place Order</a>
+    <a href="{{ url_for('orders') }}">My Orders</a>
+    <span class="nav-label">Admin</span>
+    <a href="{{ url_for('admin_books') }}">Manage Books</a>
+    <a href="{{ url_for('admin_orders') }}">Manage Orders</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('books') }}">&larr; Back to books</a></p>
+<h1>{{ book.title }}</h1>
+<div class="card">
+  <dl>
+    <dt>ISBN</dt><dd>{{ book.isbn }}</dd>
+    <dt>Author(s)</dt><dd>{{ book.authors or '—' }}</dd>
+    <dt>Category</dt><dd>{{ book.categories or '—' }}</dd>
+    <dt>Edition</dt><dd>{{ book.edition or '—' }}</dd>
+    <dt>Publication year</dt><dd>{{ book.publication_year or '—' }}</dd>
+    <dt>Price</dt><dd>${{ '%.2f'|format(book.price) }}</dd>
+    <dt>In stock</dt><dd>{{ book.stock_quantity }}</dd>
+    <dt>Average rating</dt><dd>{% if book.avg_rating %}{{ book.avg_rating }} / 5 from {{ book.review_count }} review(s){% else %}No reviews yet{% endif %}</dd>
+  </dl>
+</div>
+
+<h2>Reviews</h2>
+<table>
+  <tr><th>Customer</th><th>Rating</th><th>Comment</th></tr>
+  {% for r in reviews %}
+  <tr><td>{{ r.customer_name }}</td><td>{{ r.rating }} / 5</td><td>{{ r.comment_text or '' }}</td></tr>
+  {% else %}
+  <tr><td colspan="3" class="muted">No reviews yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Write a review</h2>
+<form class="card form" method="post" action="{{ url_for('add_review', isbn=book.isbn) }}">
+  <label>Customer
+    <select name="customer_id" required>
+      {% for c in customers %}<option value="{{ c.customer_id }}">{{ c.customer_id }} – {{ c.customer_name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Rating (1–5)
+    <input type="number" name="rating" min="1" max="5" value="5" required>
+  </label>
+  <label class="wide">Comment
+    <input name="comment" maxlength="500" placeholder="Optional">
+  </label>
+  <button>Submit review</button>
+</form>
+{% endblock %}

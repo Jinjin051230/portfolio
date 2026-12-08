@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Manage Orders{% endblock %}
+{% block content %}
+<h1>Admin · Manage Orders</h1>
+<table>
+  <tr><th>Order</th><th>Date</th><th>Customer</th><th class="num">Total</th><th>Payment</th><th>Status</th><th>Handled by</th><th>Update status</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>#{{ o.order_id }}</td>
+    <td>{{ o.order_date.strftime('%Y-%m-%d') }}</td>
+    <td>{{ o.customer_name }}</td>
+    <td class="num">${{ '%.2f'|format(o.total_amount) }}</td>
+    <td>{{ o.method or '—' }}</td>
+    <td><span class="badge {{ o.shipping_status|lower }}">{{ o.shipping_status }}</span></td>
+    <td>{{ o.admin_name or '—' }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_update_status', order_id=o.order_id) }}">
+        <select name="status">
+          {% for s in statuses %}<option {% if s == o.shipping_status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <select name="admin_id">
+          {% for a in admins %}<option value="{{ a.admin_id }}">{{ a.admin_name }}</option>{% endfor %}
+        </select>
+        <button class="small">Save</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No orders.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

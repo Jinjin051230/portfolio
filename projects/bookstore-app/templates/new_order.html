@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Place Order{% endblock %}
+{% block content %}
+<h1>Place an Order</h1>
+<form method="post">
+  <div class="card form">
+    <label>Customer
+      <select name="customer_id" required>
+        {% for c in customers %}<option value="{{ c.customer_id }}">{{ c.customer_id }} – {{ c.customer_name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Payment method
+      <select name="method">
+        {% for m in methods %}<option>{{ m }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <table>
+    <tr><th>Title</th><th>Author(s)</th><th class="num">Price</th><th class="num">In stock</th><th>Quantity</th></tr>
+    {% for b in books %}
+    <tr>
+      <td>{{ b.title }}<div class="muted small">ISBN {{ b.isbn }}</div></td>
+      <td>{{ b.authors or '—' }}</td>
+      <td class="num">${{ '%.2f'|format(b.price) }}</td>
+      <td class="num">{{ b.stock_quantity }}</td>
+      <td><input class="qty" type="number" name="qty_{{ b.isbn }}" min="0" value="0"></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Placing an order creates rows in ORDERS, ORDER_ITEM and PAYMENT and lowers each book's stock, all in one transaction.</p>
+  <button>Place order</button>
+</form>
+{% endblock %}
