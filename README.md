@@ -7,7 +7,7 @@ Projects and study documents. Click a name to open it.
 | Project | Description | Live |
 |---|---|---|
 | [my-virtual-office](projects/my-virtual-office) | 3D isometric personal virtual office / library — floors for classes, English, notes, career and creative work, with an AI "librarian" that suggests where to file things. React · TypeScript · Three.js · Supabase | [Open site](https://my-virtual-office-ten.vercel.app) |
-| [ocean-office](projects/ocean-office) | "Ocean Company" — a local AI agent office where sea-animal employees (orca, manta, jelly, turtle…) in five teams take on tasks, with live progress on PC and phone. React · Vite · Node.js | Runs locally |
+| [ocean-office](projects/ocean-office) | "Ocean Company" — a local AI agent office where sea-animal employees (orca, manta, jelly, turtle…) in five teams take on tasks, with live progress on PC and phone. React · Vite · Node.js | [Open demo](https://jinjin051230.github.io/portfolio/ocean-office/) |
 | [CS113](projects/CS113) | First Java project set up in IntelliJ. | — |
 
 ## Documents (`documents/`)
