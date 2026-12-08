@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yunjin Cho Portfolio</title>
+<meta name="claude:search" content="A multi-page personal portfolio website for a data science student, in a dark photographic hero style with a large lowercase name, an about me section and a portrait, set in one serif monospace typeface. It has a project gallery of image buttons that open individual case-study pages with purpose, plan, result, screenshots and links, plus skills, experience and contact pages. Similar to a designer or developer portfolio site.">
+<style>
+@font-face{font-family:"Verily Serif Mono";src:url("fonts/VerilySerifMono.woff2") format("woff2");font-weight:400;font-display:swap}
+html{font-synthesis:none}
+/* VOICE editorial personal site: quiet, confident, lots of air
+   IDEA a printed studio monograph: giant name, italic serif greeting, plates of work
+   PICTURE portrait over the giant name on the home page; project plates as image buttons
+   COLOUR paper grey ground, near-black ink, one soft lilac for hover marks
+   TYPE Verily Serif Mono everywhere (user-supplied, one weight)
+   LAYOUT home: pill nav, greeting, giant name, portrait right, intro + buttons; inner pages: title row then grid */
+:root{color-scheme:light;--bg:#FFF8E8;--paper:#E8E3DA;--tile:#E8E3DA;--ink:#2E2A27;--mute:color-mix(in srgb,#2E2A27 80%,#9B7E6A);--line:#C9C2B7;--acc:#9B7E6A;--cream:#FFF8E8;--brown:#9B7E6A;--stone:#C9C2B7}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Verily Serif Mono",monospace;overflow-x:clip}
+h1,h2,h3{font-family:"Verily Serif Mono",monospace;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+.serif{font-family:"Verily Serif Mono",monospace;font-style:normal;font-weight:400;letter-spacing:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px max(5vw,16px);max-width:calc(1240px + 2*max(5vw,16px))}
+.mark{font:700 15px "Verily Serif Mono",monospace;text-decoration:none;display:flex;align-items:center;gap:8px}
+.mark i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:16px "Verily Serif Mono",monospace}
+.pills{display:flex;flex-wrap:wrap;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
+.pills a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;color:var(--mute)}
+.pills a:hover{color:var(--ink)}
+.pills a.on{background:var(--ink);color:var(--bg)}
+.top .mail{font-size:14px;font-weight:500;text-decoration:none;color:var(--mute)}
+@media(max-width:640px){.top .mail{display:none}.pills a{padding:8px 11px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#home"><i>Y</i>Yunjin Cho</a>
+  <nav class="pills" id="pills" aria-label="Main">
+    <a href="#home" data-r="home">Home</a><a href="#projects" data-r="projects">Projects</a><a href="#skills" data-r="skills">Skills</a><a href="#experience" data-r="experience">Experience</a><a href="#contact" data-r="contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="view"></main>
+
+<style>
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--paper);transition:transform .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn b{font-weight:400;opacity:.6}
+/* home: header floats over the hero */
+body.home .top{position:absolute;left:0;right:0;background:transparent;backdrop-filter:none;color:var(--ink)}
+body.home .mark{color:var(--ink);font-family:"Verily Serif Mono",monospace;font-weight:400;font-size:20px}
+body.home .mark i{display:none}
+body.home .pills{background:transparent;border:0}
+body.home .pills a{color:var(--mute);font-family:"Verily Serif Mono",monospace;font-size:19px;padding:4px 12px}
+body.home .pills a:hover{color:var(--ink)}
+body.home .pills a.on{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.cover{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink);background:var(--bg)}
+.cover .bg{position:absolute;inset:0}
+.cover .bg img{width:100%;height:100%;object-fit:cover;object-position:70% 25%}
+.cover .bg.none{background:var(--bg)}
+.cover .bg.none b{position:absolute;right:8vw;top:16%;font:400 min(40vh,26vw)/1 "Verily Serif Mono",monospace;color:var(--paper);letter-spacing:-.04em}
+.cover::after{content:"";position:absolute;inset:0;background:none}
+.cover .in{position:relative;z-index:1;height:100%;max-width:calc(1240px + 2*max(4vw,20px));margin:0 auto;padding:0 max(4vw,20px);display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-c{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero-c .name{justify-content:center}
+.cover .stk{position:absolute;z-index:1;height:auto;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 6px 10px rgb(46 42 39/.18));animation:bob 5s ease-in-out infinite;user-select:none;pointer-events:none}
+.cover .in{z-index:2}
+@keyframes bob{50%{translate:0 -8px}}
+.traits{list-style:none;margin:clamp(20px,3vh,32px) 0 0;padding:0 0 0 calc(clamp(64px,6vw,96px) + clamp(16px,2vw,32px));display:grid;gap:12px}
+.traits li{display:flex;align-items:center;gap:14px;font:400 clamp(17px,1.4vw,22px) "Verily Serif Mono",monospace}
+.traits svg{width:22px;height:22px;flex:none}
+.name{display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex-wrap:wrap}
+.cover .sub2{margin:clamp(16px,2.4vh,28px) 0 0;font-size:clamp(20px,1.8vw,28px);color:var(--mute)}
+.name .ar{width:clamp(64px,6vw,96px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--cream);display:grid;place-items:center;flex:none}
+.name .ar svg{width:42%;height:42%}
+.name h1{font:400 clamp(60px,7.6vw,132px)/.9 "Verily Serif Mono",monospace;letter-spacing:-.04em;margin:0;white-space:nowrap}
+.cover .find{position:absolute;z-index:2;right:max(4vw,20px);bottom:clamp(36px,6vh,64px);background:var(--cream);color:var(--ink);border:0;border-radius:999px;font:400 19px "Verily Serif Mono",monospace;padding:10px 22px;cursor:pointer;min-height:44px}
+.cover .find:hover{background:var(--paper)}
+.cover .down{position:absolute;z-index:2;left:50%;bottom:clamp(16px,3vh,28px);transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid var(--line);cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.about{padding:clamp(300px,50vh,560px) max(4vw,20px) clamp(48px,7vw,104px)}
+.about .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,48px) clamp(28px,4vw,64px);align-items:start}
+.about .rest{grid-column:1/-1}
+.me{margin:0;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center}
+.me img{width:100%;height:100%;object-fit:cover}
+.me span{color:var(--mute);font-size:15px}
+.about h2.big{font:400 clamp(64px,8vw,128px)/.9 "Verily Serif Mono",monospace;letter-spacing:-.04em;margin:0 0 clamp(24px,3vw,44px)}
+.card{grid-row:1/span 2;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .tag{background:var(--tile);border-radius:999px;text-align:center;padding:7px 12px;font:400 18px "Verily Serif Mono",monospace}
+.card .ph2{margin-top:10px;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(180deg,var(--tile),var(--bg));display:grid;place-items:center}
+.card .ph2 img{width:100%;height:100%;object-fit:cover}
+.card .ph2 b{font:120px/1 "Verily Serif Mono",monospace;color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.blk{margin-bottom:28px}
+.blk h3{font:400 clamp(28px,2.6vw,38px)/1.1 "Verily Serif Mono",monospace;letter-spacing:-.01em;margin:0 0 10px}
+.blk p{margin:0;color:var(--mute);max-width:44em}
+.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0}
+.ed div{border-left:1px solid var(--line);padding-left:14px}
+.ed dt{font-size:13px;color:var(--mute)}
+.ed dd{margin:0;font-weight:600}
+.hob{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.hob li{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.hob i{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;flex:none;color:var(--ink)}
+.hob svg{width:15px;height:15px}
+.lang{list-style:none;margin:0;padding:0;color:var(--mute)}
+.lang b{color:var(--ink);font-weight:600}
+</style>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(24px,3vw,40px)}
+.ph h1{font-size:clamp(40px,6vw,72px)}
+.ph p{margin:10px 0 0;color:var(--mute);max-width:34em}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px}
+.tabs button{font:500 13px "Verily Serif Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--mute);padding:10px 0;min-height:44px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)}
+.tile{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.tile .pic{aspect-ratio:4/3;background:var(--tile);border-radius:6px;overflow:hidden;display:grid;place-items:center;position:relative}
+.tile .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile .pic svg{width:72%;height:72%}
+.tile:hover .pic img{transform:scale(1.04)}
+.tile .pic::after{content:"View project →";position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.tile:hover .pic::after,.tile:focus-visible .pic::after{opacity:1;transform:none}
+.tile h3{font-size:19px}
+.tile .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.more{display:flex;justify-content:center;margin-top:36px}
+</style>
+
+<style>
+.case .back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:none;color:var(--mute)}
+.case .back:hover{color:var(--ink)}
+.case h1{font-size:clamp(40px,6.4vw,84px);margin-top:8px}
+.case .sub{font-size:clamp(20px,2.4vw,28px);margin:14px 0 0;max-width:30em;line-height:1.25}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px;margin:clamp(24px,3vw,40px) 0;padding:18px 0;border-block:1px solid var(--line)}
+.meta dt{font-size:13px;color:var(--mute)}
+.meta dd{margin:0;font-weight:600;font-size:15px}
+.lead{border-radius:8px;overflow:hidden;background:var(--tile);aspect-ratio:16/9;display:grid;place-items:center}
+.lead img{width:100%;height:100%;object-fit:cover}
+.lead img[src*=asona]{object-fit:contain;background:var(--paper)}
+.lead svg{width:70%;height:80%}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(28px,4vw,56px)}
+.pr h2{font-size:15px;font-family:"Verily Serif Mono",monospace;letter-spacing:0;font-weight:600;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:12px}
+.pr h2 .serif{font-size:26px}
+.pr p{margin:0 0 10px;color:var(--mute)}
+.pr ul{margin:0;padding-left:18px;color:var(--mute)}
+.pr li{margin-bottom:6px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:clamp(28px,4vw,56px)}
+.shots figure{margin:0}
+.shots img{border-radius:6px;border:1px solid var(--line);width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--tile)}
+.shots img[src*=icon]{aspect-ratio:1;max-width:340px}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,40px)}
+.nx{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid var(--line)}
+.nx a{text-decoration:none;display:flex;flex-direction:column;min-height:44px}
+.nx a span{font-size:13px;color:var(--mute)}
+.nx a b{font:700 clamp(18px,2.4vw,26px) "Verily Serif Mono",monospace;letter-spacing:-.02em}
+.nx a:last-child{text-align:right}
+@media(max-width:820px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;border-top:1px solid var(--ink);overflow:hidden}
+.sk section{padding:22px 22px 26px 0;border-bottom:1px solid var(--line);margin-bottom:-1px}
+.sk h2{font-size:22px;margin-bottom:6px}
+.sk .lv{font-size:13px;color:var(--mute);margin-bottom:14px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.xp li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.xp .when{font:22px "Verily Serif Mono",monospace;color:var(--mute);white-space:nowrap}
+.xp h3{font-size:20px}
+.xp .org{color:var(--mute);font-size:14px;margin-top:4px}
+.xp p{margin:0;color:var(--mute)}
+.xp ul{margin:0;padding-left:18px;color:var(--mute)}
+.edu{margin-top:clamp(36px,5vw,64px)}
+.edu h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+@media(max-width:760px){.xp li{grid-template-columns:minmax(0,1fr)}}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ct h1{font-size:clamp(48px,8vw,112px);letter-spacing:-.05em}
+.ct p{color:var(--mute);font-size:17px;max-width:30em}
+.cl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.cl li{border-bottom:1px solid var(--line)}
+.cl li:last-child,.xp li:last-child{border-bottom:0}
+.cl a,.cl .na{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:64px;text-decoration:none}
+.cl span{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:12px}
+.cl span svg{width:20px;height:20px;flex:none;color:var(--ink)}
+.cl a:hover span svg{color:var(--acc)}
+.cl b{font-weight:600;overflow-wrap:anywhere}
+.cl i{font-style:normal;transition:transform .2s}
+.cl a:hover i{transform:translateX(4px)}
+.cl .na b{color:var(--mute);font-weight:500}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}.cl a,.cl .na{grid-template-columns:150px minmax(0,1fr) auto}}
+</style>
+
+<script>
+{
+/* ================= EDIT HERE ================= */
+const PHOTO = ""; // e.g. "img/me.jpg" after adding your photo file
+const CONTACT = [
+  {k:"Gmail",v:"yunjin123024@gmail.com",u:"mailto:yunjin123024@gmail.com"},
+  {k:"School email",v:"yc658@njit.edu",u:"mailto:yc658@njit.edu"},
+  {k:"GitHub",v:"github.com/Jinjin051230",u:"https://github.com/Jinjin051230"},
+  {k:"LinkedIn",v:"linkedin.com/in/yunjin-cho",u:"https://www.linkedin.com/in/yunjin-cho"},
+  {k:"Instagram",v:"@jinjin12_30",u:"https://www.instagram.com/jinjin12_30/"},
+  {k:"Handshake",v:"",u:""}   // paste your Handshake profile URL
+];
+const ICONS={
+  "Gmail":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>',
+  "School email":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></svg>',
+  "LinkedIn":'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+  "GitHub":'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  "Handshake":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>',
+  "Instagram":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'
+};
+const STK=[
+ ["dino",72.5,80,5.4,-7],["github",56.5,19,5.4,9],["hash-data",7.7,20.6,9,7],["html",24.5,19.7,5,4],["bars",36.0,20.9,6,-13],["pen",48.1,20.1,3.2,-10],["coffee",64.8,22.9,5.6,-8],["clipboard",75.6,18.0,6,5],["java",89.5,23.1,8.4,-14],["claude",10.2,37.3,6.4,-7],["python",11.9,57.8,6,-4],["pie",9.9,70.7,8.4,10],["react",88.9,37.1,6,10],["bulb",91.2,52.4,5.8,-13],["css",89.1,68.5,5,-14],["hospital",5.2,83.2,5.4,9],["search-chart",21.6,86.6,8.2,-8],["git",36.1,84.8,5.6,4],["trend",50.0,85.0,7.4,5],["terminal",63.7,81.5,5.4,-7],["laptop",81.0,88.0,8,-4],["cpp",94.0,85.4,6,-11]
+];
+const GH="https://github.com/Jinjin051230/portfolio";
+const CATS=[["all","All"],["ux","UX & Design"],["web","Web Development"],["data","Data & Databases"],["research","Research"]];
+const P=[
+ {id:"asona",cat:"ux",t:"Asona",s:"A mental wellness app concept that uses short quizzes to help young adults understand themselves.",when:"2026",role:"Co-designer, 2-person team",ctx:"SIGCHI Design Jam 2026",tools:"Google Forms, wireframing",
+  img:"img/asona.jpg",
+  purpose:["Young adults often struggle with self-awareness, setting boundaries and coping with emotions.","We wanted an approachable way for them to learn their personality, values and communication style."],
+  plan:["Surveyed 12 college students with a Google Form on self-awareness, boundary-setting and emotional coping.","Turned the results into a user persona that decided which features made the final pitch.","Designed wireframes for the main screens: quiz flow, recommendations tab and profile page."],
+  result:["Took a rough idea to a full pitch in the Design Jam.","Presented to a judging panel with professionals from Guardian, Audible, M&T Bank and AREA 23, along with NJIT faculty."],
+  shots:[],links:[]},
+ {id:"virtual-office",cat:"web",t:"My Virtual Office",s:"A personal 3D isometric library where an AI librarian files my notes, classes and projects onto the right floor.",when:"Dec 2026 · in progress",role:"Solo: planning, design, code",ctx:"Personal project",tools:"React, TypeScript, Three.js, Supabase, Vercel",
+  img:"img/vo-library.jpg",
+  purpose:["Keep study, English practice, notes, career prep and creative work in one place I actually enjoy opening.","Make filing effortless: drop in a file or a thought, and it lands in the right spot."],
+  plan:["Version 1 was a pastel campus of 5 buildings and 22 rooms (study, work, personal, life, communication).","Version 2 rebuilt it as a library with floors 1F to 8F, each with its own theme colour, mood image and section pins.","An AI librarian suggests a floor and section, and nothing is saved until I approve it. Floors and sections live in config so new ones can be added."],
+  result:["Live site deployed on Vercel, optimised for iPad.","Working floors for classes and English, with study pages for CS 241 already inside.","Next: weekly recaps and library-wide search through the librarian."],
+  shots:[["img/vo-app.jpg","The live app: 1F lobby with librarian desk, section pins and floor buttons"],["img/vo-campus.jpg","Version 1: pastel campus with 5 buildings and 22 rooms"],["img/vo-8f.jpg","8F creative studio mood image"]],
+  links:[["Open live site","https://my-virtual-office-ten.vercel.app"],["Code on GitHub",GH+"/tree/main/projects/my-virtual-office"]]},
+ {id:"ocean-office",cat:"web",t:"Ocean Office",s:"A local AI-agent office where sea-animal employees in five teams take on tasks, with live progress on PC and phone.",when:"2026",role:"Solo: design, front end, server",ctx:"Personal project",tools:"React, Vite, TypeScript, Node.js, Claude agents",
+  img:"img/oc-bg.jpg",
+  purpose:["Hand off real tasks (card news, product pages, data work, videos) to AI helpers and see who is doing what at a glance.","Make agent work feel friendly instead of a wall of terminal logs."],
+  plan:["Each employee is a sea animal (orca, manta, jelly, turtle, otter and more) in one of five teams, drawn as pixel art on an underwater floor.","A Node server runs each employee with its own settings and skills, so their tools never touch my personal setup.","Team leads can delegate work and check team status; a work board and chat panel show progress live."],
+  result:["Working demo hosted on GitHub Pages.","Runs as a desktop app with launch and keep-running scripts, viewable from a phone on the same network."],
+  shots:[["img/oc-icon.jpg","Ocean Company app icon"]],
+  links:[["Open demo","https://jinjin051230.github.io/portfolio/ocean-office/"],["Code on GitHub",GH+"/tree/main/projects/ocean-office"]]},
+ {id:"bookstore",cat:"data",t:"Online Bookstore Database",s:"An 11-table Oracle database and Flask web app for browsing, reviewing and ordering books.",when:"Fall 2026",role:"Team member, 3-person group",ctx:"CS 331 Database System Design, Group 6",tools:"Oracle SQL, Python, Flask, Jinja",
+  img:"img/bs-er.jpg",
+  purpose:["Design a database that runs a bookstore's core work: browsing, orders, payments and reviews.","Keep data accurate and avoid redundancy through good design and normalization."],
+  plan:["Wrote 10 business rules, drew the ER/EER diagram and mapped it to relational schemas.","Created tables with constraints, inserted data, and wrote retrieval queries with joins, GROUP BY, HAVING and nested queries.","Normalized every relation to 3NF and built a Flask app: customer pages plus admin pages for books, orders and reports."],
+  result:["11 Oracle tables and a working web app; all 11 tests passed, including constraint checks.","Placing an order inserts the order, items and payment and updates stock in one transaction.","Documented limits honestly: no real login yet, IDs generated as MAX + 1, no customer sign-up page."],
+  shots:[["img/bs-browse.jpg","Browse and search books"],["img/bs-order.jpg","Customer order history after placing an order"]],
+  links:[["Final report (PDF)",GH+"/blob/main/documents/cs331-final-report/Final_Report.pdf"],["Code on GitHub",GH+"/tree/main/projects/bookstore-app"]]},
+ {id:"study-pages",cat:"web",t:"Interactive Study Pages",s:"Glossaries, concept maps, flashcards and exam drills I built for my own CS and math courses.",when:"2026",role:"Solo",ctx:"CS 331, CS 332, CS 280, CS 241, MATH 244",tools:"HTML, CSS, JavaScript",
+  img:"",ill:"cards",
+  purpose:["Study dense courses actively instead of rereading slides.","Make reviewing quick on any device before exams."],
+  plan:["Pulled terms and figures from lectures into searchable glossaries.","Added flashcards, self-quizzes, comparison tables and mind maps.","Built large practice sets graded instantly, colour-coded by topic."],
+  result:["Pages for 5 courses, such as a 285-term CS 331 concept map and 200 practice questions per CS 332 exam.","Also an Oxford 5000 vocabulary tool for English."],
+  shots:[],
+  links:[["CS 331 Concept Map","https://claude.ai/artifact/Ae1YCnDMihg6YKEVQsZvJ3"],["CS 332 OS Atlas","https://claude.ai/artifact/FzxbGEAx7ymbDuSTUMuhdk"],["CS 280 Study Guide","https://claude.ai/artifact/7hx1iNRhwQDb5wubv1TgQY"],["All study pages",GH+"/tree/main/documents"]]},
+ {id:"faculty-directory",cat:"data",t:"YWCC Faculty Research Directory",s:"A structured directory of research opportunities across NJIT's Ying Wu College of Computing.",when:"Aug 2026",role:"Solo",ctx:"NJIT, Ying Wu College of Computing",tools:"Google Sheets",
+  img:"",ill:"grid",
+  purpose:["Help students find faculty research that matches their interests without digging through many department pages."],
+  plan:["Collected faculty research information across YWCC departments.","Organized it into one sheet with consistent columns so it can be sorted and filtered."],
+  result:["One searchable Google Sheets directory of faculty research opportunities."],
+  shots:[],links:[]},
+ {id:"survey-analysis",cat:"data",t:"Survey Data Analysis",s:"Statistical analysis of survey responses from about 6,000 participants.",when:"Statistics project",role:"Analyst",ctx:"Statistics coursework",tools:"Statistics, Python",
+  img:"",ill:"bars",
+  purpose:["Find meaningful patterns in a large set of survey responses."],
+  plan:["Cleaned and organized responses from about 6,000 people.","Summarized the data and looked for relationships between answers."],
+  result:["A statistical summary of the survey's main patterns."],
+  shots:[],links:[]},
+ {id:"java-structures",cat:"data",t:"Data Structures in Java",s:"Sorted list, binary search tree, sorting algorithms and a maze solver.",when:"2026",role:"Solo",ctx:"CS 113 / CS 114",tools:"Java (JDK 17), IntelliJ, VS Code",
+  img:"",ill:"tree",
+  purpose:["Understand how core data structures and algorithms work by building them myself."],
+  plan:["Implemented SortedList and a Binary Search Tree.","Wrote several sorting algorithms, including heap sort.","Solved a maze read from a data file using recursion and stacks."],
+  result:["Working implementations of each structure and algorithm."],
+  shots:[],links:[["Code on GitHub",GH+"/tree/main/projects/CS113"]]},
+ {id:"rural-healthcare-ai",cat:"research",t:"AI in Rural Healthcare",s:"Team research on AI tools for rural healthcare and who is liable when open-source AI goes wrong.",when:"Spring 2026",role:"Researcher, 4-person team",ctx:"Group research project",tools:"Literature research, argument writing",
+  img:"",ill:"cross",
+  purpose:["Look at whether AI tools can close care gaps in rural areas, and what legal responsibility looks like for open-source AI."],
+  plan:["Split the argument into four parts, one per team member.","Each member researched and built their own line of evidence."],
+  result:["A combined research presentation on rural healthcare AI and open-source AI liability."],
+  shots:[],links:[]},
+ {id:"pali-pali",cat:"research",t:"The 'Pali-Pali' Engine Behind K-Pop",s:"Academic presentation on K-pop's speed-driven production system and live performance culture.",when:"Mar 2026",role:"Presenter",ctx:"Academic presentation",tools:"Research, slides",
+  img:"",ill:"wave",
+  purpose:["Explain how Korea's 'pali-pali' (hurry, hurry) culture shapes the way K-pop is produced and performed."],
+  plan:["Researched the speed-focused production system and live performance culture.","Built a talk connecting the two."],
+  result:["Delivered the presentation in March 2026."],
+  shots:[],links:[]}
+];
+const SKILLS=[
+ {h:"Data & analysis",lv:"Proficient to working knowledge",l:["Microsoft Excel","Google Forms","Survey design","Statistics","SQL","Oracle"]},
+ {h:"Programming",lv:"Working knowledge",l:["Python","Java","Flask","C++ (familiar)","MATLAB"]},
+ {h:"Web",lv:"Built and shipped projects",l:["HTML / CSS","JavaScript","React","TypeScript","Three.js","Supabase","Vercel"]},
+ {h:"UX research & design",lv:"From SIGCHI and Design Jam",l:["User surveys","Personas","Wireframing","Pitching"]},
+ {h:"Presenting",lv:"Proficient",l:["Microsoft PowerPoint","Public presentations"]},
+ {h:"Languages",lv:"Spoken",l:["Korean","English","Japanese"]}
+];
+const XP=[
+ {w:"Fall 2026 –",h:"Member",o:"YWCC Advising Student Advisory Board, NJIT",p:["Provide student input on advising services and resources for the Ying Wu College of Computing."]},
+ {w:"2025 –",h:"Member",o:"Special Interest Group on Computer-Human Interaction (SIGCHI), NJIT",p:["Took part in SIGCHI Design Jam 2026, developing a rough app idea into a full pitch for a panel from Guardian, Audible, M&T Bank, AREA 23 and NJIT faculty."]},
+ {w:"2021 – 2023",h:"Teaching Assistant Volunteer",o:"NCCS",p:["Assisted the classroom teacher with daily lessons and activities and kept order in an elementary classroom for three years."]},
+ {w:"2018 – 2020",h:"English Storytelling Volunteer",o:"Miracle Child English Library",p:["Ran English storytelling sessions for elementary students to build literacy and confidence in English, for three years."]}
+];
+/* ============================================ */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const view=$("#view");
+let cat="all";
+try{cat=localStorage.getItem("pf-cat")||"all"}catch(e){}
+if(!CATS.some(c=>c[0]===cat))cat="all";
+
+function ill(kind){
+  const f="fill:var(--paper);stroke:var(--ink);stroke-width:2", a="fill:var(--acc);opacity:.85", m="fill:var(--line)";
+  const k={
+   phones:`<rect x="40" y="20" width="90" height="170" rx="16" style="${f}"/><rect x="55" y="50" width="60" height="10" rx="5" style="${m}"/><circle cx="85" cy="105" r="26" style="${a}"/><rect x="55" y="150" width="60" height="16" rx="8" style="fill:var(--ink)"/><rect x="150" y="34" width="90" height="170" rx="16" style="${f}"/><rect x="165" y="60" width="60" height="30" rx="6" style="${a}"/><rect x="165" y="100" width="60" height="10" rx="5" style="${m}"/><rect x="165" y="118" width="44" height="10" rx="5" style="${m}"/><rect x="165" y="140" width="60" height="30" rx="6" style="${m}"/>`,
+   cards:`<rect x="60" y="60" width="150" height="100" rx="10" style="${m}" transform="rotate(-8 135 110)"/><rect x="70" y="50" width="150" height="100" rx="10" style="${f}"/><rect x="88" y="72" width="80" height="12" rx="6" style="${a}"/><rect x="88" y="96" width="112" height="8" rx="4" style="${m}"/><rect x="88" y="112" width="90" height="8" rx="4" style="${m}"/>`,
+   grid:[...Array(4)].map((_,r)=>[...Array(4)].map((_,c)=>`<rect x="${50+c*48}" y="${40+r*34}" width="44" height="30" rx="4" style="${r===0?"fill:var(--ink)":(r+c)%3===1?a:f}"/>`).join("")).join(""),
+   bars:[60,110,80,150,120,170].map((h,i)=>`<rect x="${50+i*32}" y="${190-h}" width="22" height="${h}" rx="3" style="${i===5?a:f}"/>`).join("")+`<line x1="40" y1="190" x2="250" y2="190" style="stroke:var(--ink);stroke-width:2"/>`,
+   tree:`<g style="stroke:var(--ink);stroke-width:2"><line x1="145" y1="50" x2="95" y2="110"/><line x1="145" y1="50" x2="195" y2="110"/><line x1="95" y1="110" x2="65" y2="170"/><line x1="95" y1="110" x2="125" y2="170"/><line x1="195" y1="110" x2="225" y2="170"/></g>`+[[145,50,1],[95,110,0],[195,110,0],[65,170,0],[125,170,0],[225,170,1]].map(([x,y,h])=>`<circle cx="${x}" cy="${y}" r="17" style="${h?a:f}"/>`).join(""),
+   cross:`<circle cx="145" cy="110" r="78" style="${f}"/><rect x="128" y="62" width="34" height="96" rx="6" style="${a}"/><rect x="97" y="93" width="96" height="34" rx="6" style="${a}"/>`,
+   wave:[...Array(9)].map((_,i)=>`<rect x="${40+i*24}" y="${110-(30+Math.abs(Math.sin(i*.8))*60)/2}" width="14" height="${30+Math.abs(Math.sin(i*.8))*60}" rx="7" style="${i%3===1?a:f}"/>`).join("")
+  };
+  return `<svg viewBox="0 0 290 220" aria-hidden="true">${k[kind]||""}</svg>`;
+}
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} preview" loading="lazy">`:ill(p.ill);
+const catName=id=>(CATS.find(c=>c[0]===id)||["",""])[1];
+
+function tile(p){
+  return `<a class="tile" href="#p-${p.id}"><div class="pic">${pic(p)}</div><h3>${esc(p.t)}</h3><div class="k"><span>${esc(catName(p.cat))}</span><span>${esc(p.when)}</span></div></a>`;
+}
+
+function home(){
+  const star='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v20M2 12h20M5 5l3 3M19 5l-3 3M5 19l3-3M19 19l-3-3"/></svg>';
+  const ic={
+    pixel:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="6" y="6" width="4" height="4"/><rect x="2" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/></svg>',
+    make:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z"/><path d="M2 5l6 3.5L14 5M8 8.5v6"/></svg>',
+    book:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h4.5A1.5 1.5 0 0 1 8 4.5V14a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9.5A1.5 1.5 0 0 0 8 4.5V14a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>',
+    music:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 12V3l8-1.5v9"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10.5" r="2"/></svg>',
+    ux:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12h2"/></svg>',
+    data:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14h12M4 11V7M8 11V3M12 11V8"/></svg>'
+  };
+  return `<section class="cover">${STK.map(([n,x,y,w,r],i)=>`<img class="stk" src="img/stk/${n}.png" alt="" style="left:${x}%;top:${y}%;width:${w}vw;--r:${r}deg;animation-delay:${-i*.7}s">`).join("")}<div class="in">
+    <div class="hero-c">
+      <div class="name"><h1>Yunjin Cho</h1></div>
+      <p class="sub2">NJIT · Class of 2028</p>
+    </div>
+  </div>
+  </section>
+  <section class="about" id="about-me"><div class="in">
+    <div class="intro"><h2 class="big">About me</h2>
+      <div class="blk"><h3>Hello, I'm Yunjin</h3><p>I'm a data science student at NJIT who likes turning survey results and databases into products people enjoy using. I've pitched a mental wellness app at SIGCHI Design Jam, built a 3D virtual office and an AI-agent "Ocean Office", and designed an online bookstore database. I'm looking for a data analyst or data science internship.</p></div></div>
+    <figure class="me">${PHOTO?`<img src="${esc(PHOTO)}" alt="Portrait of Yunjin Cho">`:`<span>Photo</span>`}</figure>
+    <div class="rest">
+      <div class="blk"><h3>Education</h3><dl class="ed"><div><dt>School</dt><dd>New Jersey Institute of Technology</dd></div><div><dt>Major</dt><dd>B.S. Data Science, Computational Option</dd></div><div><dt>Expected Graduation</dt><dd>May 2028</dd></div></dl></div>
+      <div class="blk"><h3>Hobbies &amp; Interests</h3><ul class="hob"><li><i>${ic.data}</i>Data &amp; finance</li><li><i>${ic.ux}</i>UX / HCI</li><li><i>${ic.pixel}</i>Pixel art &amp; character design</li><li><i>${ic.make}</i>3D printing at the makerspace</li></ul></div>
+      <div class="blk"><h3>Languages</h3><ul class="lang"><li><b>Korean</b> — Native</li><li><b>English</b> — Bilingual</li><li><b>Japanese</b></li></ul></div>
+    </div>
+  </div></section>`;
+}
+
+function projects(){
+  const list=P.filter(p=>cat==="all"||p.cat===cat);
+  return `<section class="band"><div class="wrap">
+    <div class="ph"><div><h1>Projects</h1><p>Click any project to see why I built it, how I planned it, and how it turned out.</p></div>
+    <div class="tabs" id="tabs">${CATS.map(([id,n])=>`<button type="button" id="tab-${id}" data-c="${id}" aria-pressed="${cat===id}">${esc(n)}</button>`).join("")}</div></div>
+    <div class="gal">${list.map(tile).join("")}</div>
+  </div></section>`;
+}
+
+function caseStudy(p){
+  const i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
+  const sec=(n,label,arr)=>`<div><h2><span class="serif">${n}</span>${label}</h2><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  return `<article class="band case"><div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <h1>${esc(p.t)}</h1>
+    <p class="sub serif">${esc(p.s)}</p>
+    <dl class="meta"><div><dt>Category</dt><dd>${esc(catName(p.cat))}</dd></div><div><dt>When</dt><dd>${esc(p.when)}</dd></div><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Context</dt><dd>${esc(p.ctx)}</dd></div><div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div></dl>
+    <div class="pr">${sec("01","Purpose",p.purpose)}${sec("02","Plan",p.plan)}${sec("03","Result",p.result)}</div>
+    ${p.shots.length?`<div class="shots">${p.shots.map(([s,c])=>`<figure><img src="${esc(s)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`:""}
+    ${p.links.length?`<div class="lk">${p.links.map(([n,u],j)=>`<a class="btn${j===0?" dark":""}" href="${esc(u)}">${esc(n)} <b>↗</b></a>`).join("")}</div>`:""}
+    <nav class="nx"><a href="#p-${prev.id}"><span>← Previous</span><b>${esc(prev.t)}</b></a><a href="#p-${next.id}"><span>Next →</span><b>${esc(next.t)}</b></a></nav>
+  </div></article>`;
+}
+
+function skills(){
+  return `<section class="band"><div class="wrap"><div class="ph"><div><h1>Skills</h1><p>From my resume, coursework and the projects on my GitHub.</p></div></div>
+  <div class="sk">${SKILLS.map(s=>`<section><h2>${esc(s.h)}</h2><div class="lv">${esc(s.lv)}</div><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>
+  <div class="ph" style="margin-top:48px"><div><h1 style="font-size:clamp(28px,3.6vw,40px)">Key <span class="serif">courses</span></h1></div></div>
+  <div class="sk">${["Programming Language Concepts","Database System Design & Management","Principles of Operating Systems","Linear Algebra","Data Structures (Java)","Discrete Mathematics","Probability"].map(c=>`<section style="padding-block:14px"><h2 style="font-size:17px">${esc(c)}</h2></section>`).join("")}</div>
+  </div></section>`;
+}
+
+function experience(){
+  return `<section class="band"><div class="wrap"><div class="ph"><div><h1>Experience</h1><p>Campus involvement and volunteer work.</p></div></div>
+  <ul class="xp">${XP.map(x=>`<li><span class="when">${esc(x.w)}</span><div><h3>${esc(x.h)}</h3><div class="org">${esc(x.o)}</div></div><ul>${x.p.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></li>`).join("")}</ul>
+  </div></section>`;
+}
+
+function contact(){
+  return `<section class="band"><div class="wrap ct">
+    <div><p>I'm looking for a data analyst or data science internship where I can use survey design, data analysis and user research to help teams make better decisions.</p><a class="btn dark" href="mailto:yunjin123024@gmail.com">Email me <b>→</b></a></div>
+    <ul class="cl">${CONTACT.filter(c=>c.u).map(c=>`<li><a href="${esc(c.u)}"><span>${ICONS[c.k]||""}${esc(c.k)}</span><b>${esc(c.v)}</b><i>↗</i></a></li>`).join("")}</ul>
+  </div></section>`;
+}
+
+function route(){
+  const h=(location.hash||"#home").slice(1);
+  let html,r=h;
+  if(h.startsWith("p-")){const p=P.find(x=>"p-"+x.id===h);html=p?caseStudy(p):projects();r="projects"}
+  else if(h==="projects")html=projects();
+  else if(h==="skills")html=skills();
+  else if(h==="experience")html=experience();
+  else if(h==="contact")html=contact();
+  else{html=home();r="home"}
+  view.innerHTML=html;
+  document.querySelectorAll("#pills a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  document.body.classList.toggle("home",r==="home");
+  const go=()=>document.getElementById("about-me")?.scrollIntoView({behavior:"smooth"});
+  $("#find")?.addEventListener("click",go);$("#down")?.addEventListener("click",go);
+  const t=$("#tabs");
+  if(t)t.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.c;try{localStorage.setItem("pf-cat",cat)}catch(e){}route()}));
+}
+let last=location.hash;
+window.addEventListener("hashchange",()=>{route();if(location.hash!==last)window.scrollTo(0,0);last=location.hash});
+route();
+}
+</script>
+</body>
+</html>
